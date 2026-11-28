@@ -11,6 +11,7 @@
   Customer Care Profile, R1 shell (shared ec-layout.css / ec-layout.js, tag r1-3).
   Revision notes (2026-11-28):
    - Rebuilt on the R1 master shell used by hubs, policies and guides.
+   - Gate request also carries turnstileToken for server-side verification (worker to verify).
    - Worker contract unchanged: POST /api/cm27/customer/gate and /customer/submit, same payload keys.
    - CASL: a "Yes" is Express consent given through this Web Form. The customer no longer
      picks a consent type or method. Marketing and promotional messages are separate, optional,
@@ -510,13 +511,16 @@ const SIZE_MAP = {'Beds':['Under 50','50 - 100','101 - 200','201 - 500','Over 50
 let gate = {accountId:'',accountName:'',contactId:'',reason:''};
 let reason = '';
 let turnstileOk = false;
+let turnstileToken = '';
 let consent = '';
 let current = 'verify';
 let cats = {};
 const days = new Set();
 
-function onTurnstileSuccess(){ turnstileOk = true; }
-function onTurnstileExpired(){ turnstileOk = false; }
+function onTurnstileSuccess(t){ turnstileOk = true; turnstileToken = t || ''; }
+function onTurnstileExpired(){ turnstileOk = false; turnstileToken = ''; }
+// A Turnstile token is single use. Reset the widget after each gate call so a retry gets a fresh token.
+function resetTurnstile(){ turnstileOk = false; turnstileToken = ''; try{ if(window.turnstile) window.turnstile.reset(); }catch(e){} }
 
 /* ---------------------------------------------------------------------------
    Shell
@@ -721,9 +725,9 @@ async function verifyGate(){
   $('btnVerify').disabled = true;
   wait(true, 'Verifying Your Details', 'We are checking your organization and email against our records.');
   try{
-    const resp = await fetch(DOC.worker + '/customer/gate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({accountName:company, contactEmail:email, submissionType:r})});
+    const resp = await fetch(DOC.worker + '/customer/gate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({accountName:company, contactEmail:email, submissionType:r, turnstileToken:turnstileToken})});
     const d = await resp.json();
-    wait(false); $('btnVerify').disabled = false;
+    wait(false); $('btnVerify').disabled = false; resetTurnstile();
     if(d.status === 'allow'){
       gate = {accountId:d.accountId||'', accountName:d.accountName||company, contactId:d.contactId||'', reason:d.submissionType||r};
       startProfile(d.submissionType || r); return;
@@ -749,7 +753,7 @@ async function verifyGate(){
         outcome(`<h2>Unable To Verify Your Details</h2><p>${esc(d.reason || 'Please check your details and try again.')}</p>${backRow}`);
     }
   } catch(e){
-    wait(false); $('btnVerify').disabled = false;
+    wait(false); $('btnVerify').disabled = false; resetTurnstile();
     showErrors('verify', ['We could not verify your details at this time. Please try again or contact itsupport@essentialcures.com.']);
   }
 }
