@@ -1,353 +1,296 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Partner With Us | Essential Cures Inc.</title>
-    <meta name="robots" content="noindex, nofollow">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
-    <!-- Cloudflare Turnstile widget script -->
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <style>
-        :root {
-            --deep-blue: #005090; --med-blue: #0070B0; --dark-navy: #003060;
-            --leaf-green: #4A8B2C; --lime: #8FC23C; --slate: #2C3E50;
-            --cool-gray: #6B7C8C; --light-bg: #F7F9FB; --white: #FFFFFF; --off-white: #FAFBFC;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; color: var(--slate); line-height: 1.7; background: var(--light-bg); min-height: 100vh; display: flex; flex-direction: column; }
-        header { background: var(--dark-navy); border-bottom: 3px solid var(--leaf-green); }
-        .header-inner { max-width: 1440px; margin: 0 auto; padding: 12px 40px; display: flex; align-items: center; justify-content: space-between; }
-        .header-brand { display: flex; align-items: center; gap: 18px; text-decoration: none; }
-        .header-brand img { height: 52px; width: 52px; }
-        .header-text h1 { font-weight: 700; font-size: 20px; color: var(--white); letter-spacing: 0.5px; }
-        .header-text p { font-size: 11.5px; color: var(--lime); font-style: italic; font-weight: 500; margin-top: 1px; }
-        nav a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 13.5px; font-weight: 500; transition: color 0.2s; }
-        nav a:hover { color: var(--lime); }
-        .page-hero { background: linear-gradient(135deg, var(--dark-navy) 0%, #006040 100%); padding: 56px 40px; text-align: center; position: relative; }
-        .page-hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--leaf-green), var(--lime)); }
-        .page-hero .label { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--lime); margin-bottom: 14px; }
-        .page-hero h2 { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--white); font-weight: 600; margin-bottom: 12px; }
-        .page-hero p { font-size: 16px; color: rgba(255,255,255,0.75); max-width: 560px; margin: 0 auto; }
-        .main { flex: 1; max-width: 900px; margin: 0 auto; width: 100%; padding: 56px 40px; }
-        .back-link { display: inline-block; font-size: 13px; color: var(--cool-gray); text-decoration: none; margin-bottom: 32px; transition: color 0.2s; }
-        .back-link:hover { color: var(--deep-blue); }
-        .back-link::before { content: '← '; }
-        .form-card { background: var(--white); border-radius: 12px; box-shadow: 0 4px 24px rgba(0,48,96,0.08); border: 1px solid #E8ECF0; padding: 48px; }
-        .form-section { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px solid #E8ECF0; }
-        .form-section:last-of-type { border-bottom: none; margin-bottom: 0; }
-        .form-section-title { font-size: 13px; font-weight: 700; color: var(--med-blue); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-        .form-group { margin-bottom: 16px; }
-        .form-group.full { grid-column: 1 / -1; }
-        .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--dark-navy); margin-bottom: 6px; }
-        .form-group label em { font-style: normal; color: var(--leaf-green); }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 14px; border: 1.5px solid #D4DAE0; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 14px; color: var(--slate); background: var(--off-white); transition: border-color 0.2s; }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--deep-blue); box-shadow: 0 0 0 3px rgba(0,80,144,0.08); background: var(--white); }
-        .form-group textarea { resize: vertical; min-height: 120px; }
-        .form-group select[multiple] { height: 130px; }
-        .field-note { font-size: 11px; color: var(--cool-gray); margin-top: 5px; font-style: italic; }
-        .turnstile-group { margin: 8px 0 4px; display: flex; flex-direction: column; align-items: flex-start; }
-        .turnstile-group label { display: block; font-size: 13px; font-weight: 600; color: var(--dark-navy); margin-bottom: 8px; }
-        .turnstile-error { display: none; font-size: 12.5px; color: #C0392B; margin-top: 6px; }
-        .turnstile-error.show { display: block; }
-        .submit-btn { width: 100%; padding: 14px; background: var(--deep-blue); color: var(--white); border: none; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.3s; margin-top: 24px; }
-        .submit-btn:hover { background: var(--dark-navy); transform: translateY(-1px); }
-        .submit-btn:disabled { background: #A9B7C4; cursor: not-allowed; transform: none; }
-        .thankyou-overlay { display: none; position: fixed; inset: 0; background: rgba(0,48,96,0.7); z-index: 1000; align-items: center; justify-content: center; }
-        .thankyou-overlay.show { display: flex; }
-        .thankyou-card { background: var(--white); border-radius: 16px; padding: 56px 48px; max-width: 520px; width: 90%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
-        .ty-icon { width: 64px; height: 64px; background: rgba(74,139,44,0.08); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: var(--leaf-green); }
-        .thankyou-card h3 { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--dark-navy); margin-bottom: 16px; }
-        .thankyou-card p { font-size: 15px; color: var(--cool-gray); line-height: 1.8; margin-bottom: 32px; }
-        .thankyou-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-        .btn-home { padding: 11px 28px; background: var(--deep-blue); color: var(--white); border: none; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.3s; }
-        .btn-home:hover { background: var(--dark-navy); }
-        .btn-close { padding: 11px 28px; background: transparent; color: var(--cool-gray); border: 1.5px solid #D4DAE0; border-radius: 6px; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
-        .btn-close:hover { border-color: var(--slate); color: var(--slate); }
-        footer { background: var(--white); padding: 0 60px 24px; margin-top: auto; }
-        .footer-inner { max-width: 1440px; margin: 0 auto; }
-        .footer-line { height: 3px; background: linear-gradient(90deg, var(--deep-blue) 60%, var(--cool-gray) 100%); margin-bottom: 12px; }
-        .footer-urls { font-size: 13px; color: var(--cool-gray); margin-bottom: 2px; }
-        .footer-copy { font-size: 12px; color: #B0B8C0; font-style: italic; }
-        @media (max-width: 700px) { .form-card { padding: 28px 20px; } .header-inner { padding: 12px 24px; } .main { padding: 32px 20px; } .form-grid { grid-template-columns: 1fr; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partner With Us | Essential Cures</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://essentialcures.com/assets/css/ec-layout.css?v=r1-3">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+.form-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
+.form-body{padding:28px 32px 24px;}
+.form-body .lede{font-size:13.5px;color:var(--muted);margin-bottom:22px;line-height:1.6;}
+.section-head{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);border-bottom:1px solid var(--line);padding-bottom:8px;margin:24px 0 16px;grid-column:1 / -1;}
+.section-head:first-child{margin-top:0;}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;}
+.field.span{grid-column:1 / -1;}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--ink);text-transform:capitalize;margin-bottom:6px;}
+.field label .req{color:var(--red);margin-left:2px;}
+.field label .opt{font-weight:400;color:var(--faint);text-transform:none;margin-left:4px;}
+.field .hint{display:block;font-size:12px;color:var(--faint);margin-top:5px;line-height:1.5;}
+.field input,.field textarea,.field select{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--white);border:1px solid #C9D2DA;border-radius:var(--r);padding:10px 12px;min-height:42px;box-sizing:border-box;}
+.field textarea{min-height:110px;resize:vertical;line-height:1.55;}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235F6F7E' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(0,80,144,.12);}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--red);}
+.field .err{display:none;font-size:12px;color:var(--red);margin-top:5px;}
+.field.bad .err{display:block;}
+.chip-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+.chip{padding:7px 14px;border:1px solid #C9D2DA;border-radius:20px;font-size:13px;font-weight:500;color:var(--slate);cursor:pointer;background:var(--white);transition:background .15s,border-color .15s,color .15s;user-select:none;}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--white);}
+.chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+.turnstile-row{margin:20px 0;}
+.turnstile-row .lbl{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px;}
+.formerr{display:none;margin:16px 0 0;}
+.formerr.show{display:grid;}
+.actions{display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:18px 32px;border-top:1px solid var(--line);background:#FAFBFC;}
+.btn{font:inherit;font-size:14px;font-weight:600;padding:11px 24px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;}
+.btn.primary{background:var(--green);color:var(--white);}
+.btn.primary:disabled{background:#B9CCB0;cursor:not-allowed;}
+.btn.ghost{background:var(--white);color:var(--slate);border-color:#C9D2DA;}
+.thankyou{display:none;padding:48px 32px;text-align:left;}
+.thankyou.show{display:block;}
+.thankyou h2{font-size:20px;color:var(--navy);margin-bottom:10px;}
+.thankyou p{font-size:14px;color:var(--muted);line-height:1.7;max-width:60ch;}
+.thankyou .row{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;}
+/* Green-tint title band */
+.title-band.green-tint{background:linear-gradient(135deg,var(--dark-navy) 0%,#006040 100%);}
+@media(max-width:720px){.fields{grid-template-columns:1fr;}.actions{padding-left:18px;padding-right:18px;}}
+</style>
 </head>
 <body>
-<header>
-    <div class="header-inner">
-        <a href="https://essentialcures.com" class="header-brand">
-            <img src="https://essentialcures.com/assets/images/essential-cures-logo.png" alt="Essential Cures">
-            <div class="header-text">
-                <h1>ESSENTIAL CURES INC.</h1>
-                <p>Compliant Solutions. Confident Care.</p>
-            </div>
-        </a>
-        <nav><a href="https://essentialcures.com">Back to Home</a></nav>
-    </div>
-</header>
+<div class="page">
 
-<div class="page-hero">
-    <div class="label">Partner With Us</div>
-    <h2>Let us know about your business.</h2>
-    <p>Tell us who you are and what you offer. Our team will follow up within five business days to explore how we can work together.</p>
+<div class="top-fixed">
+<header class="site-head">
+  <div class="shell head-grid">
+    <div class="head-logo"><img src="https://essentialcures.com/assets/images/essential-cures-logo.png" alt="Essential Cures Inc."></div>
+    <div class="head-id">
+      <div class="org">ESSENTIAL CURES INC.</div>
+      <div class="tag">Compliant Solutions. Confident Care.</div>
+      <div class="title" id="docTitle">Partner With Us</div>
+    </div>
+    <dl class="head-ctrl" aria-label="Document control">
+      <dt>Document</dt><dd>EC-PUR-FRM-001</dd>
+      <dt>Revision</dt><dd>R1</dd>
+      <dt>Effective</dt><dd>2026-11-28</dd>
+    </dl>
+  </div>
+  <div class="stripes"></div>
+</header>
+<div class="ctrl-strip" role="note" aria-label="Document control">
+  <div class="id"><span>EC-PUR-FRM-001</span><span style="color:var(--faint);font-weight:500;margin:0 8px">|</span>Supplier Pre-Qualification Form</div>
+  <div class="stmt">This online version is the current approved issue. Printed or downloaded copies are uncontrolled.</div>
+</div>
 </div>
 
-<main class="main">
-    <a href="https://essentialcures.com" class="back-link">Back to essentialcures.com</a>
-    <div class="form-card">
-        <form action='https://forms.zohopublic.com/faisalkhanessenti1/form/33SupplierPreQualificationFormECPURFRM001/formperma/N8aBZ0puk9NverzYazlf97TwZwflEQHoeHK22zPtFVY/htmlRecords/submit' name='form' id='partnerForm' method='POST' accept-charset='UTF-8' enctype='multipart/form-data' onsubmit='return handleSubmit(event)'>
-        <input type="hidden" name="zf_referrer_name" value="">
-        <input type="hidden" name="zf_redirect_url" value="">
-        <input type="hidden" name="zc_gad" value="">
-        <input type="hidden" name="SingleLine5" value="Supplier/Distributor">
-
-        <!-- SECTION 1: Business Information -->
-        <div class="form-section">
-            <div class="form-section-title">Business Information</div>
-            <div class="form-grid">
-                <div class="form-group">
-                    <label>Business Name <em>*</em></label>
-                    <input type="text" name="SingleLine" maxlength="255" required placeholder="Company or organization name" />
-                </div>
-                <div class="form-group">
-                    <label>Business Type</label>
-                    <input type="text" name="SingleLine5" maxlength="255" placeholder="e.g. Manufacturer, Distributor, Wholesaler" />
-                </div>
-                <div class="form-group">
-                    <label>Distribution Territory</label>
-                    <select name="Dropdown4">
-                        <option value="-Select-">-Select-</option>
-                        <option>Canada (All Provinces)</option>
-                        <option>British Columbia</option>
-                        <option>Alberta</option>
-                        <option>Saskatchewan</option>
-                        <option>Manitoba</option>
-                        <option>Ontario</option>
-                        <option>Quebec</option>
-                        <option>Atlantic Canada</option>
-                        <option>Northern Canada</option>
-                        <option>United States</option>
-                        <option>Western US</option>
-                        <option>Eastern US</option>
-                        <option>Central US</option>
-                        <option>Mexico</option>
-                        <option>Global</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Website</label>
-                    <input type="url" name="Website" maxlength="255" placeholder="https://" />
-                </div>
-            </div>
-        </div>
-
-        <!-- SECTION 2: Business Address -->
-        <div class="form-section">
-            <div class="form-section-title">Business Address</div>
-            <div class="form-group full">
-                <label>Street Address</label>
-                <input type="text" name="AddressLine1" maxlength="255" placeholder="Street address" />
-            </div>
-            <div class="form-group full">
-                <label>Address Line 2</label>
-                <input type="text" name="AddressLine2" maxlength="255" placeholder="Suite, unit, building (optional)" />
-            </div>
-            <div class="form-grid">
-                <div class="form-group">
-                    <label>City</label>
-                    <input type="text" name="City" maxlength="255" placeholder="City" />
-                </div>
-                <div class="form-group">
-                    <label>State / Region / Province</label>
-                    <input type="text" name="State" maxlength="255" placeholder="State, region or province" />
-                </div>
-                <div class="form-group">
-                    <label>Postal / Zip Code</label>
-                    <input type="text" name="Zip" maxlength="20" placeholder="Postal or zip code" />
-                </div>
-                <div class="form-group">
-                    <label>Country</label>
-                    <select name="Country">
-                        <option value="-Select-">-Select-</option>
-                        <option>Canada</option><option>United States</option><option>Mexico</option>
-                        <option>United Kingdom</option><option>Australia</option><option>Germany</option>
-                        <option>France</option><option>Italy</option><option>Spain</option>
-                        <option>Netherlands</option><option>Belgium</option><option>Switzerland</option>
-                        <option>Sweden</option><option>Norway</option><option>Denmark</option>
-                        <option>Finland</option><option>Poland</option><option>Czech Republic</option>
-                        <option>Austria</option><option>Portugal</option><option>Ireland</option>
-                        <option>Japan</option><option>South Korea</option><option>China</option>
-                        <option>India</option><option>Singapore</option><option>Malaysia</option>
-                        <option>Thailand</option><option>Vietnam</option><option>Indonesia</option>
-                        <option>Philippines</option><option>Taiwan</option><option>Hong Kong</option>
-                        <option>Brazil</option><option>Argentina</option><option>Chile</option>
-                        <option>Colombia</option><option>Peru</option><option>South Africa</option>
-                        <option>Nigeria</option><option>Kenya</option><option>Egypt</option>
-                        <option>UAE</option><option>Saudi Arabia</option><option>Israel</option>
-                        <option>Turkey</option><option>New Zealand</option><option>Other</option>
-                    </select>
-                </div>
-            </div>
-        </div>
-
-        <!-- SECTION 3: Contact Information -->
-        <div class="form-section">
-            <div class="form-section-title">Contact Information</div>
-            <div class="form-grid">
-                <div class="form-group">
-                    <label>First Name</label>
-                    <input type="text" name="SingleLine2" maxlength="255" placeholder="First name" />
-                </div>
-                <div class="form-group">
-                    <label>Last Name</label>
-                    <input type="text" name="SingleLine3" maxlength="255" placeholder="Last name" />
-                </div>
-                <div class="form-group">
-                    <label>Job Title</label>
-                    <input type="text" name="SingleLine4" maxlength="255" placeholder="Your role or title" />
-                </div>
-                <div class="form-group">
-                    <label>Email <em>*</em></label>
-                    <input type="email" id="emailField" name="Email" maxlength="255" required placeholder="you@company.com" />
-                </div>
-                <div class="form-group">
-                    <label>Phone</label>
-                    <input type="tel" name="PhoneNumber" maxlength="20" placeholder="Including country code" />
-                </div>
-                <div class="form-group">
-                    <label>Preferred Contact Method</label>
-                    <select name="Dropdown">
-                        <option value="-Select-">-Select-</option>
-                        <option>Email</option><option>Phone</option><option>Either</option>
-                    </select>
-                </div>
-            </div>
-        </div>
-
-        <!-- SECTION 4: Products Offered -->
-        <div class="form-section">
-            <div class="form-section-title">Products Offered</div>
-            <div class="form-grid">
-                <div class="form-group">
-                    <label>Product Categories Offered</label>
-                    <select name="MultipleChoice" multiple>
-                        <option>PPE / IPC</option>
-                        <option>Exam Consumables</option>
-                        <option>Wound Care</option>
-                        <option>Facility Supplies</option>
-                        <option>Class I Medical Devices</option>
-                        <option>Class II Medical Devices</option>
-                        <option>NHP</option>
-                        <option>Surgical Instruments</option>
-                        <option>Other</option>
-                    </select>
-                    <p class="field-note">* Select all that apply. Hold Ctrl (Windows) or Cmd (Mac) to select multiple.</p>
-                </div>
-                <div class="form-group">
-                    <label>How Did You Hear About Us</label>
-                    <select name="SingleLine6">
-                        <option value="-Select-">-Select-</option>
-                        <option>LinkedIn</option>
-                        <option>Web Search</option>
-                        <option>Referral</option>
-                        <option>Trade Show</option>
-                        <option>Cold Outreach</option>
-                        <option>Other</option>
-                    </select>
-                </div>
-            </div>
-        </div>
-
-        <!-- SECTION 5: Tell Us More -->
-        <div class="form-section">
-            <div class="form-section-title">Tell Us More</div>
-            <div class="form-group">
-                <label>Tell us about your business and what you are looking to achieve</label>
-                <textarea name="SingleLine7" maxlength="65535" placeholder="Brief overview of your company, what you supply, and how you see working with Essential Cures."></textarea>
-            </div>
-
-            <!-- Cloudflare Turnstile CAPTCHA -->
-            <div class="turnstile-group">
-                <label>Verify you're human <em style="color:#C0392B;">*</em></label>
-                <div class="cf-turnstile" data-sitekey="0x4AAAAAAEFjJFkYOcO5d-uj" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired"></div>
-                <p class="turnstile-error" id="turnstileError">Please complete the verification above before submitting.</p>
-            </div>
-        </div>
-
-        <button type="submit" class="submit-btn" id="submitBtn">Submit Interest</button>
-        </form>
+<section class="title-band green-tint">
+  <div class="shell">
+    <div class="title-row">
+      <div>
+        <h1>Partner With Us</h1>
+        <div class="ref">Let Us Know About Your Business.</div>
+      </div>
+      <span class="status open">Open For Submissions</span>
     </div>
-</main>
+  </div>
+</section>
 
-<div class="thankyou-overlay" id="thankyouOverlay">
-    <div class="thankyou-card">
-        <div class="ty-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"/>
-            </svg>
+<div class="workspace" style="padding-top:28px;padding-bottom:48px;">
+  <main class="main" id="main" aria-live="polite" style="max-width:900px;">
+
+    <div class="form-card" id="formCard">
+      <div class="form-body">
+        <p class="lede">Complete this form to begin the Essential Cures supplier pre-qualification process. We review every submission and will follow up within five business days.</p>
+
+        <div class="fields">
+
+          <div class="section-head">Business Information</div>
+
+          <div class="field span" id="w-SingleLine"><label for="SingleLine">Business or Organisation Name<span class="req">*</span></label><input type="text" id="SingleLine" name="SingleLine" autocomplete="organization"><span class="err">Business or organisation name is required.</span></div>
+          <div class="field span" id="w-SingleLine5"><label for="SingleLine5">Business Type<span class="opt">(optional)</span></label><input type="text" id="SingleLine5" name="SingleLine5" placeholder="e.g. Distributor, Manufacturer, Wholesaler"><span class="hint">Describe your role in the supply chain.</span></div>
+          <div class="field" id="w-SingleLine3"><label for="SingleLine3">Year Established<span class="opt">(optional)</span></label><input type="text" id="SingleLine3" name="SingleLine3" placeholder="e.g. 2010"></div>
+          <div class="field" id="w-SingleLine4"><label for="SingleLine4">Website<span class="opt">(optional)</span></label><input type="url" id="SingleLine4" name="SingleLine4" autocomplete="url" placeholder="https://"></div>
+
+          <div class="section-head">Business Address</div>
+
+          <div class="field span" id="w-AddressLine1"><label for="AddressLine1">Street Address<span class="opt">(optional)</span></label><input type="text" id="AddressLine1" name="AddressLine1" autocomplete="street-address"></div>
+          <div class="field span" id="w-AddressLine2"><label for="AddressLine2">Suite / Unit<span class="opt">(optional)</span></label><input type="text" id="AddressLine2" name="AddressLine2" autocomplete="address-line2"></div>
+          <div class="field" id="w-City"><label for="City">City<span class="opt">(optional)</span></label><input type="text" id="City" name="City" autocomplete="address-level2"></div>
+          <div class="field" id="w-State"><label for="State">Province / State<span class="opt">(optional)</span></label><input type="text" id="State" name="State" autocomplete="address-level1"></div>
+          <div class="field" id="w-Zip"><label for="Zip">Postal / ZIP Code<span class="opt">(optional)</span></label><input type="text" id="Zip" name="Zip" autocomplete="postal-code"></div>
+          <div class="field" id="w-Country"><label for="Country">Country<span class="opt">(optional)</span></label><input type="text" id="Country" name="Country" autocomplete="country-name"></div>
+
+          <div class="section-head">Contact Information</div>
+
+          <div class="field" id="w-Name_First"><label for="Name_First">First Name<span class="opt">(optional)</span></label><input type="text" id="Name_First" name="Name_First" autocomplete="given-name"></div>
+          <div class="field" id="w-Name_Last"><label for="Name_Last">Last Name<span class="opt">(optional)</span></label><input type="text" id="Name_Last" name="Name_Last" autocomplete="family-name"></div>
+          <div class="field span" id="w-Email"><label for="Email">Email Address<span class="req">*</span></label><input type="email" id="Email" name="Email" autocomplete="email" placeholder="you@organization.com"><span class="err">A valid email address is required.</span></div>
+          <div class="field" id="w-PhoneNumber_countrycode"><label for="PhoneNumber_countrycode">Phone<span class="opt">(optional)</span></label><input type="tel" id="PhoneNumber_countrycode" name="PhoneNumber_countrycode" autocomplete="tel"></div>
+
+          <div class="section-head">Products You Supply</div>
+
+          <div class="field span" id="w-MultipleChoice">
+            <label>Product Categories<span class="opt">(select all that apply)</span></label>
+            <div class="chip-group" id="chipGroup" role="group" aria-label="Product categories">
+              <button type="button" class="chip" aria-pressed="false" data-val="Medical Consumables">Medical Consumables</button>
+              <button type="button" class="chip" aria-pressed="false" data-val="Surgical Instruments">Surgical Instruments</button>
+              <button type="button" class="chip" aria-pressed="false" data-val="Diagnostic Equipment">Diagnostic Equipment</button>
+              <button type="button" class="chip" aria-pressed="false" data-val="PPE &amp; Safety">PPE &amp; Safety</button>
+              <button type="button" class="chip" aria-pressed="false" data-val="Lab Supplies">Lab Supplies</button>
+              <button type="button" class="chip" aria-pressed="false" data-val="Rehabilitation &amp; Mobility">Rehabilitation &amp; Mobility</button>
+              <button type="button" class="chip" aria-pressed="false" data-val="Wound Care">Wound Care</button>
+              <button type="button" class="chip" aria-pressed="false" data-val="Patient Monitoring">Patient Monitoring</button>
+              <button type="button" class="chip" aria-pressed="false" data-val="Sterilisation &amp; Infection Control">Sterilisation &amp; Infection Control</button>
+              <button type="button" class="chip" aria-pressed="false" data-val="Other">Other</button>
+            </div>
+            <input type="hidden" id="MultipleChoice" name="MultipleChoice">
+            <span class="hint">Your selection helps us route your application to the right procurement team.</span>
+          </div>
+
+          <div class="section-head">Additional Information</div>
+
+          <div class="field span" id="w-MultiLine"><label for="MultiLine">Tell Us About Your Business<span class="opt">(optional)</span></label><textarea id="MultiLine" name="MultiLine" placeholder="Describe your products, certifications, annual supply capacity, or any other details that would help us evaluate your application."></textarea></div>
+          <div class="field span" id="w-SingleLine6"><label for="SingleLine6">How Did You Hear About Us?<span class="opt">(optional)</span></label><input type="text" id="SingleLine6" name="SingleLine6" placeholder="e.g. Google, LinkedIn, referral"></div>
+
         </div>
-        <h3>Thank you for your interest.</h3>
-        <p>We have received your submission. Our team will review your information and follow up within five business days to discuss next steps.</p>
-        <div class="thankyou-actions">
-            <a href="https://essentialcures.com" class="btn-home">Back to Home</a>
-            <button class="btn-close" onclick="window.close()">Close</button>
+
+        <div class="turnstile-row">
+          <div class="lbl">Verify You Are Human<span style="color:var(--red);margin-left:2px;">*</span></div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAEFjJFkYOcO5d-uj" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired"></div>
         </div>
+
+        <div class="notice stop formerr" id="formErr">
+          <div class="body"><strong>Please Correct The Following</strong><ul id="errList"></ul></div>
+        </div>
+
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="btnSubmit" onclick="submitForm()">Submit Application</button>
+      </div>
     </div>
+
+    <div class="thankyou" id="thankYou">
+      <h2>Application Submitted. Thank You.</h2>
+      <p>We have received your supplier application and will review it within five business days. If we require additional information, a member of our procurement team will contact you at the email address provided.</p>
+      <div class="row">
+        <a class="btn ghost" href="https://essentialcures.com" style="text-decoration:none;">Return To Website</a>
+      </div>
+    </div>
+
+  </main>
 </div>
 
 <footer>
-    <div class="footer-inner">
-        <div class="footer-line"></div>
-        <p class="footer-urls">essentialcures.com  |  essentialcures.ca</p>
-        <p class="footer-copy">&copy; 2026 Essential Cures Inc.</p>
+  <div class="tagbar"><div>Compliant Solutions. Confident Care.</div><div>Quality Built In. Not Bolted On.</div></div>
+  <div class="site-foot">
+    <div class="foot-line"></div>
+    <div class="shell foot-row">
+      <div class="urls">essentialcures.com | essentialcures.ca</div>
+      <div class="copy">&copy; 2026 Essential Cures Inc. All Rights Reserved</div>
     </div>
+  </div>
 </footer>
 
+</div>
+
+<div class="wait-overlay" id="waitOverlay" role="status" aria-live="polite">
+  <div class="wait-card">
+    <div class="wait-stripes"></div>
+    <div class="wait-body">
+      <div class="wait-spinner"></div>
+      <div class="wait-title">Submitting Your Application</div>
+      <p class="wait-text">We are delivering your application. This usually takes a few seconds.</p>
+      <div class="wait-warn">Please do not close, refresh, or navigate away from this page until it is finished.</div>
+    </div>
+  </div>
+</div>
+
+<div class="it-float">
+  <button class="it-tab" type="button" aria-expanded="false" aria-controls="itPanel" onclick="toggleIT()">Technical Support</button>
+  <div class="it-panel" id="itPanel" role="dialog" aria-label="Technical support">
+    <button class="it-close" type="button" aria-label="Close" onclick="toggleIT()">&times;</button>
+    <h4>Technical Issues?</h4>
+    <p>Having trouble with the form? Please email our EC-IT team with a description of the problem.</p>
+    <a href="mailto:itsupport@essentialcures.com">Email IT Support</a>
+  </div>
+</div>
+
 <script>
-    const params = new URLSearchParams(window.location.search);
-    const email = params.get('email');
-    if (email) {
-        const ef = document.getElementById('emailField');
-        if (ef) ef.value = decodeURIComponent(email);
-    }
+const FORM_ACTION = 'https://forms.zohopublic.com/faisalkhanessenti1/form/33SupplierPreQualificationFormECPURFRM001/formperma/N8aBZ0puk9NverzYazlf97TwZwflEQHoeHK22zPtFVY/htmlRecords/submit';
 
-    let turnstileVerified = false;
+let turnstileOk = false;
 
-    function onTurnstileSuccess(token) {
-        turnstileVerified = true;
-        document.getElementById('turnstileError').classList.remove('show');
-    }
+function onTurnstileSuccess(){ turnstileOk = true; }
+function onTurnstileExpired(){ turnstileOk = false; }
 
-    function onTurnstileExpired() {
-        turnstileVerified = false;
-    }
+function toggleIT(){
+  const open = document.getElementById('itPanel').classList.toggle('open');
+  document.querySelector('.it-tab').setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && document.getElementById('itPanel').classList.contains('open')) toggleIT();
+});
 
-    function handleSubmit(e) {
-        e.preventDefault();
+// Chip toggle
+(function(){
+  const chips = document.querySelectorAll('.chip');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const pressed = chip.getAttribute('aria-pressed') === 'true';
+      chip.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      syncChips();
+    });
+  });
+  function syncChips(){
+    const vals = Array.from(document.querySelectorAll('.chip[aria-pressed="true"]')).map(c => c.dataset.val);
+    document.getElementById('MultipleChoice').value = vals.join(';');
+  }
+})();
 
-        if (!turnstileVerified) {
-            document.getElementById('turnstileError').classList.add('show');
-            document.querySelector('.turnstile-group').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            return false;
-        }
+function val(id){ const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+function mark(id, bad){ const w = document.getElementById('w-' + id); if(w) w.classList.toggle('bad', !!bad); return !bad; }
 
-        const form = document.getElementById('partnerForm');
-        const submitBtn = document.getElementById('submitBtn');
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending...';
+function showErrors(errors){
+  const box = document.getElementById('formErr');
+  document.getElementById('errList').innerHTML = errors.map(e => `<li>${e}</li>`).join('');
+  box.classList.toggle('show', errors.length > 0);
+  if(errors.length) box.scrollIntoView({behavior:'smooth', block:'center'});
+  return errors.length === 0;
+}
 
-        const data = new FormData(form);
-        fetch(form.action, { method: 'POST', body: data, mode: 'no-cors' })
-            .then(() => { document.getElementById('thankyouOverlay').classList.add('show'); })
-            .catch(() => { document.getElementById('thankyouOverlay').classList.add('show'); })
-            .finally(() => {
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Submit Interest';
-            });
-        return false;
-    }
+function wait(on){
+  document.getElementById('waitOverlay').classList.toggle('open', !!on);
+}
+
+// Pre-fill email from URL param
+(function(){
+  const p = new URLSearchParams(location.search).get('email');
+  if(p){ const el = document.getElementById('Email'); if(el) el.value = decodeURIComponent(p); }
+})();
+
+function submitForm(){
+  const errs = [];
+  if(!mark('SingleLine', !val('SingleLine'))) errs.push('Business or organisation name is required.');
+  if(!mark('Email', !emailOk(val('Email')))) errs.push('A valid email address is required.');
+  if(!turnstileOk) errs.push('Please complete the human verification.');
+  if(!showErrors(errs)) return;
+
+  document.getElementById('btnSubmit').disabled = true;
+  wait(true);
+
+  const data = new FormData();
+  ['SingleLine','SingleLine3','SingleLine4','SingleLine5','SingleLine6',
+   'AddressLine1','AddressLine2','City','State','Zip','Country',
+   'Name_First','Name_Last','Email','PhoneNumber_countrycode',
+   'MultipleChoice','MultiLine'].forEach(k => {
+    const v = val(k); if(v) data.append(k, v);
+  });
+
+  fetch(FORM_ACTION, { method: 'POST', body: data, mode: 'no-cors' })
+    .then(() => { wait(false); showThankYou(); })
+    .catch(() => { wait(false); showThankYou(); });
+}
+
+function showThankYou(){
+  document.getElementById('formCard').style.display = 'none';
+  document.getElementById('thankYou').classList.add('show');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
 </script>
 </body>
 </html>
