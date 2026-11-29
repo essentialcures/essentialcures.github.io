@@ -12,7 +12,7 @@
   Revision notes (2026-11-28):
    - Rebuilt on the R1 master shell used by hubs, policies and guides.
    - Gate request also carries turnstileToken for server-side verification (worker to verify).
-   - Worker contract unchanged: POST /api/cm27/customer/gate and /customer/submit, same payload keys.
+   - Worker contract unchanged: POST /api/onboarding/customer/gate and /customer/submit (ec-onboarding-worker), same payload keys; submit sends X-Form-Session from the gate.
    - CASL: a "Yes" is Express consent given through this Web Form. The customer no longer
      picks a consent type or method. Marketing and promotional messages are separate, optional,
      unticked opt-ins (caslMarketingOptIn, caslPromotionalOptIn). The consent statement and its
@@ -465,7 +465,7 @@ const DOC = {
   // Document control is assigned in the ISO re-sync after full deal testing.
   number: 'EC-SAL-FRM-002', revision: '', effective: '',
   title: 'Customer Care Profile',
-  worker: 'https://essentialcures.com/api/cm27',
+  worker: 'https://essentialcures.com/api/onboarding',
   // CASL s.10: the consent request must give the sender's mailing address.
   // REQUIRED BEFORE GO-LIVE: Essential Cures Inc. registered mailing address.
   mailingAddress: '',
@@ -512,6 +512,7 @@ let gate = {accountId:'',accountName:'',contactId:'',reason:''};
 let reason = '';
 let turnstileOk = false;
 let turnstileToken = '';
+let formSession = '';
 let consent = '';
 let current = 'verify';
 let cats = {};
@@ -728,6 +729,8 @@ async function verifyGate(){
     const resp = await fetch(DOC.worker + '/customer/gate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({accountName:company, contactEmail:email, submissionType:r, turnstileToken:turnstileToken})});
     const d = await resp.json();
     wait(false); $('btnVerify').disabled = false; resetTurnstile();
+    if(d.formSession) formSession = d.formSession;
+    if(resp.status === 403 && d.turnstile === false){ showErrors('verify', [d.reason || 'Human verification failed. Please complete the check again.']); return; }
     if(d.status === 'allow'){
       gate = {accountId:d.accountId||'', accountName:d.accountName||company, contactId:d.contactId||'', reason:d.submissionType||r};
       startProfile(d.submissionType || r); return;
@@ -878,12 +881,15 @@ async function submitForm(){
   $('btnSubmit').disabled = true;
   wait(true, 'Submitting Your Profile', 'We are recording your profile. This usually takes a few seconds.');
   try{
-    const resp = await fetch(DOC.worker + '/customer/submit', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+    const resp = await fetch(DOC.worker + '/customer/submit', {method:'POST', headers:{'Content-Type':'application/json', 'X-Form-Session': formSession}, body:JSON.stringify(payload)});
     const d = await resp.json();
     wait(false);
     if(d.status === 'success'){
       $('doneBody').innerHTML = `<h2>Customer Care Profile Received</h2><p>Thank you. Your profile has been received and your account will be updated within 2 business days. A member of our team may contact you if more information is needed.</p>${emailCopy ? `<div class="notice info"><div class="body"><strong>Submission Summary Requested</strong>A summary will be sent to <a href="mailto:${esc(email)}">${esc(email)}</a>.</div></div>` : ''}<div class="row"><a class="btn primary" href="https://essentialcures.com" style="text-decoration:none">Return To Website</a></div>`;
       go('done');
+    } else if(resp.status === 401){
+      $('btnSubmit').disabled = false;
+      showErrors('review', [(d.reason || 'Your session has ended.') + ' Return to the first step, complete the human verification and select Verify again. Your answers are kept.']);
     } else {
       $('btnSubmit').disabled = false;
       showErrors('review', [d.message || d.reason || 'The submission could not be completed. Please try again.']);
