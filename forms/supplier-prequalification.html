@@ -297,7 +297,7 @@ body>.page>footer{margin-top:auto;}
             <div class="field" id="w-c1First"><label for="c1First">First Name<span class="req">*</span></label><input type="text" id="c1First" autocomplete="given-name"><span class="err">First name is required.</span></div>
             <div class="field" id="w-c1Last"><label for="c1Last">Last Name<span class="req">*</span></label><input type="text" id="c1Last" autocomplete="family-name"><span class="err">Last name is required.</span></div>
             <div class="field"><label for="c1Email">Email Address</label><input type="email" id="c1Email" readonly><span class="hint">Taken from verification. Receives purchase orders and quality and regulatory notices.</span></div>
-            <div class="field" id="w-c1Phone"><label for="c1Phone">Phone</label><input type="tel" id="c1Phone" maxlength="20" autocomplete="tel"><span class="err">Enter a valid phone number.</span></div>
+            <div class="field" id="w-c1Phone"><label for="c1Phone">Phone</label><input type="tel" id="c1Phone" maxlength="20" placeholder="(204) 442-2555" oninput="fmtPhone(this)" autocomplete="tel"><span class="err">Enter a valid phone number, such as (204) 442-2555, or an international number starting with +.</span></div>
             <div class="field"><label for="c1Title">Job Title</label><input type="text" id="c1Title"></div>
             <div class="field"><label for="c1Role">Function</label><select id="c1Role" data-list="FUNCTIONS"></select></div>
             <div class="field"><label for="c1Pref">Preferred Communication</label><select id="c1Pref" data-list="PREF"></select></div>
@@ -306,21 +306,21 @@ body>.page>footer{margin-top:auto;}
         <div class="contact-card">
           <h3>Accounts Receivable Contact</h3>
           <label class="check"><input type="checkbox" id="arSame" checked onchange="toggleContact('ar')"><span><b>The primary contact handles invoices and payments.</b></span></label>
-          <div class="fields" id="arBlock" hidden>
+          <div class="fields" id="arBlock">
             <div class="field"><label for="arFirst">First Name</label><input type="text" id="arFirst"></div>
             <div class="field" id="w-arLast"><label for="arLast">Last Name</label><input type="text" id="arLast"><span class="err">Last name is required for this contact.</span></div>
             <div class="field" id="w-arEmail"><label for="arEmail">Email Address</label><input type="email" id="arEmail" placeholder="accounts.receivable@company.com"><span class="err">Enter a valid email address.</span></div>
-            <div class="field" id="w-arPhone"><label for="arPhone">Phone</label><input type="tel" id="arPhone" maxlength="20"><span class="err">Enter a valid phone number.</span></div>
+            <div class="field" id="w-arPhone"><label for="arPhone">Phone</label><input type="tel" id="arPhone" maxlength="20" placeholder="(204) 442-2555" oninput="fmtPhone(this)"><span class="err">Enter a valid phone number, such as (204) 442-2555, or an international number starting with +.</span></div>
           </div>
         </div>
         <div class="contact-card">
           <h3>Order Desk Contact</h3>
           <label class="check"><input type="checkbox" id="odSame" checked onchange="toggleContact('od')"><span><b>The primary contact handles orders and deliveries.</b></span></label>
-          <div class="fields" id="odBlock" hidden>
+          <div class="fields" id="odBlock">
             <div class="field"><label for="odFirst">First Name</label><input type="text" id="odFirst"></div>
             <div class="field" id="w-odLast"><label for="odLast">Last Name</label><input type="text" id="odLast"><span class="err">Last name is required for this contact.</span></div>
             <div class="field" id="w-odEmail"><label for="odEmail">Email Address</label><input type="email" id="odEmail" placeholder="orders@company.com"><span class="err">Enter a valid email address.</span></div>
-            <div class="field" id="w-odPhone"><label for="odPhone">Phone</label><input type="tel" id="odPhone" maxlength="20"><span class="err">Enter a valid phone number.</span></div>
+            <div class="field" id="w-odPhone"><label for="odPhone">Phone</label><input type="tel" id="odPhone" maxlength="20" placeholder="(204) 442-2555" oninput="fmtPhone(this)"><span class="err">Enter a valid phone number, such as (204) 442-2555, or an international number starting with +.</span></div>
           </div>
         </div>
         <div class="notice stop formerr" id="err-company"><div class="body"><strong>Please Correct The Following</strong><ul></ul></div></div>
@@ -606,7 +606,21 @@ function mark(id, bad){ const w = $('w-' + id); if(w) w.classList.toggle('bad', 
    Helpers
 --------------------------------------------------------------------------- */
 function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-function phoneOk(v){ const d = (v||'').replace(/\D/g,''); return d.length >= 7 && d.length <= 15; }
+// North American numbers format as (204) 442-2555 while typing. A number starting with + is kept as international.
+function fmtPhone(el){
+  const v = el.value;
+  if(v.trim().startsWith('+')){ el.value = '+' + v.replace(/[^0-9 ]/g,'').replace(/^\s+/,'').slice(0,18); return; }
+  let d = v.replace(/\D/g,''); if(d.charAt(0) === '1') d = d.slice(1); d = d.slice(0,10);
+  el.value = d.length > 6 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0,3)}) ${d.slice(3)}` : d.length ? `(${d}` : '';
+}
+function phoneOk(v){
+  v = (v||'').trim(); if(!v) return true;
+  const d = v.replace(/\D/g,'');
+  if(v.startsWith('+')) return d.length >= 8 && d.length <= 15;
+  return /^[2-9]\d{2}[2-9]\d{6}$/.test(d);
+}
+// Stored as +12044422555 for North American numbers, as typed for international ones.
+function phoneStore(v){ v = (v||'').trim(); if(!v) return ''; if(v.startsWith('+')) return '+' + v.replace(/\D/g,''); const d = v.replace(/\D/g,''); return d.length === 10 ? '+1' + d : v; }
 function fmtNumber(el){ const r = el.value.replace(/[^0-9]/g,''); el.value = r ? parseInt(r,10).toLocaleString('en-CA') : ''; }
 // Canadian postal codes are stored as A1A 1A1; other countries as typed.
 function fmtPostalCode(v, country){ const c = (v||'').toUpperCase().replace(/[^A-Z0-9]/g,''); return country === 'Canada' && c.length === 6 ? c.slice(0,3) + ' ' + c.slice(3) : (v||'').trim().toUpperCase(); }
@@ -741,13 +755,19 @@ function declarationsPayload(){
 /* ---------------------------------------------------------------------------
    Contacts and references
 --------------------------------------------------------------------------- */
-function toggleContact(p){ const same = $(p + 'Same').checked; $(p + 'Block').hidden = same; if(same) ['First','Last','Email','Phone'].forEach(k => { $(p + k).value = ''; mark(p + k, false); }); }
+// When the primary contact covers the role, the fields show the primary contact's details and cannot be edited.
+function toggleContact(p){
+  const same = $(p + 'Same').checked;
+  const src = {First:'c1First', Last:'c1Last', Email:'c1Email', Phone:'c1Phone'};
+  ['First','Last','Email','Phone'].forEach(k => { $(p + k).disabled = same; $(p + k).value = same ? val(src[k]) : ''; mark(p + k, false); });
+}
+function syncSameContacts(){ ['ar','od'].forEach(p => { if($(p + 'Same').checked) toggleContact(p); }); }
 function contactsPayload(){
-  const list = [{slot:'Primary', firstName:val('c1First'), lastName:val('c1Last'), email:val('c1Email'), phone:val('c1Phone'), jobTitle:val('c1Title'), functionalRole:val('c1Role'), preferredContact:val('c1Pref')}];
-  if(!$('arSame').checked) list.push({slot:'Accounts Receivable', firstName:val('arFirst'), lastName:val('arLast'), email:val('arEmail'), phone:val('arPhone')});
-  else list.push({slot:'Accounts Receivable', firstName:val('c1First'), lastName:val('c1Last'), email:val('c1Email'), phone:val('c1Phone')});
-  if(!$('odSame').checked) list.push({slot:'Order Desk', firstName:val('odFirst'), lastName:val('odLast'), email:val('odEmail'), phone:val('odPhone')});
-  else list.push({slot:'Order Desk', firstName:val('c1First'), lastName:val('c1Last'), email:val('c1Email'), phone:val('c1Phone')});
+  const list = [{slot:'Primary', firstName:val('c1First'), lastName:val('c1Last'), email:val('c1Email'), phone:phoneStore(val('c1Phone')), jobTitle:val('c1Title'), functionalRole:val('c1Role'), preferredContact:val('c1Pref')}];
+  if(!$('arSame').checked) list.push({slot:'Accounts Receivable', firstName:val('arFirst'), lastName:val('arLast'), email:val('arEmail'), phone:phoneStore(val('arPhone'))});
+  else list.push({slot:'Accounts Receivable', firstName:val('c1First'), lastName:val('c1Last'), email:val('c1Email'), phone:phoneStore(val('c1Phone'))});
+  if(!$('odSame').checked) list.push({slot:'Order Desk', firstName:val('odFirst'), lastName:val('odLast'), email:val('odEmail'), phone:phoneStore(val('odPhone'))});
+  else list.push({slot:'Order Desk', firstName:val('c1First'), lastName:val('c1Last'), email:val('c1Email'), phone:phoneStore(val('c1Phone'))});
   return list;
 }
 function renderRefs(){
@@ -756,9 +776,9 @@ function renderRefs(){
     <div class="field"><label for="r${i}Contact">Contact Name</label><input type="text" id="r${i}Contact"></div>
     <div class="field"><label for="r${i}Rel">Relationship</label><input type="text" id="r${i}Rel" placeholder="Customer since 2021"></div>
     <div class="field" id="w-r${i}Email"><label for="r${i}Email">Email</label><input type="email" id="r${i}Email"><span class="err">Enter a valid email address.</span></div>
-    <div class="field"><label for="r${i}Phone">Phone</label><input type="tel" id="r${i}Phone" maxlength="20"></div></div></div>`).join('');
+    <div class="field"><label for="r${i}Phone">Phone</label><input type="tel" id="r${i}Phone" maxlength="20" placeholder="(204) 442-2555" oninput="fmtPhone(this)"></div></div></div>`).join('');
 }
-const refsPayload = () => [1,2,3].map(i => ({company:val(`r${i}Company`), contact:val(`r${i}Contact`), relationship:val(`r${i}Rel`), email:val(`r${i}Email`), phone:val(`r${i}Phone`)})).filter(r => r.company || r.contact);
+const refsPayload = () => [1,2,3].map(i => ({company:val(`r${i}Company`), contact:val(`r${i}Contact`), relationship:val(`r${i}Rel`), email:val(`r${i}Email`), phone:phoneStore(val(`r${i}Phone`))})).filter(r => r.company || r.contact);
 
 /* ---------------------------------------------------------------------------
    Gate
@@ -775,6 +795,7 @@ function startForm(r){
   reason = r;
   $('f_companyName').value = gate.vendorName || val('gateCompany');
   $('c1Email').value = val('gateEmail');
+  syncSameContacts();
   go('profile');
 }
 async function verifyGate(){
@@ -841,19 +862,19 @@ async function next(screen){
   } else if(screen === 'company'){
     if(!mark('c1First', !val('c1First'))) e.push('Primary contact first name is required.');
     if(!mark('c1Last', !val('c1Last'))) e.push('Primary contact last name is required.');
-    if(val('c1Phone') && !mark('c1Phone', !phoneOk(val('c1Phone')))) e.push('Primary contact phone is not valid.'); else mark('c1Phone', false);
+    if(!mark('c1Phone', !phoneOk(val('c1Phone')))) e.push('Primary contact phone must be a 10-digit number, such as (204) 442-2555, or an international number starting with +.');
     [['ar','Accounts receivable'],['od','Order desk']].forEach(([p, nm]) => {
       if($(p + 'Same').checked) return;
       if(!mark(p + 'Last', !val(p + 'Last'))) e.push(nm + ' contact last name is required.');
       if(!mark(p + 'Email', !emailOk(val(p + 'Email')))) e.push(nm + ' contact needs a valid email address.');
-      if(val(p + 'Phone') && !mark(p + 'Phone', !phoneOk(val(p + 'Phone')))) e.push(nm + ' contact phone is not valid.'); else mark(p + 'Phone', false);
+      if(!mark(p + 'Phone', !phoneOk(val(p + 'Phone')))) e.push(nm + ' contact phone must be a 10-digit number or an international number starting with +.');
     });
     const y = val('f_yearEst');
     if(y && (+y < 1800 || +y > new Date().getFullYear())) e.push('Year established must be a valid year.');
     if(showErrors('company', e)) go('commercial');
   } else if(screen === 'commercial'){
     if(!evaluation) e.push('Your profile or products changed. Return to the Products step and select Show My Requirements again.');
-    [1,2,3].forEach(i => { const v = val(`r${i}Email`); if(v && !mark(`r${i}Email`, !emailOk(v))) e.push(`Reference ${i} email is not valid.`); else mark(`r${i}Email`, false); });
+    [1,2,3].forEach(i => { if(!phoneOk(val(`r${i}Phone`))) e.push(`Reference ${i} phone is not valid.`); const v = val(`r${i}Email`); if(v && !mark(`r${i}Email`, !emailOk(v))) e.push(`Reference ${i} email is not valid.`); else mark(`r${i}Email`, false); });
     if(showErrors('commercial', e)){ buildReview(); go('review'); }
   }
 }
@@ -969,6 +990,7 @@ chips('territoryChips', chipSets.territory, TERRITORY.map(r => [r, r]));
 chips('freightChips', chipSets.freight, FREIGHT.map(f => [f[0], f[0]]));
 ['f_country','f_imports'].forEach(id => $(id).addEventListener('change', () => { evaluation = null; }));
 renderRefs();
+['c1First','c1Last','c1Phone'].forEach(id => $(id).addEventListener('input', syncSameContacts));
 loadCatalog();
 ['gateCompany','gateEmail'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') verifyGate(); }));
 ['gateCompany','gateEmail'].forEach(id => $(id).addEventListener('input', renderFacts));
