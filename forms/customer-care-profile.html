@@ -467,8 +467,9 @@ const DOC = {
   title: 'Customer Care Profile',
   worker: 'https://essentialcures.com/api/onboarding',
   // CASL s.10: the consent request must give the sender's mailing address.
-  // REQUIRED BEFORE GO-LIVE: Essential Cures Inc. registered mailing address.
-  mailingAddress: '',
+  // Loaded at page start from CM-36 (Config_Type EC_Mailing_Address) via the onboarding worker.
+  // Never typed here: change the address in the CM-36 record.
+  mailingAddress: '', mailingAddressRef: '',
   consentVersion: 'EC-CASL-PROFILE-R1',
 };
 const STEPS = [
@@ -854,6 +855,7 @@ async function submitForm(){
     caslPromotionalOptIn: !isCategory && consent === 'Yes' && $('f_optPromo').checked ? 'Yes' : 'No',
     consentStatement: isCategory ? '' : consentText(),
     consentTextVersion: isCategory ? '' : DOC.consentVersion,
+    consentAddressRef: isCategory ? '' : DOC.mailingAddressRef,
     facilityType: val('f_facilityType'), facilitySizeUnit: val('f_facilitySizeUnit'), facilitySize: val('f_facilitySize'),
     facilityAccreditation: val('f_accreditation'), website: normUrl(val('f_website')),
     gpoMember: val('f_gpoMember'), gpoName: val('f_gpoName'), howDidYouHear: val('f_howDidYouHear'), referredBy: val('f_referredBy'),
@@ -878,6 +880,11 @@ async function submitForm(){
     billingSameAsPhysical: $('f_billingSameAsPhysical').checked ? 'true' : 'false',
     billingStreet: val('f_billingStreet'), billingCity: val('f_billingCity'), billingProvince: val('f_billingProvince'), billingPostalCode: val('f_billingPostal'), billingCountry: val('f_billingCountry')
   };
+  if(!isCategory && consent === 'Yes' && !DOC.mailingAddress){
+    await loadPublicConfig();
+    if(!DOC.mailingAddress){ showErrors('review', ['Our consent statement could not be loaded completely. Please try again in a few minutes, or contact privacy@essentialcures.com.']); return; }
+    payload.consentStatement = consentText(); payload.consentAddressRef = DOC.mailingAddressRef;
+  }
   $('btnSubmit').disabled = true;
   wait(true, 'Submitting Your Profile', 'We are recording your profile. This usually takes a few seconds.');
   try{
@@ -923,6 +930,16 @@ $('deliveryDays').addEventListener('click', (e) => {
   b.setAttribute('aria-pressed', on); on ? days.add(b.dataset.day) : days.delete(b.dataset.day);
 });
 $('consentStatement').innerHTML = `<p>${esc(consentText())}</p>`;
+// CASL s.10: the mailing address comes from CM-36 through the onboarding worker.
+async function loadPublicConfig(){
+  try{
+    const r = await fetch(DOC.worker + '/public-config');
+    const d = await r.json();
+    if(d.status === 'ok' && d.mailingAddress){ DOC.mailingAddress = d.mailingAddress; DOC.mailingAddressRef = d.mailingAddressRef || ''; }
+  }catch(e){ /* retried at submission */ }
+  $('consentStatement').innerHTML = `<p>${esc(consentText())}</p>`;
+}
+loadPublicConfig();
 ['gateCompany','gateEmail'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') verifyGate(); }));
 ['gateCompany','gateEmail'].forEach(id => $(id).addEventListener('input', renderFacts));
 go('verify');
