@@ -8,8 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!--
-  Supplier Pre-Qualification, R06 (EC-PUR-FRM-001), R1 shell (shared ec-layout.css / ec-layout.js, tag r1-3).
-  Revision notes (2026-11-29):
+  Supplier Pre-Qualification, R07 (EC-PUR-FRM-001), R1 shell (shared ec-layout.css / ec-layout.js, tag r1-3).
+  R07 (2026-12-02):
+   - Health Canada vocabulary. Product badges show the regulatory type and class from CM-40
+     (for example "Class II Medical Device", "Natural Health Product", "Drug", "Biocide").
+     Requirement names are the full licence names supplied by the worker (label).
+   - Drug Establishment Licence (DEL) declaration, shown when the DEL rule applies.
+   - Optional product licence schedule (MDL, NPN, DIN or biocide authorization numbers per
+     product). Leads only; Essential Cures verifies each on the registry.
+   - The declaration now includes the licence change undertaking (notify within 5 business days).
+   - The done screen reports whether the summary email was actually sent.
+   - Works with ec-onboarding-worker v1.2.0 and v1.3.0 (deploy this form first, then the worker).
+  R06 revision notes (2026-11-29):
    - One smart form. A short profile (role, country, imports, brand model) and the products
      selected decide which requirements are asked. Nothing is asked that does not apply.
    - Supplier Declares, EC Verifies. Licence numbers are declared; EC checks them on the public
@@ -144,6 +154,11 @@ body>.page>footer{margin-top:auto;}
 .ref-row{margin-top:14px;}
 .notice[hidden],.decl[hidden]{display:none;}
 .req-tbl{table-layout:fixed;}
+.pl-tbl{table-layout:fixed;}
+.pl-tbl td{padding:6px 8px;}
+.pl-tbl input,.pl-tbl select{width:100%;font:inherit;font-size:13px;color:var(--ink);background:var(--white);border:1px solid #C9D2DA;border-radius:var(--r);padding:7px 9px;min-height:36px;}
+.pl-tbl th:last-child,.pl-tbl td:last-child{width:80px;}
+@media (max-width:720px){.pl-tbl thead{display:none;}.pl-tbl tr,.pl-tbl td{display:block;width:auto !important;}.pl-tbl tr{border-bottom:1px solid var(--line);padding:6px 0;}}
 .req-tbl th:nth-child(2),.req-tbl td:nth-child(2){width:170px;}
 .req-tbl td{overflow-wrap:anywhere;}
 @media (max-width:720px){.req-tbl th:nth-child(2),.req-tbl td:nth-child(2){width:auto;}.req-tbl thead{display:none;}.req-tbl tr,.req-tbl td{display:block;width:auto;}.req-tbl td{border-bottom:0;}.req-tbl tr{border-bottom:1px solid var(--line);}.req-tbl td .status{white-space:normal;}}
@@ -250,6 +265,12 @@ body>.page>footer{margin-top:auto;}
         <table class="ledger req-tbl" id="reqTable"><thead><tr><th>Requirement</th><th>Status</th><th>Applies To</th></tr></thead><tbody></tbody></table>
         <div class="notice info" id="heldNote" hidden><div class="body"><strong>Items Held Until Verification</strong><span id="heldText"></span> Your qualification can still be approved; these items are released once Essential Cures confirms the licence on the public registry.</div></div>
         <div id="declBlocks"></div>
+        <div class="decl" id="plBlock" hidden>
+          <h4>Product Licences<span class="opt" style="font-weight:400;color:var(--faint);text-transform:none;margin-left:6px;">(optional)</span></h4>
+          <p>If you have them, list the licence numbers of the products you will supply. Essential Cures verifies each licence on the public registry before the product is sold, so this list is a starting point and not a condition.</p>
+          <table class="ledger pl-tbl" id="plTable"><thead><tr><th>Product Name</th><th>Brand</th><th>Licence Type</th><th>Licence Number</th><th></th></tr></thead><tbody></tbody></table>
+          <button class="btn ghost small" type="button" onclick="addPl()">Add Product</button>
+        </div>
         <div class="notice stop formerr" id="err-requirements"><div class="body"><strong>Please Correct The Following</strong><ul></ul></div></div>
       </div>
       <div class="actions"><div class="left"><button class="btn ghost" type="button" onclick="go('products')">Back</button><button class="btn link" type="button" onclick="askCancel()">Cancel</button></div><button class="btn primary" type="button" onclick="next('requirements')">Continue To Company Details</button></div>
@@ -368,7 +389,7 @@ body>.page>footer{margin-top:auto;}
         <p class="lede">Check each section before submitting. Procurement reviews new qualifications within 5 business days.</p>
         <div id="reviewBody"></div>
         <label class="check"><input type="checkbox" id="emailCopyCheck"><span><b>Send a summary of this submission to my email address.</b></span></label>
-        <label class="check"><input type="checkbox" id="f_confirm"><span><b>I confirm that this information is accurate and complete</b>, that I am authorized to submit it for my company, and that Essential Cures Inc. may verify the licences declared on the public Health Canada registries, in accordance with PIPEDA and the Essential Cures privacy policy.</span></label>
+        <label class="check"><input type="checkbox" id="f_confirm"><span><b>I confirm that this information is accurate and complete</b>, that I am authorized to submit it for my company, and that Essential Cures Inc. may verify the licences declared on the public Health Canada registries, in accordance with PIPEDA and the Essential Cures privacy policy. <b>My company will notify Essential Cures within 5 business days</b> of any change to, suspension of or cancellation of a licence declared in this submission.</span></label>
         <div class="notice stop formerr" id="err-review"><div class="body"><strong>Submission Not Completed</strong><ul></ul></div></div>
       </div>
       <div class="actions"><div class="left"><button class="btn ghost" type="button" onclick="go('commercial')">Back</button><button class="btn link" type="button" onclick="askCancel()">Cancel</button></div><button class="btn primary" type="button" id="btnSubmit" onclick="submitForm()">Submit Pre-Qualification</button></div>
@@ -386,6 +407,8 @@ body>.page>footer{margin-top:auto;}
         <li>Your company's legal name and business email</li>
         <li>Your MDEL number, if you distribute or import medical devices</li>
         <li>Your NHP site licence number, if you manufacture or import natural health products</li>
+        <li>Your Drug Establishment Licence (DEL) number, if you supply drugs such as antiseptic products</li>
+        <li>Product licence numbers (MDL, NPN or DIN), if you have them to hand</li>
         <li>Contacts for orders and for accounts receivable</li>
       </ul>
       <p style="font-size:13px;color:var(--muted);margin-top:10px;">No documents are required. Essential Cures verifies licences on the public Health Canada registries.</p>
@@ -459,7 +482,7 @@ body>.page>footer{margin-top:auto;}
 --------------------------------------------------------------------------- */
 const DOC = {
   // Document control is assigned in the ISO re-sync after the R06 end-to-end test.
-  number: 'EC-PUR-FRM-001', revision: 'R06', effective: '',
+  number: 'EC-PUR-FRM-001', revision: 'R07', effective: '',
   title: 'Supplier Pre-Qualification',
   worker: 'https://essentialcures.com/api/onboarding',
 };
@@ -509,7 +532,10 @@ const FREIGHT = [
 ];
 const ROLES = ['Manufacturer','Distributor','Wholesaler','Importer','Service Provider'];
 const BRANDS = ['Own Brand','Private Label','Third-Party Brands'];
-const DEVICE = ['Class I','Class II','Class III-IV'];
+// Health Canada types that carry a device class (Medical Devices Regulations s.6: Class I to IV).
+const DEVICE_TYPES = ['Medical Device','In Vitro Diagnostic Device','IVD Device'];
+const OTHER_TYPES = ['Natural Health Product','Drug','Biocide'];
+const MAX_PL = 25;
 
 /* ---------------------------------------------------------------------------
    State
@@ -521,6 +547,7 @@ let current = 'verify';
 let catalog = null;            // from GET /supplier/catalog (CM-40)
 let cats = {};                 // category name -> [sub-category names]
 let evaluation = null;         // from POST /supplier/requirements (CM-41)
+let plRows = [];               // optional product licence schedule
 const chipSets = {roles:new Set(), brands:new Set(), coverage:new Set(), territory:new Set(), freight:new Set()};
 
 function onTurnstileSuccess(t){ turnstileOk = true; turnstileToken = t || ''; }
@@ -653,12 +680,19 @@ async function loadCatalog(){
   }catch(e){ $('catalogErr').hidden = false; }
 }
 const catByName = (n) => catalog ? catalog.categories.find(c => c.name === n) : null;
-const clsBadge = (cls) => DEVICE.includes(cls) ? `<span class="cls">${esc(cls)} Device</span>` : '';
+// Badge from the CM-40 type and class. Worker v1.2.0 sends no type, so a Class value alone still shows as a device.
+function clsBadge(s){
+  const t = s.regulatoryType || '', c = s.regulatoryClass || '';
+  if(DEVICE_TYPES.includes(t) && /^Class /.test(c)) return `<span class="cls">${esc(c)} ${t === 'Medical Device' ? 'Medical Device' : 'IVD Device'}</span>`;
+  if(OTHER_TYPES.includes(t)) return `<span class="cls">${esc(t)}</span>`;
+  if(!t && /^Class I/.test(c)) return `<span class="cls">${esc(c)} Medical Device</span>`;
+  return '';
+}
 function loadSubcats(){
   const c = catByName(val('catPicker'));
   if(!c){ $('subcatBox').innerHTML = '<div class="empty">Select a category first.</div>'; return; }
   const prev = cats[c.name] || [];
-  $('subcatBox').innerHTML = c.subCategories.length ? c.subCategories.map(s => `<label><input type="checkbox" value="${esc(s.name)}"${prev.includes(s.name) ? ' checked' : ''}> ${esc(s.name)}${clsBadge(s.regulatoryClass)}</label>`).join('') : '<div class="empty">No sub-categories in this category.</div>';
+  $('subcatBox').innerHTML = c.subCategories.length ? c.subCategories.map(s => `<label><input type="checkbox" value="${esc(s.name)}"${prev.includes(s.name) ? ' checked' : ''}> ${esc(s.name)}${clsBadge(s)}</label>`).join('') : '<div class="empty">No sub-categories in this category.</div>';
 }
 function addCategory(){
   const c = catByName(val('catPicker'));
@@ -682,6 +716,8 @@ const selectedSubs = () => [...new Set(Object.values(cats).flat())];
 const DECL = {
   mdelNumber: {title:'Medical Device Establishment Licence (MDEL)', file:'mdelFile', html:() =>
     `<div class="fields"><div class="field" id="w-d_mdel"><label for="d_mdel">MDEL Number</label><input type="text" id="d_mdel" maxlength="10" inputmode="numeric" placeholder="For example, 12345" oninput="this.value=this.value.replace(/\\D/g,'')"><span class="hint">Shown on the Health Canada MDEL listing. If you leave it blank, we search the listing under your company name.</span></div></div>`},
+  delNumber: {title:'Drug Establishment Licence (DEL)', file:'', html:() =>
+    `<div class="fields"><div class="field"><label for="d_del">DEL Number</label><input type="text" id="d_del" maxlength="30" placeholder="As shown on your licence"><span class="hint">If you leave it blank, we search the Health Canada listing under your company name.</span></div></div>`},
   nhpSiteLicence: {title:'Natural Health Product Site Licence', file:'nhpFile', html:() =>
     `<div class="fields"><div class="field"><label for="d_nhpStatus">Site Licence Status</label><select id="d_nhpStatus">${optHtml('NHPSITE')}</select></div><div class="field"><label for="d_nhpNum">Site Licence Number</label><input type="text" id="d_nhpNum" maxlength="20"></div></div>`},
   iso13485: {title:'ISO 13485 Certificate', file:'isoFile', html:() =>
@@ -720,9 +756,10 @@ async function loadRequirements(){
 }
 function renderRequirements(d){
   const keep = collectDeclarations();
+  readPl();
   evaluation = d;
   $('reqTable').querySelector('tbody').innerHTML = d.requirements.length ? d.requirements.map(r =>
-    `<tr><td><b>${esc(r.certification)}</b>${r.notes.length ? `<span class="note">${esc(r.notes.join(' '))}</span>` : ''}</td><td>${statusPill(r)}</td><td class="items">${esc(r.items.length > 6 ? r.items.slice(0,6).join(', ') + ' and ' + (r.items.length - 6) + ' more' : r.items.join(', '))}</td></tr>`
+    `<tr><td><b>${esc(r.label || r.certification)}</b>${r.notes.length ? `<span class="note">${esc(r.notes.join(' '))}</span>` : ''}</td><td>${statusPill(r)}</td><td class="items">${esc(r.items.length > 6 ? r.items.slice(0,6).join(', ') + ' and ' + (r.items.length - 6) + ' more' : r.items.join(', '))}</td></tr>`
   ).join('') : '<tr><td colspan="3">No licence or certificate requirements apply to the products you selected.</td></tr>';
   $('heldNote').hidden = !d.held.length;
   $('heldText').textContent = d.held.length ? d.held.join(', ') + '.' : '';
@@ -734,14 +771,38 @@ function renderRequirements(d){
     return `<div class="decl${r.level === 'Hard' ? ' hard' : ''}"><h4>${esc(def.title)}</h4><p>${lead}</p>${def.html()}${upload}</div>`;
   }).join('');
   restoreDeclarations(keep);
+  renderPl();
   renderFacts();
 }
-const DECL_IDS = ['d_mdel','d_nhpStatus','d_nhpNum','d_iso13485','d_iso13485Num','d_iso13485Exp','d_iso9001','d_iso9001Num','d_iso9001Exp','d_ins','d_insAmt','d_insExp','d_insNum','d_sds','d_safety','d_recallNotify','d_recallResolve','d_brandAuth'];
+/* Optional product licence schedule: shown when a per-product licence applies. */
+const plTypes = () => evaluation ? evaluation.requirements.filter(r => r.scope === 'product').map(r => r.label || r.certification) : [];
+function readPl(){
+  const rows = [...$('plTable').querySelectorAll('tbody tr')];
+  if(rows.length) plRows = rows.map(tr => ({product: tr.querySelector('.pl-p').value.trim(), brand: tr.querySelector('.pl-b').value.trim(), licenceType: tr.querySelector('.pl-t').value, number: tr.querySelector('.pl-n').value.trim()}));
+}
+function renderPl(){
+  const types = plTypes();
+  $('plBlock').hidden = !types.length;
+  if(!types.length){ plRows = []; $('plTable').querySelector('tbody').innerHTML = ''; return; }
+  plRows = plRows.map(r => types.includes(r.licenceType) ? r : Object.assign({}, r, {licenceType: ''}));
+  if(!plRows.length) plRows = [{product:'', brand:'', licenceType: types.length === 1 ? types[0] : '', number:''}];
+  $('plTable').querySelector('tbody').innerHTML = plRows.map((r,i) => `<tr>
+    <td><input type="text" class="pl-p" maxlength="120" aria-label="Product name" value="${esc(r.product)}"></td>
+    <td><input type="text" class="pl-b" maxlength="80" aria-label="Brand" value="${esc(r.brand)}"></td>
+    <td><select class="pl-t" aria-label="Licence type"><option value="">Select</option>${types.map(t => `<option value="${esc(t)}"${t === r.licenceType ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></td>
+    <td><input type="text" class="pl-n" maxlength="40" aria-label="Licence number" value="${esc(r.number)}"></td>
+    <td class="x"><button type="button" onclick="removePl(${i})" aria-label="Remove row">Remove</button></td></tr>`).join('');
+}
+function addPl(){ readPl(); if(plRows.length >= MAX_PL){ showErrors('requirements', ['Up to ' + MAX_PL + ' products can be listed here. Send any others to procurement@essentialcures.com.']); return; } const t = plTypes(); plRows.push({product:'', brand:'', licenceType: t.length === 1 ? t[0] : '', number:''}); renderPl(); }
+function removePl(i){ readPl(); plRows.splice(i, 1); renderPl(); }
+const plPayload = () => { readPl(); return plRows.filter(r => r.product || r.number || r.brand); };
+const DECL_IDS = ['d_mdel','d_del','d_nhpStatus','d_nhpNum','d_iso13485','d_iso13485Num','d_iso13485Exp','d_iso9001','d_iso9001Num','d_iso9001Exp','d_ins','d_insAmt','d_insExp','d_insNum','d_sds','d_safety','d_recallNotify','d_recallResolve','d_brandAuth'];
 function collectDeclarations(){ const o = {}; DECL_IDS.forEach(id => { if($(id)) o[id] = $(id).value; }); return o; }
 function restoreDeclarations(o){ Object.keys(o).forEach(id => { if($(id)) $(id).value = o[id]; }); }
 function declarationsPayload(){
   return {
     mdelNumber: val('d_mdel'),
+    delNumber: val('d_del'),
     iso13485: {status: val('d_iso13485'), certNumber: val('d_iso13485Num'), expiry: val('d_iso13485Exp')},
     iso9001: {status: val('d_iso9001'), certNumber: val('d_iso9001Num'), expiry: val('d_iso9001Exp')},
     nhpSiteLicence: {status: val('d_nhpStatus'), number: val('d_nhpNum')},
@@ -858,6 +919,7 @@ async function next(screen){
   } else if(screen === 'requirements'){
     const files = [...$('declBlocks').querySelectorAll('input[type=file]')];
     files.forEach(f => { if(f.files[0] && (f.files[0].size > 5 * 1024 * 1024 || f.files[0].type !== 'application/pdf')) e.push(FILE_LABEL[f.id] + ' must be a PDF of 5 MB or less.'); });
+    plPayload().forEach((r,i) => { if(!r.product || !r.licenceType || !r.number) e.push('Product licence row ' + (i + 1) + ' needs a product name, a licence type and a licence number, or remove the row.'); });
     if(showErrors('requirements', e)) go('company');
   } else if(screen === 'company'){
     if(!mark('c1First', !val('c1First'))) e.push('Primary contact first name is required.');
@@ -890,17 +952,18 @@ const chipText = (set) => [...set].join(', ');
 const provName = (c) => { const p = PROVINCES.find(x => x[0] === c); return p ? p[1] : ''; };
 function contactLine(p){ return $(p + 'Same').checked ? 'Same as primary contact' : [`${val(p + 'First')} ${val(p + 'Last')}`.trim(), val(p + 'Email'), val(p + 'Phone')].filter(Boolean).join(', '); }
 function buildReview(){
-  const DECLARED = {'MDEL':() => val('d_mdel'), 'NHP Site Licence':() => [label('NHPSITE', val('d_nhpStatus')), val('d_nhpNum')].filter(Boolean).join(', '),
+  const DECLARED = {'MDEL':() => val('d_mdel'), 'DEL':() => val('d_del'), 'NHP Site Licence':() => [label('NHPSITE', val('d_nhpStatus')), val('d_nhpNum')].filter(Boolean).join(', '),
     'ISO 13485':() => label('ISO13485', val('d_iso13485')), 'ISO 9001':() => label('ISO9001', val('d_iso9001')), 'Liability Insurance':() => val('d_ins'),
     'SDS / WHMIS':() => label('SDS', val('d_sds')), 'Documented Safety Procedures':() => val('d_safety'), 'Brand Authorization':() => label('BRANDAUTH', val('d_brandAuth')),
     'Trade References':() => refsPayload().length ? refsPayload().length + ' given' : ''};
-  const reqRows = evaluation ? evaluation.requirements.map(r => { const dv = DECLARED[r.certification] ? DECLARED[r.certification]() : ''; return [r.certification, (r.scope === 'product' ? 'Checked per product' : r.level === 'Hard' ? 'Held until verified' : 'Condition') + (dv ? '; declared: ' + dv : '')]; }) : [];
+  const reqRows = evaluation ? evaluation.requirements.map(r => { const dv = DECLARED[r.certification] ? DECLARED[r.certification]() : ''; return [r.label || r.certification, (r.scope === 'product' ? 'Checked per product' : r.level === 'Hard' ? 'Held until verified' : 'Condition') + (dv ? '; declared: ' + dv : '')]; }) : [];
   $('reviewBody').innerHTML =
     table('Submission', [['Company', val('f_companyName')],['Submission Type', {new:'New Qualification',renewal:'Annual Renewal',category:'Add Products Or Categories'}[reason]],['Email', val('c1Email')]]) +
     table('Business Profile', [['Business Role', chipText(chipSets.roles)],['Location', val('f_country')],['Imports Into Canada', val('f_imports')],['Brands Supplied', chipText(chipSets.brands)]]) +
     table('Products', Object.keys(cats).map(c => [c, cats[c].join(', ')])) +
     (reqRows.length ? table('Requirements', reqRows) : '') +
     (evaluation && evaluation.held.length ? table('Held Until Verification', [['Items', evaluation.held.join(', ')]]) : '') +
+    (plPayload().length ? table('Product Licences', plPayload().map(r => [r.product + (r.brand ? ' (' + r.brand + ')' : ''), r.licenceType + ': ' + r.number])) : '') +
     table('Company Details', [['Website', normUrl(val('f_website'))],['Year Established', val('f_yearEst')],['Ownership', label('OWNERSHIP', val('f_ownership'))],['Employees', label('EMPLOYEES', val('f_employees'))],['Annual Revenue', label('REVENUE', val('f_revenue'))],['Address', [val('f_street'), val('f_city'), provName(val('f_province')), fmtPostalCode(val('f_postal'), val('f_country')), val('f_country')].filter(Boolean).join(', ')],['Delivery Provinces', chipText(chipSets.coverage)],['Distribution Territory', chipText(chipSets.territory)],['Lead Time (Days)', val('f_leadTime')],['Drop Ship', val('f_dropShip')],['Private Label', val('f_privateLabel')]]) +
     table('Contacts', [['Primary Contact', [`${val('c1First')} ${val('c1Last')}`.trim(), val('c1Email'), val('c1Phone')].filter(Boolean).join(', ')],['Accounts Receivable', contactLine('ar')],['Order Desk', contactLine('od')]]) +
     table('Commercial Terms', [['Payment Terms', label('PAYTERMS', val('f_payTerms'))],['Pricing Model', label('PRICING', val('f_pricing'))],['Minimum Order (CAD)', val('f_mov') ? '$' + val('f_mov') + '.00' : ''],['Free Freight Threshold (CAD)', val('f_freightFree') ? '$' + val('f_freightFree') + '.00' : ''],['Freight Terms', chipText(chipSets.freight)],['Volume Rebate', val('f_rebate')]]) +
@@ -908,7 +971,8 @@ function buildReview(){
 }
 
 /* ---------------------------------------------------------------------------
-   Submit. Payload keys are the ec-onboarding-worker v1.2.0 contract; do not rename.
+   Submit. Payload keys are the ec-onboarding-worker v1.3.0 contract (v1.2.0 ignores the R07
+   additions: productLicences, undertaking, declarations.delNumber); do not rename.
 --------------------------------------------------------------------------- */
 async function submitForm(){
   if(!$('f_confirm').checked){ showErrors('review', ['Confirm that the information is accurate and complete.']); return; }
@@ -938,6 +1002,7 @@ async function submitForm(){
     },
     references: refsPayload(), notes: val('f_notes'),
     emailCopy: emailCopy, emailCopyAddress: emailCopy ? email : '',
+    undertaking: true, productLicences: plPayload(),
   };
   const fd = new FormData();
   fd.append('payload', JSON.stringify(payload));
@@ -951,7 +1016,7 @@ async function submitForm(){
     if(d.status === 'success'){
       const held = d.held && d.held.length ? `<div class="notice info"><div class="body"><strong>Items Held Until Verification</strong>${esc(d.held.join(', '))}. These are released once Essential Cures confirms your licence on the public Health Canada registry.</div></div>` : '';
       const files = d.attachmentErrors && d.attachmentErrors.length ? `<div class="notice warn"><div class="body"><strong>Some Documents Were Not Attached</strong>Your submission was recorded, but one or more documents could not be attached. You may email them to <a href="mailto:procurement@essentialcures.com">procurement@essentialcures.com</a>.</div></div>` : '';
-      $('doneBody').innerHTML = `<h2>Pre-Qualification Received</h2><p>Thank you. Your submission has been recorded${d.lineageId ? ' under reference <b>' + esc(d.lineageId) + (d.version ? ' ' + esc(d.version) : '') + '</b>' : ''}. Our procurement team reviews new qualifications within 5 business days and will contact you if more information is needed.</p>${held}${files}${emailCopy ? `<div class="notice info"><div class="body"><strong>Submission Summary Requested</strong>A summary will be sent to <a href="mailto:${esc(email)}">${esc(email)}</a>.</div></div>` : ''}<div class="row"><a class="btn primary" href="https://essentialcures.com" style="text-decoration:none">Return To Website</a></div>`;
+      $('doneBody').innerHTML = `<h2>Pre-Qualification Received</h2><p>Thank you. Your submission has been recorded${d.lineageId ? ' under reference <b>' + esc(d.lineageId) + (d.version ? ' ' + esc(d.version) : '') + '</b>' : ''}. Our procurement team reviews new qualifications within 5 business days and will contact you if more information is needed.</p>${held}${files}${!emailCopy ? '' : d.supplierEmailSent === false ? `<div class="notice warn"><div class="body"><strong>Summary Email Not Sent</strong>Your submission was recorded, but the summary could not be emailed to <a href="mailto:${esc(email)}">${esc(email)}</a>. Our procurement team has been notified and will send it to you.</div></div>` : `<div class="notice info"><div class="body"><strong>Submission Summary ${d.supplierEmailSent === true ? 'Sent' : 'Requested'}</strong>A summary ${d.supplierEmailSent === true ? 'has been sent' : 'will be sent'} to <a href="mailto:${esc(email)}">${esc(email)}</a>.</div></div>`}<div class="row"><a class="btn primary" href="https://essentialcures.com" style="text-decoration:none">Return To Website</a></div>`;
       go('done');
     } else if(resp.status === 401){
       $('btnSubmit').disabled = false;
@@ -967,7 +1032,7 @@ async function submitForm(){
   }
 }
 function reportError(d){
-  try{ fetch(DOC.worker + '/supplier/error-report', {method:'POST', headers:{'Content-Type':'application/json','X-Form-Session':formSession}, body:JSON.stringify({ref:'PQ-R06', company:val('f_companyName'), details:{reason:d.reason || '', zoho:d.zoho || null}})}); }catch(e){}
+  try{ fetch(DOC.worker + '/supplier/error-report', {method:'POST', headers:{'Content-Type':'application/json','X-Form-Session':formSession}, body:JSON.stringify({ref:'PQ-R07', company:val('f_companyName'), details:{reason:d.reason || '', zoho:d.zoho || null}})}); }catch(e){}
 }
 
 /* ---------------------------------------------------------------------------
