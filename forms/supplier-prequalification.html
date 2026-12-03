@@ -8,7 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!--
-  Supplier Pre-Qualification, R07 (EC-PUR-FRM-001), R1 shell (shared ec-layout.css / ec-layout.js, tag r1-3).
+  Supplier Pre-Qualification, R08 (EC-PUR-FRM-001), R1 shell (shared ec-layout.css / ec-layout.js, tag r1-3).
+  R08 (2026-12-03):
+   - Payment Terms is required on the Commercial Terms step. Essential Cures schedules every supplier payment
+     from the agreed terms (Vendor Payment_Terms, else the CM-27 Payment_Terms recorded here), so a
+     qualification can no longer be submitted without them. No other change.
   R07 (2026-12-02):
    - Health Canada vocabulary. Product badges show the regulatory type and class from CM-40
      (for example "Class II Medical Device", "Natural Health Product", "Drug", "Biocide").
@@ -355,7 +359,7 @@ body>.page>footer{margin-top:auto;}
         <h2>Commercial Terms</h2>
         <p class="lede">Your standard terms. Final terms are agreed when the first purchase order is issued.</p>
         <div class="fields">
-          <div class="field"><label for="f_payTerms">Payment Terms</label><select id="f_payTerms" data-list="PAYTERMS"></select></div>
+          <div class="field" id="w-f_payTerms"><label for="f_payTerms">Payment Terms<span class="req">*</span></label><select id="f_payTerms" data-list="PAYTERMS"></select><span class="err">Select your payment terms.</span></div>
           <div class="field"><label for="f_pricing">Pricing Model</label><select id="f_pricing" data-list="PRICING"></select></div>
           <div class="field"><label for="f_mov">Minimum Order Value (CAD)</label><input type="text" id="f_mov" inputmode="numeric" placeholder="500" oninput="fmtNumber(this)"></div>
           <div class="field"><label for="f_freightFree">Free Freight Threshold (CAD)</label><input type="text" id="f_freightFree" inputmode="numeric" placeholder="1,000" oninput="fmtNumber(this)"></div>
@@ -482,7 +486,7 @@ body>.page>footer{margin-top:auto;}
 --------------------------------------------------------------------------- */
 const DOC = {
   // Document control is assigned in the ISO re-sync after the R06 end-to-end test.
-  number: 'EC-PUR-FRM-001', revision: 'R07', effective: '',
+  number: 'EC-PUR-FRM-001', revision: 'R08', effective: '',
   title: 'Supplier Pre-Qualification',
   worker: 'https://essentialcures.com/api/onboarding',
 };
@@ -936,6 +940,7 @@ async function next(screen){
     if(showErrors('company', e)) go('commercial');
   } else if(screen === 'commercial'){
     if(!evaluation) e.push('Your profile or products changed. Return to the Products step and select Show My Requirements again.');
+    if(!mark('f_payTerms', !val('f_payTerms'))) e.push('Select your payment terms. Essential Cures schedules every payment from the agreed terms.');
     [1,2,3].forEach(i => { if(!phoneOk(val(`r${i}Phone`))) e.push(`Reference ${i} phone is not valid.`); const v = val(`r${i}Email`); if(v && !mark(`r${i}Email`, !emailOk(v))) e.push(`Reference ${i} email is not valid.`); else mark(`r${i}Email`, false); });
     if(showErrors('commercial', e)){ buildReview(); go('review'); }
   }
@@ -1032,7 +1037,7 @@ async function submitForm(){
   }
 }
 function reportError(d){
-  try{ fetch(DOC.worker + '/supplier/error-report', {method:'POST', headers:{'Content-Type':'application/json','X-Form-Session':formSession}, body:JSON.stringify({ref:'PQ-R07', company:val('f_companyName'), details:{reason:d.reason || '', zoho:d.zoho || null}})}); }catch(e){}
+  try{ fetch(DOC.worker + '/supplier/error-report', {method:'POST', headers:{'Content-Type':'application/json','X-Form-Session':formSession}, body:JSON.stringify({ref:'PQ-R08', company:val('f_companyName'), details:{reason:d.reason || '', zoho:d.zoho || null}})}); }catch(e){}
 }
 
 /* ---------------------------------------------------------------------------
