@@ -8,19 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!--
-  Healthcare Facility Connect, R1 shell (shared ec-layout.css / ec-layout.js, tag r1-3).
-  Posts to the Zoho Form "CustomerProfiling". Zoho Forms validates field link names and
-  choice values against the form definition, so every name= and option value below is
-  kept exactly as in the Zoho form. Do not rename or reword them here without changing
-  the Zoho form first.
-  Revision notes (2026-11-28):
-   - Rebuilt on the R1 master shell.
-   - City and "Anything Else" both used name MultiLine4, so one overwrote the other. City is
-     now merged into the address field (SingleLine5) as "Street, City" until the Zoho form
-     has its own City field.
-   - A network failure now shows an error instead of the thank-you message.
-   - The consent wording shown to the visitor identifies Essential Cures Inc. and states how
-     to withdraw. The submitted checkbox value still uses the Zoho form's choice text.
+  Healthcare Facility Connect, R2 (2026-12-12): the enquiry form (Faisal, Dec 12 2026).
+   - Posts to the onboarding worker (POST /api/onboarding/customer/enquiry) instead of the Zoho Form
+     "CustomerProfiling". Turnstile is checked on the server.
+   - Products are chosen from the live CM-40 list and brands from EC_Brands (GET /api/onboarding/customer/catalog),
+     so every line matches the CRM. Each line becomes a Lead line item.
+   - Existing approved customers get a Lead as before. First-time enquirers get a held Lead and an emailed
+     Customer Care Profile invitation. A Suspended account is told to contact sales.
+   - Consent is the implied consent of an enquiry (CASL); the statement shown is stored with the Lead.
 -->
 <link rel="stylesheet" href="https://essentialcures.com/assets/css/ec-layout.css?v=r1-3">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -32,34 +27,38 @@
 .field label{display:block;font-size:13px;font-weight:600;color:var(--ink);text-transform:capitalize;}
 .field label .req{color:var(--red);margin-left:2px;}
 .field label .opt{font-weight:400;color:var(--faint);text-transform:none;margin-left:4px;}
-.field .hint{display:block;font-size:12px;color:var(--faint);margin-top:5px;}
-.field input,.field textarea,.field select{width:100%;margin-top:6px;font:inherit;font-size:14px;color:var(--ink);background:var(--white);border:1px solid #C9D2DA;border-radius:var(--r);padding:10px 12px;min-height:42px;}
+.field .hint{display:block;font-size:12px;color:var(--faint);margin-top:5px;line-height:1.5;}
+.field input,.field textarea,.field select{width:100%;margin-top:6px;font:inherit;font-size:14px;color:var(--ink);background:var(--white);border:1px solid #C9D2DA;border-radius:var(--r);padding:10px 12px;min-height:42px;box-sizing:border-box;}
 .field textarea{min-height:84px;resize:vertical;line-height:1.55;}
 .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235F6F7E' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(0,80,144,.12);}
-.field.bad input,.field.bad select{border-color:var(--red);}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--red);}
 .field .err{display:none;font-size:12px;color:var(--red);margin-top:5px;}
 .field.bad .err{display:block;}
 .check{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:#FAFBFC;font-size:13.5px;line-height:1.65;color:var(--slate);cursor:pointer;}
 .check input{flex:none;width:16px;height:16px;margin-top:3px;accent-color:var(--blue);}
 .check.bad{border-color:var(--red);}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.chips button{font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border:1px solid #C9D2DA;border-radius:var(--r);background:var(--white);color:var(--slate);cursor:pointer;}
+.chips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--white);}
 .turnstile{margin-top:20px;}
 .turnstile .lbl{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px;}
 .btn{font:inherit;font-size:14px;font-weight:600;padding:11px 22px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;text-decoration:none;display:inline-block;}
 .btn.primary{background:var(--green);color:var(--white);}
 .btn.primary:disabled{background:#B9CCB0;cursor:not-allowed;}
 .btn.ghost{background:var(--white);color:var(--slate);border-color:#C9D2DA;}
+.btn.small{font-size:13px;padding:8px 16px;margin-top:12px;}
 .actions{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 32px;border-top:1px solid var(--line);background:#FAFBFC;border-radius:0 0 var(--r) var(--r);}
 .actions .note{font-size:13px;color:var(--muted);}
-.formerr{display:none;}
+.formerr{display:none;margin-top:18px;}
 .formerr.show{display:grid;}
 .formerr ul{margin:6px 0 0 18px;}
 .formerr li{font-size:13.5px;}
 .outcome{padding:40px 32px;}
 .outcome h2{font-size:20px;}
-.outcome p{font-size:14px;color:var(--muted);margin-top:8px;max-width:64ch;}
+.outcome p{font-size:14px;color:var(--muted);margin-top:8px;max-width:64ch;line-height:1.7;}
 .outcome .row{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;}
-.panel ol{margin:0 0 0 18px;font-size:13px;color:var(--muted);line-height:1.8;}
+.panel ol,.panel ul{margin:0 0 0 18px;font-size:13px;color:var(--muted);line-height:1.8;}
 .panel .contact{display:block;margin-top:10px;font-size:14px;font-weight:600;text-decoration:none;}
 .guide-card{border-left:3px solid var(--blue);}
 .wait-title{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:8px;}
@@ -69,6 +68,14 @@ body>.page>footer{margin-top:auto;}
 @keyframes ecspin{to{transform:rotate(360deg);}}
 @media (max-width:980px){.panel.guide-card{order:-1;}}
 @media (max-width:720px){.fields{grid-template-columns:1fr;}.actions{padding-left:18px;padding-right:18px;flex-direction:column;align-items:stretch;}.outcome{padding:28px 18px;}}
+
+.lines-add{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr) 110px;gap:12px 14px;margin-top:14px;align-items:end;}
+.ledger{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px;}
+.ledger th{background:var(--navy);color:var(--white);font-weight:600;text-align:left;padding:8px 12px;}
+.ledger td{padding:8px 12px;border:1px solid var(--line);text-align:left;vertical-align:top;}
+.ledger tr:nth-child(even) td{background:#F8FAFB;}
+.ledger td.x button{background:none;border:0;color:var(--red);font:inherit;font-weight:600;cursor:pointer;}
+@media (max-width:720px){.lines-add{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -111,83 +118,56 @@ body>.page>footer{margin-top:auto;}
 
 <div class="workspace">
   <main class="main" id="main" aria-live="polite">
-    <form id="form" name="form" method="POST" accept-charset="UTF-8" enctype="multipart/form-data" novalidate
-      action="https://forms.zohopublic.com/faisalkhanessenti1/form/CustomerProfiling/formperma/SGqPC4XhVAegbOCZFEp5nKsT6GeOVCFNLLyPZvGd57M/htmlRecords/submit">
-      <input type="hidden" name="zf_referrer_name" value="">
-      <input type="hidden" name="zf_redirect_url" value="">
-      <input type="hidden" name="zc_gad" value="">
-      <!-- CASL consent basis for an enquiry: implied, from the enquiry itself -->
-      <input type="hidden" name="SingleLine4" value="Implied-Inquiry">
-      <!-- Street and city are combined into SingleLine5 on submit -->
-      <input type="hidden" name="SingleLine5" id="addressCombined" value="">
-
-      <div class="section">
-        <h2>Business Details</h2>
-        <p class="lede">Tell us about your facility. Our team follows up within one business day with information suited to your needs.</p>
-        <div class="fields">
-          <div class="field span" id="w-biz"><label for="biz">Business Name<span class="req">*</span></label><input type="text" id="biz" name="SingleLine" maxlength="255" placeholder="Company or facility name" autocomplete="organization"><span class="err">Business name is required.</span></div>
-          <div class="field"><label for="ftype">Facility Type</label><select id="ftype" name="Dropdown2">
-            <option value="-Select-">Select</option><option value="Hospital - WRHA">Hospital - WRHA</option><option value="Hospital - Independent">Hospital - Independent</option><option value="Long-Term Care">Long-Term Care</option><option value="Community Health">Community Health</option><option value="Dental">Dental</option><option value="Private Clinic">Private Clinic</option><option value="Pharmacy">Pharmacy</option><option value="Government">Government</option><option value="Other">Other</option></select></div>
-          <div class="field"><label for="fsize">Facility Size (Bed Count, If Applicable)</label><select id="fsize" name="Dropdown">
-            <option value="-Select-">Select</option><option value="Under 25">Under 25</option><option value="25-50">25-50</option><option value="51-100">51-100</option><option value="101-250">101-250</option><option value="251-500">251-500</option><option value="500+">500+</option></select></div>
-          <div class="field"><label for="emp">Number Of Employees</label><input type="text" id="emp" name="Number" maxlength="255" inputmode="numeric" placeholder="Approximate number"></div>
-          <div class="field"><label for="web">Website</label><input type="text" id="web" name="Website" maxlength="255" placeholder="https://"></div>
-          <div class="field"><label for="existing">Existing Essential Cures Customer</label><select id="existing" name="Dropdown1"><option value="-Select-">Select</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
-        </div>
-
-        <h3>Contact Point</h3>
-        <div class="fields">
-          <div class="field"><label for="first">First Name</label><input type="text" id="first" name="SingleLine2" maxlength="255" autocomplete="given-name"></div>
-          <div class="field" id="w-last"><label for="last">Last Name<span class="req">*</span></label><input type="text" id="last" name="SingleLine1" maxlength="255" autocomplete="family-name"><span class="err">Last name is required.</span></div>
-          <div class="field" id="w-email"><label for="email">Email<span class="req">*</span></label><input type="email" id="email" name="Email" maxlength="255" placeholder="you@organization.ca" autocomplete="email"><span class="err">Enter a valid email address.</span></div>
-          <div class="field"><label for="title">Job Title</label><input type="text" id="title" name="SingleLine3" maxlength="255"></div>
-          <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="PhoneNumber" maxlength="20" placeholder="(204) 555-0100" autocomplete="tel"></div>
-          <div class="field"><label for="mobile">Mobile</label><input type="tel" id="mobile" name="PhoneNumber1" maxlength="20"></div>
-          <div class="field"><label for="pref">Preferred Contact Method</label><select id="pref" name="Dropdown3"><option value="-Select-">Select</option><option value="Email">Email</option><option value="Phone">Phone</option><option value="Mobile">Mobile</option></select></div>
-        </div>
-
-        <h3>Requirements</h3>
-        <div class="fields">
-          <div class="field" id="w-cat"><label for="cat">Product Category<span class="req">*</span></label><select id="cat" name="Dropdown4">
-            <option value="-Select-">Select</option><option value="PPE / IPC">PPE / IPC</option><option value="Exam Consumables">Exam Consumables</option><option value="Wound Care">Wound Care</option><option value="Facility Supplies">Facility Supplies</option><option value="Class I Medical Devices">Class I Medical Devices</option><option value="Class II Medical Devices">Class II Medical Devices</option><option value="NHP">Natural Health Products</option><option value="Other">Other</option></select><span class="err">Select a product category.</span></div>
-          <div class="field"><label for="prio">Priority Level</label><select id="prio" name="Dropdown5"><option value="-Select-">Select</option><option value="Urgent">Urgent</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></div>
-          <div class="field"><label for="vol">Approximate Monthly Volume</label><select id="vol" name="Dropdown6"><option value="-Select-">Select</option><option value="Under CA$5,000">Under CA$5,000.00</option><option value="CA$5,000 - CA$20,000">CA$5,000.00 - CA$20,000.00</option><option value="CA$20,000 - CA$50,000">CA$20,000.00 - CA$50,000.00</option><option value="CA$50,000 - CA$100,000">CA$50,000.00 - CA$100,000.00</option><option value="Over CA$100,000">Over CA$100,000.00</option></select></div>
-          <div class="field span"><label for="suppliers">Current Primary Healthcare Suppliers</label><textarea id="suppliers" name="MultiLine" maxlength="65535"></textarea></div>
-          <div class="field span"><label for="brands">Brands You Currently Use</label><textarea id="brands" name="MultiLine1" maxlength="65535"></textarea></div>
-          <div class="field span"><label for="pain">Current Challenges Or Areas For Improvement</label><textarea id="pain" name="MultiLine2" maxlength="65535"></textarea></div>
-        </div>
-
-        <h3>Business Address</h3>
-        <div class="fields">
-          <div class="field span"><label for="street">Street Address</label><input type="text" id="street" maxlength="200" autocomplete="street-address"></div>
-          <div class="field"><label for="city">City</label><input type="text" id="city" maxlength="50" autocomplete="address-level2"></div>
-          <div class="field"><label for="prov">Province Or Territory</label><select id="prov" name="Dropdown12">
-            <option value="-Select-">Select</option><option value="Alberta">Alberta</option><option value="British Columbia">British Columbia</option><option value="Manitoba">Manitoba</option><option value="New Brunswick">New Brunswick</option><option value="Newfoundland and Labrador">Newfoundland And Labrador</option><option value="Northwest Territories">Northwest Territories</option><option value="Nova Scotia">Nova Scotia</option><option value="Nunavut">Nunavut</option><option value="Ontario">Ontario</option><option value="Prince Edward Island">Prince Edward Island</option><option value="Quebec">Quebec</option><option value="Saskatchewan">Saskatchewan</option><option value="Yukon">Yukon</option></select></div>
-          <div class="field"><label for="country">Country</label><select id="country" name="Dropdown7"><option value="Canada">Canada</option><option value="United States">United States</option><option value="Mexico">Mexico</option></select></div>
-        </div>
-
-        <h3>Anything Else</h3>
-        <div class="fields"><div class="field span"><label for="notes">Anything Else We Should Know?<span class="opt">(optional)</span></label><textarea id="notes" name="MultiLine4" maxlength="65535"></textarea></div></div>
-
-        <h3>Consent</h3>
-        <label class="check" id="w-consent"><input type="checkbox" id="consent" name="Checkbox" value="I consent to Essential Cures Inc. using this information to assess my needs and contact me. See essentialcures.com for privacy.">
-          <span>I agree that Essential Cures Inc. may use this information to assess my facility's needs and contact me about this enquiry. Contact: <a href="mailto:privacy@essentialcures.com">privacy@essentialcures.com</a> or essentialcures.com. I can withdraw my consent at any time by contacting privacy@essentialcures.com or using the unsubscribe link in any email.<span class="req" style="color:var(--red)">*</span></span></label>
-
-        <div class="turnstile"><div class="lbl">Verify You Are Human<span style="color:var(--red)">*</span></div><div class="cf-turnstile" data-sitekey="0x4AAAAAAEFjJFkYOcO5d-uj" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired"></div></div>
-        <div class="notice stop formerr" id="formErr"><div class="body"><strong>Please Correct The Following</strong><ul></ul></div></div>
+    <div class="section">
+      <h2>Business Details</h2>
+      <p class="lede">Tell us about your facility and the products you need. Our team follows up within one business day.</p>
+      <div class="fields">
+        <div class="field span" id="w-company"><label for="company">Business Name<span class="req">*</span></label><input type="text" id="company" placeholder="Company or facility name" autocomplete="organization" maxlength="255"><span class="err">Business name is required.</span></div>
+        <div class="field" id="w-facilityType"><label for="facilityType">Facility Type</label><select id="facilityType"><option value="">Select</option><option value="Hospital - WRHA">Hospital (WRHA)</option><option value="Hospital - Independent">Hospital (Independent)</option><option value="Long-Term Care">Long-Term Care Facility</option><option value="Community Health">Community Health Centre</option><option value="Dental">Dental Clinic</option><option value="Private Clinic">Private Clinic</option><option value="Pharmacy">Pharmacy</option><option value="Government">Government Or Public Health</option><option value="Other">Other</option></select></div>
+        <div class="field" id="w-website"><label for="website">Website<span class="opt">(optional)</span></label><input type="text" id="website" placeholder="www.example.ca" autocomplete="url" maxlength="255"></div>
       </div>
-      <div class="actions"><span class="note">Fields marked * are required.</span><button class="btn primary" type="submit" id="submitBtn">Submit Enquiry</button></div>
-    </form>
+      <h3>Contact Point</h3>
+      <div class="fields">
+        <div class="field" id="w-firstName"><label for="firstName">First Name</label><input type="text" id="firstName" autocomplete="given-name" maxlength="255"></div>
+        <div class="field" id="w-lastName"><label for="lastName">Last Name<span class="req">*</span></label><input type="text" id="lastName" autocomplete="family-name" maxlength="255"><span class="err">Last name is required.</span></div>
+        <div class="field" id="w-email"><label for="email">Email<span class="req">*</span></label><input type="email" id="email" placeholder="you@organization.ca" autocomplete="email" maxlength="255" data-prefill="email"><span class="hint">Use the email registered with Essential Cures if you are an existing customer.</span><span class="err">Enter a valid email address.</span></div>
+        <div class="field" id="w-phone"><label for="phone">Phone<span class="opt">(optional)</span></label><input type="tel" id="phone" placeholder="(204) 555-0100" autocomplete="tel" maxlength="255"></div>
+        <div class="field" id="w-jobTitle"><label for="jobTitle">Job Title<span class="opt">(optional)</span></label><input type="text" id="jobTitle" maxlength="255"></div>
+      </div>
+      <h3>Business Address</h3>
+      <div class="fields">
+        <div class="field" id="w-city"><label for="city">City<span class="opt">(optional)</span></label><input type="text" id="city" autocomplete="address-level2" maxlength="255"></div>
+        <div class="field" id="w-province"><label for="province">Province Or Territory</label><select id="province"><option value="">Select</option><option value="Alberta">Alberta</option><option value="British Columbia">British Columbia</option><option value="Manitoba">Manitoba</option><option value="New Brunswick">New Brunswick</option><option value="Newfoundland and Labrador">Newfoundland and Labrador</option><option value="Northwest Territories">Northwest Territories</option><option value="Nova Scotia">Nova Scotia</option><option value="Nunavut">Nunavut</option><option value="Ontario">Ontario</option><option value="Prince Edward Island">Prince Edward Island</option><option value="Quebec">Quebec</option><option value="Saskatchewan">Saskatchewan</option><option value="Yukon">Yukon</option></select></div>
+        <div class="field" id="w-country"><label for="country">Country</label><select id="country"><option value="Canada">Canada</option><option value="United States">United States</option><option value="Mexico">Mexico</option></select></div>
+      </div>
+      <h3>Products You Need</h3>
+      <p class="lede" style="margin-top:6px">Choose a category and product, the brand you prefer (or Any Brand) and the quantity, then add it. Repeat for each product.</p>
+      <div class="notice warn" id="catalogErr" hidden><div class="body"><strong>Product List Unavailable</strong>Our product list could not be loaded. Please try again in a few minutes, or email your requirements to <a href="mailto:sales@essentialcures.com">sales@essentialcures.com</a>.</div></div>
+      <div class="lines-add" id="w-lines">
+        <div class="field"><label for="liCat">Category</label><select id="liCat" onchange="loadSubs()"><option value="">Loading</option></select></div>
+        <div class="field"><label for="liSub">Product</label><select id="liSub"><option value="">Select a category first</option></select></div>
+        <div class="field"><label for="liBrand">Preferred Brand</label><select id="liBrand"><option value="">Any Brand</option></select></div>
+        <div class="field"><label for="liQty">Quantity</label><input type="text" id="liQty" inputmode="numeric" placeholder="Optional"></div>
+      </div>
+      <button class="btn ghost small" type="button" onclick="addLine()">Add To My Requirements</button>
+      <table class="ledger" id="lineTable" hidden><thead><tr><th>Category</th><th>Product</th><th>Brand</th><th>Quantity</th><th></th></tr></thead><tbody></tbody></table>
+      <div class="fields">
+        <div class="field span" id="w-currentSuppliers"><label for="currentSuppliers">Current Primary Healthcare Suppliers<span class="opt">(optional)</span></label><textarea id="currentSuppliers" placeholder="Main distributors or manufacturers you buy from today."></textarea></div>
+        <div class="field span" id="w-challenges"><label for="challenges">Current Challenges Or Areas For Improvement<span class="opt">(optional)</span></label><textarea id="challenges" placeholder="Back orders, lead times, pricing, quality or service issues."></textarea></div>
+        <div class="field span" id="w-notes"><label for="notes">Anything Else We Should Know?<span class="opt">(optional)</span></label><textarea id="notes" placeholder=""></textarea></div>
+      </div>
+      <h3>Consent</h3>
+      <label class="check" id="w-consent"><input type="checkbox" id="consent"><span>I agree that Essential Cures Inc. may use this information to assess my facility's needs and contact me about this enquiry, including an invitation to open an account. Contact: privacy@essentialcures.com or essentialcures.com. I can withdraw my consent at any time by contacting privacy@essentialcures.com or using the unsubscribe link in any email.<span class="req" style="color:var(--red)">*</span></span></label>
+      <div class="turnstile"><div class="lbl">Verify You Are Human<span style="color:var(--red)">*</span></div><div class="cf-turnstile" data-sitekey="0x4AAAAAAEFjJFkYOcO5d-uj" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired"></div></div>
+      <div class="notice stop formerr" id="formErr"><div class="body"><strong>Please Correct The Following</strong><ul></ul></div></div>
+    </div>
+    <div class="actions"><span class="note">Fields marked * are required.</span><button class="btn primary" type="button" id="btnSubmit" onclick="submitForm()">Submit Enquiry</button></div>
   </main>
 
   <aside class="rail">
     <section class="panel guide-card">
       <h3>What Happens Next</h3>
-      <ol>
-        <li>Our team reviews your enquiry within one business day.</li>
-        <li>We contact you to confirm your requirements.</li>
-        <li>You receive a link to the Customer Care Profile to open your account.</li>
-      </ol>
+      <ol><li>Our team reviews your enquiry within one business day.</li><li>Existing customers: we confirm your requirements and prepare your proposal.</li><li>New customers: you receive a link to the Customer Care Profile to open your account.</li></ol>
     </section>
     <section class="panel">
       <h3>Privacy</h3>
@@ -238,71 +218,124 @@ body>.page>footer{margin-top:auto;}
 </div>
 
 <script>
-const DOC = {
-  // Document control is assigned in the ISO re-sync. EC-SAL-FRM-002 belongs to the
-  // Customer Care Profile, so this form needs its own number.
-  number: '', revision: '', effective: '',
-  title: 'Healthcare Facility Connect',
-};
+const DOC = { number: '', revision: '', effective: '', title: 'Healthcare Facility Connect', ref: 'Tell us about your facility and what you need. No account is required.' };
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val = (id) => ($(id) ? $(id).value.trim() : '');
 const pending = '<span style="color:var(--faint);font-weight:500;">Pending</span>';
-let turnstileOk = false;
-function onTurnstileSuccess(){ turnstileOk = true; }
-function onTurnstileExpired(){ turnstileOk = false; }
+let turnstileOk = false, turnstileToken = '';
+function onTurnstileSuccess(t){ turnstileOk = true; turnstileToken = t || ''; }
+function onTurnstileExpired(){ turnstileOk = false; turnstileToken = ''; }
+function resetTurnstile(){ turnstileOk = false; turnstileToken = ''; try{ if(window.turnstile) window.turnstile.reset(); }catch(e){} }
 function toggleIT(){
   const open = $('itPanel').classList.toggle('open');
   document.querySelector('.it-tab').setAttribute('aria-expanded', open ? 'true' : 'false');
 }
 document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && $('itPanel').classList.contains('open')) toggleIT(); });
 function mark(id, bad){ const w = $('w-' + id); if(w) w.classList.toggle('bad', !!bad); return !bad; }
-
-// Pre-fill email from ?email=
-const pre = new URLSearchParams(location.search).get('email');
-if(pre) $('email').value = pre;
-
-$('form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const errs = [];
-  if(!mark('biz', !$('biz').value.trim())) errs.push('Business name is required.');
-  if(!mark('last', !$('last').value.trim())) errs.push('Last name is required.');
-  if(!mark('email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim()))) errs.push('Enter a valid email address.');
-  if(!mark('cat', $('cat').value === '-Select-')) errs.push('Select a product category.');
-  if(!mark('consent', !$('consent').checked)) errs.push('Tick the consent box so we can contact you about your enquiry.');
-  if(!turnstileOk) errs.push('Complete the human verification.');
+function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+function showErrors(errors){
   const box = $('formErr');
-  box.querySelector('ul').innerHTML = errs.map(x => `<li>${esc(x)}</li>`).join('');
-  box.classList.toggle('show', errs.length > 0);
-  if(errs.length){ box.scrollIntoView({behavior:'smooth', block:'center'}); return; }
-
-  $('addressCombined').value = [$('street').value.trim(), $('city').value.trim()].filter(Boolean).join(', ').slice(0,255);
-  $('submitBtn').disabled = true;
-  $('waitOverlay').classList.add('open');
-  try{
-    // Zoho Forms does not return a readable response to a cross-site post (opaque).
-    // Only a network failure can be detected here.
-    await fetch($('form').action, {method:'POST', body:new FormData($('form')), mode:'no-cors'});
-    $('waitOverlay').classList.remove('open');
-    $('pageStatus').className = 'status done'; $('pageStatus').textContent = 'Received';
-    $('main').innerHTML = `<div class="outcome"><h2>Enquiry Received. Thank You.</h2><p>Our team will review your information and contact you within one business day. We look forward to supporting your facility.</p><div class="row"><a class="btn primary" href="https://essentialcures.com">Return To Website</a></div></div>`;
-    window.scrollTo({top:0, behavior:'smooth'});
-  } catch(err){
-    $('waitOverlay').classList.remove('open');
-    $('submitBtn').disabled = false;
-    box.querySelector('ul').innerHTML = '<li>Your enquiry could not be sent because of a connection problem. Please try again, or email sales@essentialcures.com.</li>';
-    box.classList.add('show');
-    box.scrollIntoView({behavior:'smooth', block:'center'});
-  }
-});
-
+  box.querySelector('ul').innerHTML = errors.map(x => `<li>${esc(x)}</li>`).join('');
+  box.classList.toggle('show', errors.length > 0);
+  if(errors.length) box.scrollIntoView({behavior:'smooth', block:'center'});
+  return errors.length === 0;
+}
+function wait(on){ $('waitOverlay').classList.toggle('open', !!on); }
+function outcome(heading, text, done){
+  $('pageStatus').className = done ? 'status done' : 'status open';
+  $('pageStatus').textContent = done ? 'Received' : 'Open';
+  $('main').innerHTML = `<div class="outcome"><h2>${heading}</h2>${text}<div class="row"><a class="btn primary" href="https://essentialcures.com">Return To Website</a></div></div>`;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+(function(){
+  const p = new URLSearchParams(location.search).get('email');
+  const el = document.querySelector('[data-prefill="email"]');
+  if(p && el) el.value = p;
+})();
 document.title = `${DOC.title} | Essential Cures`;
 $('docTitle').textContent = DOC.title;
 $('pageTitle').textContent = DOC.title;
-$('pageRef').textContent = 'Tell us about your facility and what you need. No account is required.';
+$('pageRef').textContent = DOC.ref;
 $('ctrlNo').innerHTML = DOC.number ? esc(DOC.number) : pending;
 $('ctrlRev').innerHTML = DOC.revision ? esc(DOC.revision) : pending;
 $('ctrlEff').innerHTML = DOC.effective ? esc(DOC.effective) : pending;
 $('ctrlId').innerHTML = `Controlled Document<span>|</span>${DOC.number ? esc(DOC.number) : 'Document Number Pending'}`;
+
+const WORKER = 'https://essentialcures.com/api/onboarding';
+const CONSENT_TEXT = "I agree that Essential Cures Inc. may use this information to assess my facility's needs and contact me about this enquiry, including an invitation to open an account. Contact: privacy@essentialcures.com or essentialcures.com. I can withdraw my consent at any time by contacting privacy@essentialcures.com or using the unsubscribe link in any email.";
+let catalog = { categories: [], brands: [] };
+const lines = [];
+function fill(sel, list, first){ sel.innerHTML = (first != null ? `<option value="">${esc(first)}</option>` : '') + list.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join(''); }
+async function loadCatalog(){
+  try{
+    const r = await fetch(WORKER + '/customer/catalog');
+    const d = await r.json();
+    if(d.status !== 'ok' || !Array.isArray(d.categories) || !d.categories.length) throw new Error(d.reason || 'empty');
+    catalog = d;
+    fill($('liCat'), d.categories.map(c => c.name), 'Select A Category');
+    fill($('liBrand'), d.brands || [], 'Any Brand');
+  }catch(e){
+    $('catalogErr').hidden = false;
+    fill($('liCat'), [], 'Unavailable');
+  }
+}
+function loadSubs(){
+  const c = catalog.categories.find(x => x.name === val('liCat'));
+  fill($('liSub'), c ? c.subCategories : [], c ? 'Select A Product' : 'Select a category first');
+}
+function addLine(){
+  const cat = val('liCat'), sub = val('liSub');
+  if(!cat || !sub){ showErrors(['Choose a category and a product before adding it.']); return; }
+  const qty = val('liQty').replace(/[^0-9]/g, '');
+  lines.push({ category: cat, subCategory: sub, brands: val('liBrand') ? [val('liBrand')] : [], quantity: qty });
+  $('liSub').value = ''; $('liBrand').value = ''; $('liQty').value = '';
+  renderLines(); showErrors([]); mark('lines', false);
+}
+function removeLine(i){ lines.splice(i, 1); renderLines(); }
+function renderLines(){
+  $('lineTable').hidden = lines.length === 0;
+  $('lineTable').querySelector('tbody').innerHTML = lines.map((l, i) => `<tr><td>${esc(l.category)}</td><td>${esc(l.subCategory)}</td><td>${l.brands.length ? esc(l.brands.join(', ')) : 'Any Brand'}</td><td>${l.quantity ? esc(Number(l.quantity).toLocaleString('en-CA')) : 'To Be Confirmed'}</td><td class="x"><button type="button" onclick="removeLine(${i})">Remove</button></td></tr>`).join('');
+}
+async function submitForm(){
+  const errs = [];
+  if(!mark('company', !val('company'))) errs.push('Business name is required.');
+  if(!mark('lastName', !val('lastName'))) errs.push('Last name is required.');
+  if(!mark('email', !emailOk(val('email')))) errs.push('Enter a valid email address.');
+  if(!mark('lines', lines.length === 0)) errs.push('Add at least one product to your requirements.');
+  if(!mark('consent', !$('consent').checked)) errs.push('Tick the consent box so that we can respond to your enquiry.');
+  if(!turnstileOk) errs.push('Complete the human verification.');
+  if(!showErrors(errs)) return;
+  $('btnSubmit').disabled = true; wait(true);
+  const payload = {
+    company: val('company'), facilityType: val('facilityType'), website: val('website'),
+    firstName: val('firstName'), lastName: val('lastName'), email: val('email'), phone: val('phone'), jobTitle: val('jobTitle'),
+    city: val('city'), province: val('province'), country: val('country'),
+    lineItems: lines, currentSuppliers: val('currentSuppliers'), challenges: val('challenges'), notes: val('notes'),
+    consent: true, consentStatement: CONSENT_TEXT, turnstileToken: turnstileToken
+  };
+  try{
+    const r = await fetch(WORKER + '/customer/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const d = await r.json();
+    wait(false); resetTurnstile();
+    if(d.status === 'success'){
+      if(d.mode === 'new'){
+        outcome('Enquiry Received. Thank You.', `<p>We have recorded your requirements. We have emailed a link to <b>${esc(val('email'))}</b> to complete the Customer Care Profile, which opens your account. Our team starts work on your enquiry as soon as your account is confirmed.</p><p>If the email does not arrive within a few minutes, check your junk folder or contact <a href="mailto:customercare@essentialcures.com">customercare@essentialcures.com</a>.</p>`, true);
+      } else if(d.mode === 'existing'){
+        outcome('Enquiry Received. Thank You.', '<p>We have recorded your requirements against your account. Our team reviews them within one business day and confirms the next steps by email.</p>', true);
+      } else {
+        outcome('Enquiry Received. Thank You.', '<p>We have recorded your requirements. Our team will review your details and contact you within one business day.</p>', true);
+      }
+      return;
+    }
+    $('btnSubmit').disabled = false;
+    showErrors([d.reason || 'Your enquiry could not be recorded. Please try again, or email sales@essentialcures.com.']);
+  }catch(e){
+    wait(false); $('btnSubmit').disabled = false; resetTurnstile();
+    showErrors(['Your enquiry could not be sent because of a connection problem. Please try again, or email sales@essentialcures.com.']);
+  }
+}
+loadCatalog();
 </script>
 <script src="https://essentialcures.com/assets/js/ec-layout.js?v=r1-3"></script>
 </body>

@@ -7,46 +7,62 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  General Enquiry, R1 shell (same layout as Healthcare Facility Connect), 2026-12-12.
+  Posts to the Zoho Form "ECWebSiteEnquiryForm". Field link names are kept exactly as in the Zoho form.
+  A network failure now shows an error instead of the thank-you message.
+-->
 <link rel="stylesheet" href="https://essentialcures.com/assets/css/ec-layout.css?v=r1-3">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
-.form-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
-.form-body{padding:28px 32px 24px;}
-.form-body .lede{font-size:13.5px;color:var(--muted);margin-bottom:22px;line-height:1.6;}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;}
+.section h3{font-size:14px;font-weight:600;color:var(--navy);margin:24px 0 2px;text-transform:capitalize;}
+.section h3:first-of-type{margin-top:18px;}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:14px;}
 .field.span{grid-column:1 / -1;}
-.field label{display:block;font-size:13px;font-weight:600;color:var(--ink);text-transform:capitalize;margin-bottom:6px;}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--ink);text-transform:capitalize;}
 .field label .req{color:var(--red);margin-left:2px;}
 .field label .opt{font-weight:400;color:var(--faint);text-transform:none;margin-left:4px;}
 .field .hint{display:block;font-size:12px;color:var(--faint);margin-top:5px;line-height:1.5;}
-.field input,.field textarea,.field select{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--white);border:1px solid #C9D2DA;border-radius:var(--r);padding:10px 12px;min-height:42px;box-sizing:border-box;}
-.field textarea{min-height:120px;resize:vertical;line-height:1.55;}
+.field input,.field textarea,.field select{width:100%;margin-top:6px;font:inherit;font-size:14px;color:var(--ink);background:var(--white);border:1px solid #C9D2DA;border-radius:var(--r);padding:10px 12px;min-height:42px;box-sizing:border-box;}
+.field textarea{min-height:84px;resize:vertical;line-height:1.55;}
 .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235F6F7E' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(0,80,144,.12);}
 .field.bad input,.field.bad select,.field.bad textarea{border-color:var(--red);}
 .field .err{display:none;font-size:12px;color:var(--red);margin-top:5px;}
 .field.bad .err{display:block;}
-.turnstile-row{margin:20px 0;}
-.turnstile-row .lbl{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px;}
-.formerr{display:none;margin:16px 0 0;}
-.formerr.show{display:grid;}
-.actions{display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:18px 32px;border-top:1px solid var(--line);background:#FAFBFC;}
-.btn{font:inherit;font-size:14px;font-weight:600;padding:11px 24px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;}
+.check{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:#FAFBFC;font-size:13.5px;line-height:1.65;color:var(--slate);cursor:pointer;}
+.check input{flex:none;width:16px;height:16px;margin-top:3px;accent-color:var(--blue);}
+.check.bad{border-color:var(--red);}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.chips button{font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border:1px solid #C9D2DA;border-radius:var(--r);background:var(--white);color:var(--slate);cursor:pointer;}
+.chips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--white);}
+.turnstile{margin-top:20px;}
+.turnstile .lbl{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px;}
+.btn{font:inherit;font-size:14px;font-weight:600;padding:11px 22px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;text-decoration:none;display:inline-block;}
 .btn.primary{background:var(--green);color:var(--white);}
 .btn.primary:disabled{background:#B9CCB0;cursor:not-allowed;}
 .btn.ghost{background:var(--white);color:var(--slate);border-color:#C9D2DA;}
-.other-opts{margin-top:20px;padding:20px 24px;border:1px solid var(--line);border-radius:var(--r);background:#FAFBFC;}
-.other-opts p{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:12px;}
-.other-opts .opt-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
-.other-opts a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--white);text-decoration:none;font-size:13px;font-weight:600;color:var(--blue);}
-.other-opts a span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px;line-height:1.4;}
-.thankyou{display:none;padding:48px 32px;text-align:left;}
-.thankyou.show{display:block;}
-.thankyou h2{font-size:20px;color:var(--navy);margin-bottom:10px;}
-.thankyou p{font-size:14px;color:var(--muted);line-height:1.7;max-width:60ch;}
-.thankyou .row{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;}
+.btn.small{font-size:13px;padding:8px 16px;margin-top:12px;}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 32px;border-top:1px solid var(--line);background:#FAFBFC;border-radius:0 0 var(--r) var(--r);}
+.actions .note{font-size:13px;color:var(--muted);}
+.formerr{display:none;margin-top:18px;}
+.formerr.show{display:grid;}
+.formerr ul{margin:6px 0 0 18px;}
+.formerr li{font-size:13.5px;}
+.outcome{padding:40px 32px;}
+.outcome h2{font-size:20px;}
+.outcome p{font-size:14px;color:var(--muted);margin-top:8px;max-width:64ch;line-height:1.7;}
+.outcome .row{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;}
+.panel ol,.panel ul{margin:0 0 0 18px;font-size:13px;color:var(--muted);line-height:1.8;}
+.panel .contact{display:block;margin-top:10px;font-size:14px;font-weight:600;text-decoration:none;}
+.guide-card{border-left:3px solid var(--blue);}
+.wait-title{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:8px;}
 body>.page>footer{margin-top:auto;}
-@media(max-width:720px){.fields{grid-template-columns:1fr;}.other-opts .opt-row{grid-template-columns:1fr;}.actions{padding-left:18px;padding-right:18px;}}
+.ctrl-strip .id span{color:var(--faint);font-weight:500;margin:0 8px;}
+.it-close:hover{color:var(--ink);}
+@keyframes ecspin{to{transform:rotate(360deg);}}
+@media (max-width:980px){.panel.guide-card{order:-1;}}
+@media (max-width:720px){.fields{grid-template-columns:1fr;}.actions{padding-left:18px;padding-right:18px;flex-direction:column;align-items:stretch;}.outcome{padding:28px 18px;}}
 </style>
 </head>
 <body>
@@ -59,18 +75,18 @@ body>.page>footer{margin-top:auto;}
     <div class="head-id">
       <div class="org">ESSENTIAL CURES INC.</div>
       <div class="tag">Compliant Solutions. Confident Care.</div>
-      <div class="title" id="docTitle">General Enquiry</div>
+      <div class="title" id="docTitle"></div>
     </div>
     <dl class="head-ctrl" aria-label="Document control">
-      <dt>Document</dt><dd>EC-MKT-FRM-004</dd>
-      <dt>Revision</dt><dd>R1</dd>
-      <dt>Effective</dt><dd>2026-11-28</dd>
+      <dt>Document</dt><dd id="ctrlNo"></dd>
+      <dt>Revision</dt><dd id="ctrlRev"></dd>
+      <dt>Effective</dt><dd id="ctrlEff"></dd>
     </dl>
   </div>
   <div class="stripes"></div>
 </header>
 <div class="ctrl-strip" role="note" aria-label="Document control">
-  <div class="id"><span>EC-MKT-FRM-004</span><span style="color:var(--faint);font-weight:500;margin:0 8px">|</span>General Enquiry Form</div>
+  <div class="id" id="ctrlId"></div>
   <div class="stmt">This online version is the current approved issue. Printed or downloaded copies are uncontrolled.</div>
 </div>
 </div>
@@ -79,67 +95,48 @@ body>.page>footer{margin-top:auto;}
   <div class="shell">
     <div class="title-row">
       <div>
-        <h1>General Enquiry</h1>
-        <div class="ref">Not Sure Where To Start?</div>
+        <h1 id="pageTitle"></h1>
+        <div class="ref" id="pageRef"></div>
       </div>
-      <span class="status open">Open For Submissions</span>
+      <span class="status open" id="pageStatus">Open</span>
     </div>
   </div>
 </section>
 
-<div class="workspace" style="padding-top:28px;padding-bottom:48px;">
-  <main class="main" id="main" aria-live="polite" style="max-width:680px;">
-
-    <div class="form-card" id="formCard">
-      <div class="form-body">
-        <p class="lede">Use this form for any question about Essential Cures — our products, services, or how we work. We respond to every enquiry within two business days.</p>
-
-        <div class="fields">
-          <div class="field" id="w-Name_First"><label for="Name_First">First Name<span class="req">*</span></label><input type="text" id="Name_First" name="Name_First" autocomplete="given-name"><span class="err">First name is required.</span></div>
-          <div class="field" id="w-Name_Last"><label for="Name_Last">Last Name</label><input type="text" id="Name_Last" name="Name_Last" autocomplete="family-name"></div>
-          <div class="field span" id="w-SingleLine"><label for="SingleLine">Organisation<span class="opt">(optional)</span></label><input type="text" id="SingleLine" name="SingleLine" autocomplete="organization" placeholder="Your facility or company name"></div>
-          <div class="field span" id="w-Email"><label for="Email">Email Address<span class="req">*</span></label><input type="email" id="Email" name="Email" autocomplete="email" placeholder="you@organization.ca"><span class="err">A valid email address is required.</span></div>
-          <div class="field span" id="w-MultiLine"><label for="MultiLine">Your Message<span class="req">*</span></label><textarea id="MultiLine" name="MultiLine" placeholder="Describe your question or what you are looking for."></textarea><span class="err">Please enter your message.</span></div>
-        </div>
-
-        <!-- Hidden classification fields -->
-        <input type="hidden" name="SingleLine1" value="Web Enquiry">
-        <input type="hidden" name="SingleLine2" value="General">
-
-        <div class="turnstile-row">
-          <div class="lbl">Verify You Are Human<span style="color:var(--red);margin-left:2px;">*</span></div>
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAEFjJFkYOcO5d-uj" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired"></div>
-        </div>
-
-        <div class="notice stop formerr" id="formErr">
-          <div class="body"><strong>Please Correct The Following</strong><ul id="errList"></ul></div>
-        </div>
-
+<div class="workspace">
+  <main class="main" id="main" aria-live="polite">
+    <div class="section">
+      <h2>Send Us Your Question</h2>
+      <p class="lede">Use this form for any question about Essential Cures, our products, our services or how we work. We respond to every enquiry within two business days.</p>
+      <div class="fields">
+        <div class="field" id="w-Name_First"><label for="Name_First">First Name<span class="req">*</span></label><input type="text" id="Name_First" name="Name_First" autocomplete="given-name" maxlength="255"><span class="err">First name is required.</span></div>
+        <div class="field" id="w-Name_Last"><label for="Name_Last">Last Name<span class="opt">(optional)</span></label><input type="text" id="Name_Last" name="Name_Last" autocomplete="family-name" maxlength="255"></div>
+        <div class="field span" id="w-SingleLine"><label for="SingleLine">Organization<span class="opt">(optional)</span></label><input type="text" id="SingleLine" name="SingleLine" placeholder="Your facility or company name" autocomplete="organization" maxlength="255"></div>
+        <div class="field span" id="w-Email"><label for="Email">Email Address<span class="req">*</span></label><input type="email" id="Email" name="Email" placeholder="you@organization.ca" autocomplete="email" maxlength="255" data-prefill="email"><span class="err">A valid email address is required.</span></div>
+        <div class="field span" id="w-MultiLine"><label for="MultiLine">Your Message<span class="req">*</span></label><textarea id="MultiLine" name="MultiLine" placeholder="Describe your question or what you are looking for."></textarea><span class="err">Please enter your message.</span></div>
       </div>
-      <div class="actions">
-        <button class="btn primary" type="button" id="btnSubmit" onclick="submitForm()">Send Message</button>
-      </div>
+      <div class="turnstile"><div class="lbl">Verify You Are Human<span style="color:var(--red)">*</span></div><div class="cf-turnstile" data-sitekey="0x4AAAAAAEFjJFkYOcO5d-uj" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired"></div></div>
+      <div class="notice stop formerr" id="formErr"><div class="body"><strong>Please Correct The Following</strong><ul></ul></div></div>
     </div>
-
-    <div class="other-opts" id="otherOpts">
-      <p>Looking For A Specific Form?</p>
-      <div class="opt-row">
-        <a href="healthcare-connect.html">Healthcare Facility Connect<span>Healthcare facilities and clinical buyers</span></a>
-        <a href="partner-with-us.html">Partner With Us<span>Suppliers and distributors</span></a>
-        <a href="brand-connect.html">Brand Connect<span>Manufacturers and brands</span></a>
-      </div>
-    </div>
-
-    <div class="thankyou" id="thankYou">
-      <h2>Message Received. Thank You.</h2>
-      <p>We have received your enquiry and will respond within two business days. If your matter is urgent, please contact us directly at <a href="mailto:info@essentialcures.com">info@essentialcures.com</a>.</p>
-      <div class="row">
-        <button class="btn ghost" type="button" onclick="document.getElementById('thankYou').classList.remove('show');document.getElementById('formCard').style.display='';document.getElementById('otherOpts').style.display='';document.getElementById('btnSubmit').disabled=false;window.scrollTo({top:0,behavior:'smooth'});">Send Another Message</button>
-        <a class="btn ghost" href="https://essentialcures.com" style="text-decoration:none;">Return To Website</a>
-      </div>
-    </div>
-
+    <div class="actions"><span class="note">Fields marked * are required.</span><button class="btn primary" type="button" id="btnSubmit" onclick="submitForm()">Send Message</button></div>
   </main>
+
+  <aside class="rail">
+    <section class="panel guide-card">
+      <h3>What Happens Next</h3>
+      <ol><li>We read your message and route it to the right team.</li><li>We respond within two business days.</li><li>For product requirements, use Healthcare Facility Connect for the fastest response.</li></ol>
+    </section>
+    <section class="panel">
+      <h3>Privacy</h3>
+      <p>Your information is handled in accordance with PIPEDA and used only to respond to your enquiry.</p>
+      <a class="contact" href="mailto:privacy@essentialcures.com">privacy@essentialcures.com</a>
+    </section>
+    <section class="panel">
+      <h3>Looking For A Specific Form?</h3>
+      <p><a href="healthcare-connect.html">Healthcare Facility Connect</a> for healthcare facilities and clinical buyers, <a href="partner-with-us.html">Partner With Us</a> for suppliers and distributors, and <a href="brand-connect.html">Brand Connect</a> for manufacturers and brands. General questions:</p>
+      <a class="contact" href="mailto:info@essentialcures.com">info@essentialcures.com</a>
+    </section>
+  </aside>
 </div>
 
 <footer>
@@ -172,78 +169,83 @@ body>.page>footer{margin-top:auto;}
   <div class="it-panel" id="itPanel" role="dialog" aria-label="Technical support">
     <button class="it-close" type="button" aria-label="Close" onclick="toggleIT()">&times;</button>
     <h4>Technical Issues?</h4>
-    <p>Having trouble with the form? Please email our EC-IT team with a description of the problem.</p>
+    <p>Having trouble with the form? Please email our EC-IT team with a description of the problem. We apologize for the inconvenience in advance.</p>
     <a href="mailto:itsupport@essentialcures.com">Email IT Support</a>
   </div>
 </div>
 
 <script>
-const FORM_ACTION = 'https://forms.zohopublic.com/faisalkhanessenti1/form/ECWebSiteEnquiryForm/formperma/P9gldp3o_aLTLm3lTuTLV67c7I16nyNrxmUXX_G8CBo/htmlRecords/submit';
-
-let turnstileOk = false;
-
-function onTurnstileSuccess(){ turnstileOk = true; }
-function onTurnstileExpired(){ turnstileOk = false; }
-
+const DOC = { number: 'EC-MKT-FRM-004', revision: 'R1', effective: '2026-11-28', title: 'General Enquiry', ref: 'Not sure where to start? Ask us anything.' };
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val = (id) => ($(id) ? $(id).value.trim() : '');
+const pending = '<span style="color:var(--faint);font-weight:500;">Pending</span>';
+let turnstileOk = false, turnstileToken = '';
+function onTurnstileSuccess(t){ turnstileOk = true; turnstileToken = t || ''; }
+function onTurnstileExpired(){ turnstileOk = false; turnstileToken = ''; }
+function resetTurnstile(){ turnstileOk = false; turnstileToken = ''; try{ if(window.turnstile) window.turnstile.reset(); }catch(e){} }
 function toggleIT(){
-  const open = document.getElementById('itPanel').classList.toggle('open');
+  const open = $('itPanel').classList.toggle('open');
   document.querySelector('.it-tab').setAttribute('aria-expanded', open ? 'true' : 'false');
 }
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape' && document.getElementById('itPanel').classList.contains('open')) toggleIT();
-});
-
-function val(id){ const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && $('itPanel').classList.contains('open')) toggleIT(); });
+function mark(id, bad){ const w = $('w-' + id); if(w) w.classList.toggle('bad', !!bad); return !bad; }
 function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-function mark(id, bad){ const w = document.getElementById('w-' + id); if(w) w.classList.toggle('bad', !!bad); return !bad; }
-
 function showErrors(errors){
-  const box = document.getElementById('formErr');
-  document.getElementById('errList').innerHTML = errors.map(e => `<li>${e}</li>`).join('');
+  const box = $('formErr');
+  box.querySelector('ul').innerHTML = errors.map(x => `<li>${esc(x)}</li>`).join('');
   box.classList.toggle('show', errors.length > 0);
   if(errors.length) box.scrollIntoView({behavior:'smooth', block:'center'});
   return errors.length === 0;
 }
-
-function wait(on){
-  document.getElementById('waitOverlay').classList.toggle('open', !!on);
+function wait(on){ $('waitOverlay').classList.toggle('open', !!on); }
+function outcome(heading, text, done){
+  $('pageStatus').className = done ? 'status done' : 'status open';
+  $('pageStatus').textContent = done ? 'Received' : 'Open';
+  $('main').innerHTML = `<div class="outcome"><h2>${heading}</h2>${text}<div class="row"><a class="btn primary" href="https://essentialcures.com">Return To Website</a></div></div>`;
+  window.scrollTo({top:0, behavior:'smooth'});
 }
-
-// Pre-fill email from URL param
 (function(){
   const p = new URLSearchParams(location.search).get('email');
-  if(p){ const el = document.getElementById('Email'); if(el) el.value = decodeURIComponent(p); }
+  const el = document.querySelector('[data-prefill="email"]');
+  if(p && el) el.value = p;
 })();
+document.title = `${DOC.title} | Essential Cures`;
+$('docTitle').textContent = DOC.title;
+$('pageTitle').textContent = DOC.title;
+$('pageRef').textContent = DOC.ref;
+$('ctrlNo').innerHTML = DOC.number ? esc(DOC.number) : pending;
+$('ctrlRev').innerHTML = DOC.revision ? esc(DOC.revision) : pending;
+$('ctrlEff').innerHTML = DOC.effective ? esc(DOC.effective) : pending;
+$('ctrlId').innerHTML = `Controlled Document<span>|</span>${DOC.number ? esc(DOC.number) : 'Document Number Pending'}`;
+const FORM_ACTION = 'https://forms.zohopublic.com/faisalkhanessenti1/form/ECWebSiteEnquiryForm/formperma/P9gldp3o_aLTLm3lTuTLV67c7I16nyNrxmUXX_G8CBo/htmlRecords/submit';
 
-function submitForm(){
+async function postZoho(fields, extra){
+  const data = new FormData();
+  fields.forEach(k => { const v = val(k); if(v) data.append(k, v); });
+  Object.entries(extra || {}).forEach(([k, v]) => { if(v) data.append(k, v); });
+  // Zoho Forms does not return a readable answer to a cross-site post (opaque); only a network failure is detectable.
+  await fetch(FORM_ACTION, { method: 'POST', body: data, mode: 'no-cors' });
+}
+
+async function submitForm(){
   const errs = [];
   if(!mark('Name_First', !val('Name_First'))) errs.push('First name is required.');
   if(!mark('Email', !emailOk(val('Email')))) errs.push('A valid email address is required.');
   if(!mark('MultiLine', !val('MultiLine'))) errs.push('Please enter your message.');
-  if(!turnstileOk) errs.push('Please complete the human verification.');
+  if(!turnstileOk) errs.push('Complete the human verification.');
   if(!showErrors(errs)) return;
-
-  document.getElementById('btnSubmit').disabled = true;
-  wait(true);
-
-  const data = new FormData();
-  ['Name_First','Name_Last','SingleLine','Email','MultiLine'].forEach(k => {
-    const v = val(k); if(v) data.append(k, v);
-  });
-  data.append('SingleLine1', 'Web Enquiry');
-  data.append('SingleLine2', 'General');
-
-  fetch(FORM_ACTION, { method: 'POST', body: data, mode: 'no-cors' })
-    .then(() => { wait(false); showThankYou(); })
-    .catch(() => { wait(false); showThankYou(); });
-}
-
-function showThankYou(){
-  document.getElementById('formCard').style.display = 'none';
-  document.getElementById('otherOpts').style.display = 'none';
-  document.getElementById('thankYou').classList.add('show');
-  window.scrollTo({top:0, behavior:'smooth'});
+  $('btnSubmit').disabled = true; wait(true);
+  try{
+    await postZoho(['Name_First','Name_Last','SingleLine','Email','MultiLine'], {SingleLine1:'Web Enquiry', SingleLine2:'General'});
+    wait(false);
+    outcome('Message Received. Thank You.', '<p>We have received your enquiry and will respond within two business days. If your matter is urgent, contact us at <a href="mailto:info@essentialcures.com">info@essentialcures.com</a>.</p>', true);
+  }catch(e){
+    wait(false); $('btnSubmit').disabled = false; resetTurnstile();
+    showErrors(['Your message could not be sent because of a connection problem. Please try again, or email info@essentialcures.com.']);
+  }
 }
 </script>
+<script src="https://essentialcures.com/assets/js/ec-layout.js?v=r1-3"></script>
 </body>
 </html>
