@@ -21,6 +21,7 @@
    - Billing contact captured as first and last name; billingContactName still sent.
    - "Add Product Categories" no longer re-asks consent; consent changes go through the
      Communication Preferences page.
+   - 2026-12-12: organization, email and reason are pre-filled from the invitation link (?reason=&email=&org=).
 -->
 <link rel="stylesheet" href="https://essentialcures.com/assets/css/ec-layout.css?v=r1-3">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -940,6 +941,14 @@ async function loadPublicConfig(){
   $('consentStatement').innerHTML = `<p>${esc(consentText())}</p>`;
 }
 loadPublicConfig();
+// 2026-12-12: pre-fill from the Customer Care Profile invitation link (?reason=new&email=...&org=...)
+(function(){
+  const q = new URLSearchParams(location.search);
+  if(q.get('org')) $('gateCompany').value = q.get('org');
+  if(q.get('email')) $('gateEmail').value = q.get('email');
+  const rs = (q.get('reason') || '').toLowerCase();
+  if(['new','update','category'].includes(rs)){ $('gateReason').value = rs; $('gateReason').dispatchEvent(new Event('change')); }
+})();
 ['gateCompany','gateEmail'].forEach(id => $(id).addEventListener('keydown', e => { if(e.key === 'Enter') verifyGate(); }));
 ['gateCompany','gateEmail'].forEach(id => $(id).addEventListener('input', renderFacts));
 go('verify');
