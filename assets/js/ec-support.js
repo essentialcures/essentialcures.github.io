@@ -246,10 +246,10 @@
       .then(function (d) {
         if (d.status !== 'success') throw new Error(d.reason || 'Your report could not be sent.');
         var t = '<strong>Ticket ' + esc(d.caseNumber || '') + '</strong>';
-        var extra = d.attachment === 'failed' || d.attachment === 'too_large' || d.attachment === 'wrong_type' ? '<br><br>The screenshot could not be attached. Please send it in reply to our email.' : '';
+        var extra = d.attachment === 'failed' || d.attachment === 'too_large' || d.attachment === 'wrong_type' ? '<br>Screenshot not attached. Please reply to our email with it.' : '';
         var text = d.merged
-          ? t + ' is already open and in progress. Your report has been added to it and escalated. Our IT team will respond within one business day.'
-          : t + ' has been created. A confirmation has been sent to ' + esc(email) + '. Our IT team will respond within one business day.';
+          ? t + ' is already open. We have added this report and escalated it.'
+          : t + ' created. We will respond within one business day.';
         document.getElementById('ecsBody').innerHTML = '<div class="ecs-msg ok">' + text + extra + '</div><button type="button" class="ecs-btn" id="ecsDone">Close</button>';
         document.getElementById('ecsDone').addEventListener('click', close);
       })
