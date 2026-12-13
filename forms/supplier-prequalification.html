@@ -650,7 +650,7 @@ function phoneOk(v){
   if(v.startsWith('+')) return d.length >= 8 && d.length <= 15;
   return /^[2-9]\d{2}[2-9]\d{6}$/.test(d);
 }
-// Stored as +1204-555-0100 for North American numbers, as typed for international ones.
+// Stored as +12045550100 for North American numbers, as typed for international ones.
 function phoneStore(v){ v = (v||'').trim(); if(!v) return ''; if(v.startsWith('+')) return '+' + v.replace(/\D/g,''); const d = v.replace(/\D/g,''); return d.length === 10 ? '+1' + d : v; }
 function fmtNumber(el){ const r = el.value.replace(/[^0-9]/g,''); el.value = r ? parseInt(r,10).toLocaleString('en-CA') : ''; }
 // Canadian postal codes are stored as A1A 1A1; other countries as typed.
