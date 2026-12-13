@@ -1,5 +1,6 @@
 /* =============================================================================
-   ec-support.js  v1.1.0  (2026-12-13)
+   ec-support.js  v1.1.1  (2026-12-13)
+   v1.1.1: both side tabs share one fixed length (176px) with centred text, Technical Support above Visit Essential Cures on every page.
    v1.1.0: step 2 page standard on every hub, form and response page: a leaf green "Visit Essential Cures" side tab
            under the Technical Support tab; the header logo and company name link to essentialcures.com; the footer
            website names become links in the footer text colour.
@@ -80,7 +81,7 @@
   // ---------------------------------------------------------------------------
   var CSS = [
     '.ecs-tabs{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:9998;display:flex;flex-direction:column;gap:8px;}',
-    '.ecs-tab,.ecs-site{writing-mode:vertical-rl;rotate:180deg;color:#fff;font:600 12px Inter,Segoe UI,Arial,sans-serif;padding:14px 8px;border:0;border-radius:0 4px 4px 0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);text-decoration:none;display:block;}',
+    '.ecs-tab,.ecs-site{writing-mode:vertical-rl;rotate:180deg;color:#fff;font:600 12px Inter,Segoe UI,Arial,sans-serif;padding:0 8px;height:176px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;border:0;border-radius:0 4px 4px 0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);text-decoration:none;white-space:nowrap;margin:0;line-height:1;}',
     '.ecs-tab{background:#003060;}',
     '.ecs-site{background:#4A8B2C;}',
     '.ecs-site:hover,.ecs-tab:hover{filter:brightness(1.08);}',
