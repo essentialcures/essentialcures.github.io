@@ -1,11 +1,14 @@
 /* =============================================================================
-   ec-support.js  v1.0.3  (2026-12-12)
+   ec-support.js  v1.1.0  (2026-12-13)
+   v1.1.0: step 2 page standard on every hub, form and response page: a leaf green "Visit Essential Cures" side tab
+           under the Technical Support tab; the header logo and company name link to essentialcures.com; the footer
+           website names become links in the footer text colour.
    v1.0.3: shorter, professional confirmation wording; no repeated support address in error messages.
    v1.0.2: clearer wording when a ticket is already open.
    v1.0.1: when the person already has an open ticket, the report is added to it and the panel says so.
    Shared Technical Support panel for every Essential Cures hub, form and response page.
    Standard: claude/ec-platform-architecture.md, section 6.
-   - Replaces any page-level ".it-tab" / ".it-panel" (the old email-only popup).
+   - Hides any page-level ".it-tab" / ".it-panel" (the old email-only popup).
    - Records recent page problems automatically: script errors, unhandled promise failures, console errors and
      failed requests (address path only, never link tokens or query strings).
    - The user adds a short description and may attach a screenshot. A human check (Cloudflare Turnstile) runs in
@@ -22,6 +25,7 @@
   var ENDPOINT = 'https://services.essentialcures.com/api/v1/support/ticket';
   var SITE_KEY = '0x4AAAAAAEFjJFkYOcO5d-uj';
   var IT_EMAIL = 'itsupport@essentialcures.com';
+  var SITE_URL = 'https://essentialcures.com';
   var MAX_ERRORS = 20;
   var MAX_SHOT = 5 * 1024 * 1024;
   var CATEGORIES = ['Something does not work', 'I cannot complete an action', 'A question about this page', 'Other'];
@@ -75,7 +79,15 @@
   // Styles and markup
   // ---------------------------------------------------------------------------
   var CSS = [
-    '.ecs-tab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:9998;writing-mode:vertical-rl;rotate:180deg;background:#003060;color:#fff;font:600 12px Inter,Segoe UI,Arial,sans-serif;padding:14px 8px;border:0;border-radius:0 4px 4px 0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);}',
+    '.ecs-tabs{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:9998;display:flex;flex-direction:column;gap:8px;}',
+    '.ecs-tab,.ecs-site{writing-mode:vertical-rl;rotate:180deg;color:#fff;font:600 12px Inter,Segoe UI,Arial,sans-serif;padding:14px 8px;border:0;border-radius:0 4px 4px 0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);text-decoration:none;display:block;}',
+    '.ecs-tab{background:#003060;}',
+    '.ecs-site{background:#4A8B2C;}',
+    '.ecs-site:hover,.ecs-tab:hover{filter:brightness(1.08);}',
+    '.ecs-site:focus-visible{outline:3px solid #8FC23C;outline-offset:2px;}',
+    '.it-tab,.it-panel{display:none!important;}',
+    '.ecs-home{color:inherit;text-decoration:none;}',
+    '.ecs-home:hover{text-decoration:underline;}',
     '.ecs-tab:focus-visible{outline:3px solid #8FC23C;outline-offset:2px;}',
     '.ecs-back{position:fixed;inset:0;background:rgba(31,45,58,.35);z-index:9998;display:none;}',
     '.ecs-back.open{display:block;}',
@@ -101,7 +113,7 @@
     '.ecs-msg.ok{display:block;background:#EEF7EA;color:#2F5F1A;}',
     '.ecs-alt{font-size:12px;color:#5F6F7E;margin-top:10px;}',
     '.ecs-alt a{color:#005090;}',
-    '@media print{.ecs-tab,.ecs-panel,.ecs-back{display:none!important;}}'
+    '@media print{.ecs-tabs,.ecs-panel,.ecs-back{display:none!important;}}'
   ].join('\n');
 
   function el(tag, attrs, html) {
@@ -129,11 +141,33 @@
     return m ? m[0] : '';
   }
 
+  // Header logo and company name link to the website; footer website names become links in the footer text colour
+  function linkSite() {
+    function wrap(node) {
+      if (!node || node.closest('a')) return;
+      var a = el('a', { href: SITE_URL, class: 'ecs-home', 'aria-label': 'Essential Cures home page' });
+      node.parentNode.insertBefore(a, node);
+      a.appendChild(node);
+    }
+    document.querySelectorAll('.head-logo img, .head-logo svg, .logo img, .brand-logo img').forEach(wrap);
+    document.querySelectorAll('.head-id .org, .brand-name, .org-name').forEach(wrap);
+    document.querySelectorAll('footer .urls, footer .footer-urls, .site-foot .urls').forEach(function (box) {
+      if (box.querySelector('a')) return;
+      box.innerHTML = box.innerHTML
+        .replace(/essentialcures\.com/g, '<a class="ecs-home" href="https://essentialcures.com">essentialcures.com</a>')
+        .replace(/essentialcures\.ca/g, '<a class="ecs-home" href="https://essentialcures.ca">essentialcures.ca</a>');
+    });
+  }
+
   var panel, back, tab;
   function build() {
-    document.querySelectorAll('.it-tab, .it-panel').forEach(function (n) { n.remove(); });
+    // The old email-only popup stays in the page (its own scripts refer to it) but is hidden
     document.head.appendChild(el('style', { id: 'ecs-style' }, CSS));
+    var tabs = el('div', { class: 'ecs-tabs' });
     tab = el('button', { type: 'button', class: 'ecs-tab', 'aria-expanded': 'false', 'aria-controls': 'ecsPanel' }, 'Technical Support');
+    var site = el('a', { class: 'ecs-site', href: SITE_URL, target: '_blank', rel: 'noopener', 'aria-label': 'Visit the Essential Cures website (opens in a new tab)' }, 'Visit Essential Cures');
+    tabs.appendChild(tab);
+    tabs.appendChild(site);
     back = el('div', { class: 'ecs-back' });
     panel = el('div', { class: 'ecs-panel', id: 'ecsPanel', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ecsTitle' });
     var cats = CATEGORIES.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
@@ -155,7 +189,8 @@
       '</div>';
     document.body.appendChild(back);
     document.body.appendChild(panel);
-    document.body.appendChild(tab);
+    document.body.appendChild(tabs);
+    linkSite();
     tab.addEventListener('click', toggle);
     back.addEventListener('click', close);
     panel.querySelector('.ecs-x').addEventListener('click', close);
