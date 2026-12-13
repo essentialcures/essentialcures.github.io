@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!--
-  Healthcare Facility Connect, R2 (2026-12-12): the enquiry form (Faisal, Dec 12 2026).
+  Healthcare Facility Connect, R2 (2026-12-12): the enquiry form.
    - Posts to the onboarding worker (POST /api/onboarding/customer/enquiry) instead of the Zoho Form
      "CustomerProfiling". Turnstile is checked on the server.
    - Products are chosen from the live CM-40 list and brands from EC_Brands (GET /api/onboarding/customer/catalog),
@@ -131,7 +131,7 @@ body>.page>footer{margin-top:auto;}
         <div class="field" id="w-firstName"><label for="firstName">First Name</label><input type="text" id="firstName" autocomplete="given-name" maxlength="255"></div>
         <div class="field" id="w-lastName"><label for="lastName">Last Name<span class="req">*</span></label><input type="text" id="lastName" autocomplete="family-name" maxlength="255"><span class="err">Last name is required.</span></div>
         <div class="field" id="w-email"><label for="email">Email<span class="req">*</span></label><input type="email" id="email" placeholder="you@organization.ca" autocomplete="email" maxlength="255" data-prefill="email"><span class="hint">Use the email registered with Essential Cures if you are an existing customer.</span><span class="err">Enter a valid email address.</span></div>
-        <div class="field" id="w-phone"><label for="phone">Phone<span class="opt">(optional)</span></label><input type="tel" id="phone" placeholder="(204) 442-2555" autocomplete="tel" maxlength="255"></div>
+        <div class="field" id="w-phone"><label for="phone">Phone<span class="opt">(optional)</span></label><input type="tel" id="phone" placeholder="(204) 555-0100" autocomplete="tel" maxlength="255"></div>
         <div class="field" id="w-jobTitle"><label for="jobTitle">Job Title<span class="opt">(optional)</span></label><input type="text" id="jobTitle" maxlength="255"></div>
       </div>
       <h3>Business Address</h3>
