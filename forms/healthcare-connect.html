@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!--
   Healthcare Facility Connect, R2 (2026-12-12): the enquiry form.
-   - Posts to the onboarding worker (POST /api/onboarding/customer/enquiry) instead of the Zoho Form
+   - Posts to the ec-forms worker (POST /api/forms/customer/enquiry) instead of the Zoho Form
      "CustomerProfiling". Turnstile is checked on the server.
-   - Products are chosen from the live CM-40 list and brands from EC_Brands (GET /api/onboarding/customer/catalog),
+   - Products are chosen from the live CM-40 list and brands from EC_Brands (GET /api/forms/customer/catalog),
      so every line matches the CRM. Each line becomes a Lead line item.
    - Existing approved customers get a Lead as before. First-time enquirers get a held Lead and an emailed
      Customer Care Profile invitation. A Suspended account is told to contact sales.
@@ -263,7 +263,7 @@ $('ctrlRev').innerHTML = DOC.revision ? esc(DOC.revision) : pending;
 $('ctrlEff').innerHTML = DOC.effective ? esc(DOC.effective) : pending;
 $('ctrlId').innerHTML = `Controlled Document<span>|</span>${DOC.number ? esc(DOC.number) : 'Document Number Pending'}`;
 
-const WORKER = 'https://essentialcures.com/api/onboarding';
+const WORKER = 'https://essentialcures.com/api/forms';
 const CONSENT_TEXT = "I agree that Essential Cures Inc. may use this information to assess my facility's needs and contact me about this enquiry, including an invitation to open an account. Contact: privacy@essentialcures.com or essentialcures.com. I can withdraw my consent at any time by contacting privacy@essentialcures.com or using the unsubscribe link in any email.";
 let catalog = { categories: [], brands: [] };
 const lines = [];

@@ -12,7 +12,7 @@
   Revision notes (2026-11-28):
    - Rebuilt on the R1 master shell used by hubs, policies and guides.
    - Gate request also carries turnstileToken for server-side verification (worker to verify).
-   - Worker contract unchanged: POST /api/onboarding/customer/gate and /customer/submit (ec-onboarding-worker), same payload keys; submit sends X-Form-Session from the gate.
+   - Worker contract unchanged: POST /api/forms/customer/gate and /customer/submit (ec-forms), same payload keys; submit sends X-Form-Session from the gate.
    - CASL: a "Yes" is Express consent given through this Web Form. The customer no longer
      picks a consent type or method. Marketing and promotional messages are separate, optional,
      unticked opt-ins (caslMarketingOptIn, caslPromotionalOptIn). The consent statement and its
@@ -466,9 +466,9 @@ const DOC = {
   // Document control is assigned in the ISO re-sync after full deal testing.
   number: 'EC-SAL-FRM-002', revision: '', effective: '',
   title: 'Customer Care Profile',
-  worker: 'https://essentialcures.com/api/onboarding',
+  worker: 'https://essentialcures.com/api/forms',
   // CASL s.10: the consent request must give the sender's mailing address.
-  // Loaded at page start from CM-36 (Config_Type EC_Mailing_Address) via the onboarding worker.
+  // Loaded at page start from CM-36 (Config_Type EC_Mailing_Address) via the ec-forms worker.
   // Never typed here: change the address in the CM-36 record.
   mailingAddress: '', mailingAddressRef: '',
   consentVersion: 'EC-CASL-PROFILE-R1',
@@ -931,7 +931,7 @@ $('deliveryDays').addEventListener('click', (e) => {
   b.setAttribute('aria-pressed', on); on ? days.add(b.dataset.day) : days.delete(b.dataset.day);
 });
 $('consentStatement').innerHTML = `<p>${esc(consentText())}</p>`;
-// CASL s.10: the mailing address comes from CM-36 through the onboarding worker.
+// CASL s.10: the mailing address comes from CM-36 through the ec-forms worker.
 async function loadPublicConfig(){
   try{
     const r = await fetch(DOC.worker + '/public-config');
