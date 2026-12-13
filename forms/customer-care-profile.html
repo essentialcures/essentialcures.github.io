@@ -213,7 +213,7 @@ body>.page>footer{margin-top:auto;}
           <div class="field span"><label for="f_street">Street Address</label><input type="text" id="f_street" autocomplete="street-address"></div>
           <div class="field"><label for="f_city">City</label><input type="text" id="f_city" autocomplete="address-level2" placeholder="Winnipeg"></div>
           <div class="field"><label for="f_province">Province Or Territory</label><select id="f_province" data-prov></select></div>
-          <div class="field"><label for="f_postal">Postal Code</label><input type="text" id="f_postal" maxlength="7" placeholder="R3T 4V6" oninput="fmtPostal(this)"></div>
+          <div class="field"><label for="f_postal">Postal Code</label><input type="text" id="f_postal" maxlength="7" placeholder="A1A 1A1" oninput="fmtPostal(this)"></div>
           <div class="field"><label for="f_country">Country</label><select id="f_country" data-country></select></div>
         </div>
 
@@ -240,12 +240,12 @@ body>.page>footer{margin-top:auto;}
           <div class="field" id="w-f_firstName"><label for="f_firstName">First Name<span class="req">*</span></label><input type="text" id="f_firstName" autocomplete="given-name"><span class="err">First name is required.</span></div>
           <div class="field" id="w-f_lastName"><label for="f_lastName">Last Name<span class="req">*</span></label><input type="text" id="f_lastName" autocomplete="family-name"><span class="err">Last name is required.</span></div>
           <div class="field"><label for="f_email">Email Address</label><input type="email" id="f_email" readonly><span class="hint">Taken from verification. To change your registered email, contact <a href="mailto:itsupport@essentialcures.com">itsupport@essentialcures.com</a> after submitting.</span></div>
-          <div class="field" id="w-f_phone"><label for="f_phone">Direct Phone Or Mobile</label><input type="tel" id="f_phone" maxlength="14" placeholder="(204) 442-2555" autocomplete="tel" oninput="fmtPhone(this)"><span class="err">Enter a valid 10-digit Canadian number, such as (204) 442-2555.</span></div>
+          <div class="field" id="w-f_phone"><label for="f_phone">Direct Phone Or Mobile</label><input type="tel" id="f_phone" maxlength="14" placeholder="(204) 555-0100" autocomplete="tel" oninput="fmtPhone(this)"><span class="err">Enter a valid 10-digit Canadian number, such as (204) 555-0100.</span></div>
           <div class="field"><label for="f_jobTitle">Job Title</label><input type="text" id="f_jobTitle" placeholder="Director Of Procurement"></div>
           <div class="field"><label for="f_department">Department<span class="opt">(optional)</span></label><input type="text" id="f_department" placeholder="Procurement" oninput="this.value=this.value.replace(/[^a-zA-Z ]/g,'')"></div>
           <div class="field"><label for="f_contactRole">Role Or Function</label><select id="f_contactRole"></select></div>
           <div class="field"><label for="f_preferredContact">Preferred Communication</label><select id="f_preferredContact"><option value="">Select</option><option value="Email">Email</option><option value="Phone">Phone</option><option value="Either">Either</option></select></div>
-          <div class="field" id="w-f_orgPhone"><label for="f_orgPhone">Organization Main Phone</label><input type="tel" id="f_orgPhone" maxlength="14" placeholder="(204) 442-2555" oninput="fmtPhone(this)"><span class="hint">Switchboard or main reception line.</span><span class="err">Enter a valid 10-digit Canadian number, such as (204) 442-2555.</span></div>
+          <div class="field" id="w-f_orgPhone"><label for="f_orgPhone">Organization Main Phone</label><input type="tel" id="f_orgPhone" maxlength="14" placeholder="(204) 555-0100" oninput="fmtPhone(this)"><span class="hint">Switchboard or main reception line.</span><span class="err">Enter a valid 10-digit Canadian number, such as (204) 555-0100.</span></div>
         </div>
       </div>
       <div class="section">
