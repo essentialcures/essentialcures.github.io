@@ -1,5 +1,6 @@
 /* =============================================================================
-   ec-support.js  v1.0.2  (2026-12-12)
+   ec-support.js  v1.0.3  (2026-12-12)
+   v1.0.3: shorter, professional confirmation wording; no repeated support address in error messages.
    v1.0.2: clearer wording when a ticket is already open.
    v1.0.1: when the person already has an open ticket, the report is added to it and the panel says so.
    Shared Technical Support panel for every Essential Cures hub, form and response page.
@@ -244,16 +245,17 @@
     window.fetch(ENDPOINT, { method: 'POST', body: fd }).then(function (r) { return r.json().catch(function () { return { status: 'error', reason: 'Unexpected response (HTTP ' + r.status + ').' }; }); })
       .then(function (d) {
         if (d.status !== 'success') throw new Error(d.reason || 'Your report could not be sent.');
-        var t = d.caseNumber ? '<strong>Ticket ' + esc(d.caseNumber) + '</strong>' : '<strong>Your report</strong>';
-        var extra = d.attachment === 'failed' || d.attachment === 'too_large' || d.attachment === 'wrong_type' ? ' The screenshot could not be attached; please reply to our email with it.' : '';
+        var t = '<strong>Ticket ' + esc(d.caseNumber || '') + '</strong>';
+        var extra = d.attachment === 'failed' || d.attachment === 'too_large' || d.attachment === 'wrong_type' ? '<br><br>The screenshot could not be attached. Please send it in reply to our email.' : '';
         var text = d.merged
-          ? 'There is already an open ticket for this email address, ' + t + ', and our IT team is working on it. We have added your new report to that ticket and marked it urgent, so there is no need to send it again. We will reply to ' + esc(email) + ' within one business day.'
-          : t + ' has been received. We have sent a confirmation to ' + esc(email) + ' and will reply within one business day.';
+          ? t + ' is already open and in progress. Your report has been added to it and escalated. Our IT team will respond within one business day.'
+          : t + ' has been created. A confirmation has been sent to ' + esc(email) + '. Our IT team will respond within one business day.';
         document.getElementById('ecsBody').innerHTML = '<div class="ecs-msg ok">' + text + extra + '</div><button type="button" class="ecs-btn" id="ecsDone">Close</button>';
         document.getElementById('ecsDone').addEventListener('click', close);
       })
       .catch(function (e) {
-        msg('err', esc(e.message) + ' You can also email <a href="mailto:' + IT_EMAIL + '">' + IT_EMAIL + '</a>.');
+        var em = String(e.message || '');
+        msg('err', esc(em) + (em.indexOf('@') > -1 ? '' : ' You can also email <a href="mailto:' + IT_EMAIL + '">' + IT_EMAIL + '</a>.'));
         btn.disabled = false; btn.textContent = 'Send To IT Support';
         tsToken = '';
         try { if (tsWidget !== null) window.turnstile.reset(tsWidget); } catch (x) {}
