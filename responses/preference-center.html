@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <!--
   Response Page Master Template (document number to be assigned in the ISO re-sync)
   Every customer and supplier response page is built on this shell.
@@ -331,7 +332,8 @@ const DOC = {
   guide: 'https://essentialcures.com',
   steps: ['Review settings', 'Update choices', 'Saved'],
 };
-const WORKER_BASE = 'https://gate.essentialcures.com';
+const WORKER_BASE = 'https://services.essentialcures.com';
+const TS_SITE_KEY = '0x4AAAAAAEFjJFkYOcO5d-uj';
 const CATEGORY_LABELS = {
   'Marketing': { label: 'Marketing', sub: 'Newsletters, promotions and product updates' },
   'Sales_Promotional': { label: 'Sales and promotional offers', sub: 'Special pricing and time-limited offers' },
@@ -410,6 +412,7 @@ const params = new URLSearchParams(location.search);
 const token = params.get('token');
 const contactId = params.get('id');
 let gate = null;
+let SESSION = '';
 
 function onOff(on){ return `<span class="state ${on ? 'on' : 'off'}">${on ? 'Subscribed' : 'Not subscribed'}</span>`; }
 function onOffShort(on){ return `<span class="state ${on ? 'on' : 'off'}">${on ? 'On' : 'Off'}</span>`; }
@@ -423,19 +426,41 @@ function setSummary(caslOn, cats){
   setFacts(rows);
 }
 
-async function load(){
+// Human check first (ec-services, 2026-12-12): no preference data loads until Cloudflare Turnstile is passed.
+function showHumanCheck(errText){
+  setStatus('open', 'Security check');
+  setProgress(1);
+  $('main').innerHTML = `<div class="section"><h2>Confirm you are not a robot</h2>
+    <p class="lede">For your privacy, Essential Cures confirms each visit before showing your communication preferences. This takes a few seconds.</p>
+    ${errText ? `<div class="notice stop" style="display:grid"><div class="body">${linkContact(errText)}</div></div>` : ''}
+    <div id="humanBox" style="margin-top:14px;min-height:65px"></div></div>`;
+  const draw = () => window.turnstile.render('#humanBox', { sitekey: TS_SITE_KEY, callback: (t) => openPreferences(t) });
+  if(window.turnstile && window.turnstile.render) draw();
+  else { let n = 0; const t = setInterval(() => { n++; if(window.turnstile && window.turnstile.render){ clearInterval(t); draw(); } else if(n > 100){ clearInterval(t); renderError('The security check could not load. Please reload the page, or contact privacy@essentialcures.com.'); } }, 100); }
+}
+
+function load(){
   if(!token || !contactId){ renderError('This link is missing a required parameter. Please use the link from one of our emails, or contact privacy@essentialcures.com.'); return; }
+  showHumanCheck('');
+}
+
+async function openPreferences(turnstileToken){
+  openWait('Opening your preferences', 'We are confirming your link. This usually takes a few seconds.', ['Verifying your link.', 'Loading your preferences.']);
   try{
-    const resp = await fetch(`${WORKER_BASE}/api/preferences/gate`, {
+    const resp = await fetch(`${WORKER_BASE}/api/v1/preferences/gate`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contactId, token }),
+      body: JSON.stringify({ contactId, token, turnstileToken }),
     });
     const d = await resp.json();
+    closeWait();
+    if(d.human === false){ showHumanCheck(d.reason || 'The security check did not complete. Please try again.'); return; }
     if(d.status !== 'allow'){ renderError(d.message || d.reason || 'This preference link is invalid or has expired.'); return; }
     gate = d;
+    SESSION = d.session || '';
     setSummary(d.caslGiven === 'Yes', d.categories);
     renderForm(d);
   }catch(err){
+    closeWait();
     renderError('Your preferences could not be loaded. Please try again, or contact privacy@essentialcures.com.');
   }
 }
@@ -493,12 +518,13 @@ async function submitPreferences(){
   }));
   openWait('Saving your preferences', 'We are updating your communication preferences. This usually takes a few seconds.', ['Recording your choices.', 'Updating your profile.']);
   try{
-    const resp = await fetch(`${WORKER_BASE}/api/preferences/submit`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
+    const resp = await fetch(`${WORKER_BASE}/api/v1/preferences/submit`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Service-Session': SESSION },
       body: JSON.stringify({ contactId, token, caslOptOut, preferences }),
     });
     const r = await resp.json();
     closeWait();
+    if(r.expired){ showHumanCheck('Your secure session has ended. Please complete the check again; nothing was saved.'); return; }
     if(r.status !== 'success') throw new Error(r.message || r.reason || 'Your preferences could not be saved.');
     const caslOn = ct ? ct.checked : (gate.caslGiven === 'Yes');
     setSummary(caslOn, preferences);
@@ -542,5 +568,7 @@ applyDocControl();
 setProgress(1);
 load();
 </script>
+<script>window.EC_SUPPORT = { page: 'Communication Preferences' };</script>
+<script src="/assets/js/ec-support.js" defer></script>
 </body>
 </html>
