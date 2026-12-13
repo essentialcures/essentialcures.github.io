@@ -488,7 +488,7 @@ const DOC = {
   // Document control is assigned in the ISO re-sync after the R06 end-to-end test.
   number: 'EC-PUR-FRM-001', revision: 'R08', effective: '',
   title: 'Supplier Pre-Qualification',
-  worker: 'https://essentialcures.com/api/onboarding',
+  worker: 'https://essentialcures.com/api/forms',
 };
 const STEPS = [
   {id:'verify',label:'Verify'},{id:'profile',label:'Profile'},{id:'products',label:'Products'},
@@ -671,7 +671,7 @@ async function postJson(path, body){
 }
 
 /* ---------------------------------------------------------------------------
-   Catalogue (CM-40, live through the onboarding worker)
+   Catalogue (CM-40, live through the ec-forms worker)
 --------------------------------------------------------------------------- */
 async function loadCatalog(){
   try{
@@ -715,7 +715,7 @@ function renderCats(){
 const selectedSubs = () => [...new Set(Object.values(cats).flat())];
 
 /* ---------------------------------------------------------------------------
-   Requirements (CM-41 rules evaluated by the onboarding worker)
+   Requirements (CM-41 rules evaluated by the ec-forms worker)
 --------------------------------------------------------------------------- */
 const DECL = {
   mdelNumber: {title:'Medical Device Establishment Licence (MDEL)', file:'mdelFile', html:() =>

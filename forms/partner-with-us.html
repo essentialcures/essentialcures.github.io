@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!--
   Partner With Us, R1 shell (same layout as Healthcare Facility Connect), 2026-12-12.
-  Posts to the onboarding worker (POST /api/onboarding/web/interest, type supplier); recorded in CM-37 Web Enquiry Logs
+  Posts to the ec-forms worker (POST /api/forms/web/interest, type supplier); recorded in CM-37 Web Enquiry Logs
   (Enquiry Type Supplier/Distributor). Procurement invites suitable suppliers to the pre-qualification from CM-37. Document number EC-PUR-FRM-001 is also used by supplier-prequalification.html:
   to be resolved in the ISO re-sync.
 -->
@@ -242,7 +242,7 @@ $('ctrlRev').innerHTML = DOC.revision ? esc(DOC.revision) : pending;
 $('ctrlEff').innerHTML = DOC.effective ? esc(DOC.effective) : pending;
 $('ctrlId').innerHTML = `Controlled Document<span>|</span>${DOC.number ? esc(DOC.number) : 'Document Number Pending'}`;
 
-const WORKER = 'https://essentialcures.com/api/onboarding';
+const WORKER = 'https://essentialcures.com/api/forms';
 async function postInterest(payload){
   const r = await fetch(WORKER + '/web/interest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ turnstileToken: turnstileToken }, payload)) });
   let d = null;
