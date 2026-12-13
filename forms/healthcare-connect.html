@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="https://essentialcures.com/assets/css/ec-layout.css?v=r1-3">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
+[hidden]{display:none !important;}
 .section h3{font-size:14px;font-weight:600;color:var(--navy);margin:24px 0 2px;text-transform:capitalize;}
 .section h3:first-of-type{margin-top:18px;}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:14px;}
@@ -69,7 +70,7 @@ body>.page>footer{margin-top:auto;}
 @media (max-width:980px){.panel.guide-card{order:-1;}}
 @media (max-width:720px){.fields{grid-template-columns:1fr;}.actions{padding-left:18px;padding-right:18px;flex-direction:column;align-items:stretch;}.outcome{padding:28px 18px;}}
 
-.lines-add{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr) 110px;gap:12px 14px;margin-top:14px;align-items:end;}
+.lines-add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin-top:14px;align-items:end;}
 .ledger{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px;}
 .ledger th{background:var(--navy);color:var(--white);font-weight:600;text-align:left;padding:8px 12px;}
 .ledger td{padding:8px 12px;border:1px solid var(--line);text-align:left;vertical-align:top;}
