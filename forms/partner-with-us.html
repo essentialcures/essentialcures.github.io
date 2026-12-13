@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!--
   Partner With Us, R1 shell (same layout as Healthcare Facility Connect), 2026-12-12.
-  Posts to the Zoho Form "33SupplierPreQualificationFormECPURFRM001". Field link names and choice values are kept
-  exactly as in the Zoho form. Document number EC-PUR-FRM-001 is also used by supplier-prequalification.html:
+  Posts to the onboarding worker (POST /api/onboarding/web/interest, type supplier); recorded in CM-37 Web Enquiry Logs
+  (Enquiry Type Supplier/Distributor). Procurement invites suitable suppliers to the pre-qualification from CM-37. Document number EC-PUR-FRM-001 is also used by supplier-prequalification.html:
   to be resolved in the ISO re-sync.
 -->
 <link rel="stylesheet" href="https://essentialcures.com/assets/css/ec-layout.css?v=r1-3">
@@ -241,15 +241,16 @@ $('ctrlNo').innerHTML = DOC.number ? esc(DOC.number) : pending;
 $('ctrlRev').innerHTML = DOC.revision ? esc(DOC.revision) : pending;
 $('ctrlEff').innerHTML = DOC.effective ? esc(DOC.effective) : pending;
 $('ctrlId').innerHTML = `Controlled Document<span>|</span>${DOC.number ? esc(DOC.number) : 'Document Number Pending'}`;
-const FORM_ACTION = 'https://forms.zohopublic.com/faisalkhanessenti1/form/33SupplierPreQualificationFormECPURFRM001/formperma/N8aBZ0puk9NverzYazlf97TwZwflEQHoeHK22zPtFVY/htmlRecords/submit';
 
-async function postZoho(fields, extra){
-  const data = new FormData();
-  fields.forEach(k => { const v = val(k); if(v) data.append(k, v); });
-  Object.entries(extra || {}).forEach(([k, v]) => { if(v) data.append(k, v); });
-  // Zoho Forms does not return a readable answer to a cross-site post (opaque); only a network failure is detectable.
-  await fetch(FORM_ACTION, { method: 'POST', body: data, mode: 'no-cors' });
+const WORKER = 'https://essentialcures.com/api/onboarding';
+async function postInterest(payload){
+  const r = await fetch(WORKER + '/web/interest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ turnstileToken: turnstileToken }, payload)) });
+  let d = null;
+  try { d = await r.json(); } catch(e) { throw new Error('The server answered unexpectedly.'); }
+  if(d.status !== 'success') throw new Error(d.reason || 'Your submission could not be recorded.');
+  return d;
 }
+const sel2txt = (id) => { const el = $(id); return el && el.value ? el.options[el.selectedIndex].text : ''; };
 
 document.querySelectorAll('#chipGroup button').forEach(b => b.addEventListener('click', () => {
   b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
@@ -263,12 +264,13 @@ async function submitForm(){
   if(!showErrors(errs)) return;
   $('btnSubmit').disabled = true; wait(true);
   try{
-    await postZoho(['SingleLine','SingleLine3','SingleLine4','SingleLine5','SingleLine6','AddressLine1','AddressLine2','City','State','Zip','Country','Name_First','Name_Last','Email','PhoneNumber_countrycode','MultipleChoice','MultiLine']);
+    await postInterest({ type: 'supplier', organization: val('SingleLine'), firstName: val('Name_First'), lastName: val('Name_Last'), email: val('Email'), phone: val('PhoneNumber_countrycode'), message: val('MultiLine'),
+      details: [['Business Type', val('SingleLine5')], ['Year Established', val('SingleLine3')], ['Website', val('SingleLine4')], ['Address', [val('AddressLine1'), val('AddressLine2'), val('City'), val('State'), val('Zip'), val('Country')].filter(Boolean).join(', ')], ['Product Categories', val('MultipleChoice').split(';').filter(Boolean).join(', ')], ['How They Heard About Us', val('SingleLine6')]] });
     wait(false);
     outcome('Application Submitted. Thank You.', '<p>We have received your supplier application and will review it within five business days. If we need more information, our procurement team will contact you at the email address you provided.</p>', true);
   }catch(e){
     wait(false); $('btnSubmit').disabled = false; resetTurnstile();
-    showErrors(['Your application could not be sent because of a connection problem. Please try again, or email procurement@essentialcures.com.']);
+    showErrors([e.message && e.message !== 'Failed to fetch' ? e.message : 'Your application could not be sent because of a connection problem. Please try again, or email procurement@essentialcures.com.']);
   }
 }
 </script>
