@@ -1,5 +1,6 @@
 /* =============================================================================
-   ec-support.js  v1.0.1  (2026-12-12)
+   ec-support.js  v1.0.2  (2026-12-12)
+   v1.0.2: clearer wording when a ticket is already open.
    v1.0.1: when the person already has an open ticket, the report is added to it and the panel says so.
    Shared Technical Support panel for every Essential Cures hub, form and response page.
    Standard: claude/ec-platform-architecture.md, section 6.
@@ -246,7 +247,7 @@
         var t = d.caseNumber ? '<strong>Ticket ' + esc(d.caseNumber) + '</strong>' : '<strong>Your report</strong>';
         var extra = d.attachment === 'failed' || d.attachment === 'too_large' || d.attachment === 'wrong_type' ? ' The screenshot could not be attached; please reply to our email with it.' : '';
         var text = d.merged
-          ? 'You already have an open ticket, ' + t + ', so we have added this report to it. There is no need to send it again; our IT team will reply to ' + esc(email) + ' within one business day.'
+          ? 'There is already an open ticket for this email address, ' + t + ', and our IT team is working on it. We have added your new report to that ticket and marked it urgent, so there is no need to send it again. We will reply to ' + esc(email) + ' within one business day.'
           : t + ' has been received. We have sent a confirmation to ' + esc(email) + ' and will reply within one business day.';
         document.getElementById('ecsBody').innerHTML = '<div class="ecs-msg ok">' + text + extra + '</div><button type="button" class="ecs-btn" id="ecsDone">Close</button>';
         document.getElementById('ecsDone').addEventListener('click', close);
