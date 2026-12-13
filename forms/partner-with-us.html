@@ -7,48 +7,63 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  Partner With Us, R1 shell (same layout as Healthcare Facility Connect), 2026-12-12.
+  Posts to the Zoho Form "33SupplierPreQualificationFormECPURFRM001". Field link names and choice values are kept
+  exactly as in the Zoho form. Document number EC-PUR-FRM-001 is also used by supplier-prequalification.html:
+  to be resolved in the ISO re-sync.
+-->
 <link rel="stylesheet" href="https://essentialcures.com/assets/css/ec-layout.css?v=r1-3">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <style>
-.form-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
-.form-body{padding:28px 32px 24px;}
-.form-body .lede{font-size:13.5px;color:var(--muted);margin-bottom:22px;line-height:1.6;}
-.section-head{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);border-bottom:1px solid var(--line);padding-bottom:8px;margin:24px 0 16px;grid-column:1 / -1;}
-.section-head:first-child{margin-top:0;}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;}
+.section h3{font-size:14px;font-weight:600;color:var(--navy);margin:24px 0 2px;text-transform:capitalize;}
+.section h3:first-of-type{margin-top:18px;}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:14px;}
 .field.span{grid-column:1 / -1;}
-.field label{display:block;font-size:13px;font-weight:600;color:var(--ink);text-transform:capitalize;margin-bottom:6px;}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--ink);text-transform:capitalize;}
 .field label .req{color:var(--red);margin-left:2px;}
 .field label .opt{font-weight:400;color:var(--faint);text-transform:none;margin-left:4px;}
 .field .hint{display:block;font-size:12px;color:var(--faint);margin-top:5px;line-height:1.5;}
-.field input,.field textarea,.field select{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--white);border:1px solid #C9D2DA;border-radius:var(--r);padding:10px 12px;min-height:42px;box-sizing:border-box;}
-.field textarea{min-height:110px;resize:vertical;line-height:1.55;}
+.field input,.field textarea,.field select{width:100%;margin-top:6px;font:inherit;font-size:14px;color:var(--ink);background:var(--white);border:1px solid #C9D2DA;border-radius:var(--r);padding:10px 12px;min-height:42px;box-sizing:border-box;}
+.field textarea{min-height:84px;resize:vertical;line-height:1.55;}
 .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235F6F7E' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px;}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(0,80,144,.12);}
 .field.bad input,.field.bad select,.field.bad textarea{border-color:var(--red);}
 .field .err{display:none;font-size:12px;color:var(--red);margin-top:5px;}
 .field.bad .err{display:block;}
-.chip-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
-.chip{padding:7px 14px;border:1px solid #C9D2DA;border-radius:20px;font-size:13px;font-weight:500;color:var(--slate);cursor:pointer;background:var(--white);transition:background .15s,border-color .15s,color .15s;user-select:none;}
-.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--white);}
-.chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
-.turnstile-row{margin:20px 0;}
-.turnstile-row .lbl{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px;}
-.formerr{display:none;margin:16px 0 0;}
-.formerr.show{display:grid;}
-.actions{display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:18px 32px;border-top:1px solid var(--line);background:#FAFBFC;}
-.btn{font:inherit;font-size:14px;font-weight:600;padding:11px 24px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;}
+.check{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:#FAFBFC;font-size:13.5px;line-height:1.65;color:var(--slate);cursor:pointer;}
+.check input{flex:none;width:16px;height:16px;margin-top:3px;accent-color:var(--blue);}
+.check.bad{border-color:var(--red);}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.chips button{font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border:1px solid #C9D2DA;border-radius:var(--r);background:var(--white);color:var(--slate);cursor:pointer;}
+.chips button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--white);}
+.turnstile{margin-top:20px;}
+.turnstile .lbl{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px;}
+.btn{font:inherit;font-size:14px;font-weight:600;padding:11px 22px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;text-decoration:none;display:inline-block;}
 .btn.primary{background:var(--green);color:var(--white);}
 .btn.primary:disabled{background:#B9CCB0;cursor:not-allowed;}
 .btn.ghost{background:var(--white);color:var(--slate);border-color:#C9D2DA;}
-.thankyou{display:none;padding:48px 32px;text-align:left;}
-.thankyou.show{display:block;}
-.thankyou h2{font-size:20px;color:var(--navy);margin-bottom:10px;}
-.thankyou p{font-size:14px;color:var(--muted);line-height:1.7;max-width:60ch;}
-.thankyou .row{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;}
-/* Green-tint title band */
-.title-band.green-tint{background:linear-gradient(135deg,var(--dark-navy) 0%,#006040 100%);}
-@media(max-width:720px){.fields{grid-template-columns:1fr;}.actions{padding-left:18px;padding-right:18px;}}
+.btn.small{font-size:13px;padding:8px 16px;margin-top:12px;}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 32px;border-top:1px solid var(--line);background:#FAFBFC;border-radius:0 0 var(--r) var(--r);}
+.actions .note{font-size:13px;color:var(--muted);}
+.formerr{display:none;margin-top:18px;}
+.formerr.show{display:grid;}
+.formerr ul{margin:6px 0 0 18px;}
+.formerr li{font-size:13.5px;}
+.outcome{padding:40px 32px;}
+.outcome h2{font-size:20px;}
+.outcome p{font-size:14px;color:var(--muted);margin-top:8px;max-width:64ch;line-height:1.7;}
+.outcome .row{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;}
+.panel ol,.panel ul{margin:0 0 0 18px;font-size:13px;color:var(--muted);line-height:1.8;}
+.panel .contact{display:block;margin-top:10px;font-size:14px;font-weight:600;text-decoration:none;}
+.guide-card{border-left:3px solid var(--blue);}
+.wait-title{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:8px;}
+body>.page>footer{margin-top:auto;}
+.ctrl-strip .id span{color:var(--faint);font-weight:500;margin:0 8px;}
+.it-close:hover{color:var(--ink);}
+@keyframes ecspin{to{transform:rotate(360deg);}}
+@media (max-width:980px){.panel.guide-card{order:-1;}}
+@media (max-width:720px){.fields{grid-template-columns:1fr;}.actions{padding-left:18px;padding-right:18px;flex-direction:column;align-items:stretch;}.outcome{padding:28px 18px;}}
 </style>
 </head>
 <body>
@@ -61,117 +76,89 @@
     <div class="head-id">
       <div class="org">ESSENTIAL CURES INC.</div>
       <div class="tag">Compliant Solutions. Confident Care.</div>
-      <div class="title" id="docTitle">Partner With Us</div>
+      <div class="title" id="docTitle"></div>
     </div>
     <dl class="head-ctrl" aria-label="Document control">
-      <dt>Document</dt><dd>EC-PUR-FRM-001</dd>
-      <dt>Revision</dt><dd>R1</dd>
-      <dt>Effective</dt><dd>2026-11-28</dd>
+      <dt>Document</dt><dd id="ctrlNo"></dd>
+      <dt>Revision</dt><dd id="ctrlRev"></dd>
+      <dt>Effective</dt><dd id="ctrlEff"></dd>
     </dl>
   </div>
   <div class="stripes"></div>
 </header>
 <div class="ctrl-strip" role="note" aria-label="Document control">
-  <div class="id"><span>EC-PUR-FRM-001</span><span style="color:var(--faint);font-weight:500;margin:0 8px">|</span>Supplier Pre-Qualification Form</div>
+  <div class="id" id="ctrlId"></div>
   <div class="stmt">This online version is the current approved issue. Printed or downloaded copies are uncontrolled.</div>
 </div>
 </div>
 
-<section class="title-band green-tint">
+<section class="title-band">
   <div class="shell">
     <div class="title-row">
       <div>
-        <h1>Partner With Us</h1>
-        <div class="ref">Let Us Know About Your Business.</div>
+        <h1 id="pageTitle"></h1>
+        <div class="ref" id="pageRef"></div>
       </div>
-      <span class="status open">Open For Submissions</span>
+      <span class="status open" id="pageStatus">Open</span>
     </div>
   </div>
 </section>
 
-<div class="workspace" style="padding-top:28px;padding-bottom:48px;">
-  <main class="main" id="main" aria-live="polite" style="max-width:900px;">
-
-    <div class="form-card" id="formCard">
-      <div class="form-body">
-        <p class="lede">Complete this form to begin the Essential Cures supplier pre-qualification process. We review every submission and will follow up within five business days.</p>
-
-        <div class="fields">
-
-          <div class="section-head">Business Information</div>
-
-          <div class="field span" id="w-SingleLine"><label for="SingleLine">Business or Organisation Name<span class="req">*</span></label><input type="text" id="SingleLine" name="SingleLine" autocomplete="organization"><span class="err">Business or organisation name is required.</span></div>
-          <div class="field span" id="w-SingleLine5"><label for="SingleLine5">Business Type<span class="opt">(optional)</span></label><input type="text" id="SingleLine5" name="SingleLine5" placeholder="e.g. Distributor, Manufacturer, Wholesaler"><span class="hint">Describe your role in the supply chain.</span></div>
-          <div class="field" id="w-SingleLine3"><label for="SingleLine3">Year Established<span class="opt">(optional)</span></label><input type="text" id="SingleLine3" name="SingleLine3" placeholder="e.g. 2010"></div>
-          <div class="field" id="w-SingleLine4"><label for="SingleLine4">Website<span class="opt">(optional)</span></label><input type="url" id="SingleLine4" name="SingleLine4" autocomplete="url" placeholder="https://"></div>
-
-          <div class="section-head">Business Address</div>
-
-          <div class="field span" id="w-AddressLine1"><label for="AddressLine1">Street Address<span class="opt">(optional)</span></label><input type="text" id="AddressLine1" name="AddressLine1" autocomplete="street-address"></div>
-          <div class="field span" id="w-AddressLine2"><label for="AddressLine2">Suite / Unit<span class="opt">(optional)</span></label><input type="text" id="AddressLine2" name="AddressLine2" autocomplete="address-line2"></div>
-          <div class="field" id="w-City"><label for="City">City<span class="opt">(optional)</span></label><input type="text" id="City" name="City" autocomplete="address-level2"></div>
-          <div class="field" id="w-State"><label for="State">Province / State<span class="opt">(optional)</span></label><input type="text" id="State" name="State" autocomplete="address-level1"></div>
-          <div class="field" id="w-Zip"><label for="Zip">Postal / ZIP Code<span class="opt">(optional)</span></label><input type="text" id="Zip" name="Zip" autocomplete="postal-code"></div>
-          <div class="field" id="w-Country"><label for="Country">Country<span class="opt">(optional)</span></label><input type="text" id="Country" name="Country" autocomplete="country-name"></div>
-
-          <div class="section-head">Contact Information</div>
-
-          <div class="field" id="w-Name_First"><label for="Name_First">First Name<span class="opt">(optional)</span></label><input type="text" id="Name_First" name="Name_First" autocomplete="given-name"></div>
-          <div class="field" id="w-Name_Last"><label for="Name_Last">Last Name<span class="opt">(optional)</span></label><input type="text" id="Name_Last" name="Name_Last" autocomplete="family-name"></div>
-          <div class="field span" id="w-Email"><label for="Email">Email Address<span class="req">*</span></label><input type="email" id="Email" name="Email" autocomplete="email" placeholder="you@organization.com"><span class="err">A valid email address is required.</span></div>
-          <div class="field" id="w-PhoneNumber_countrycode"><label for="PhoneNumber_countrycode">Phone<span class="opt">(optional)</span></label><input type="tel" id="PhoneNumber_countrycode" name="PhoneNumber_countrycode" autocomplete="tel"></div>
-
-          <div class="section-head">Products You Supply</div>
-
-          <div class="field span" id="w-MultipleChoice">
-            <label>Product Categories<span class="opt">(select all that apply)</span></label>
-            <div class="chip-group" id="chipGroup" role="group" aria-label="Product categories">
-              <button type="button" class="chip" aria-pressed="false" data-val="Medical Consumables">Medical Consumables</button>
-              <button type="button" class="chip" aria-pressed="false" data-val="Surgical Instruments">Surgical Instruments</button>
-              <button type="button" class="chip" aria-pressed="false" data-val="Diagnostic Equipment">Diagnostic Equipment</button>
-              <button type="button" class="chip" aria-pressed="false" data-val="PPE &amp; Safety">PPE &amp; Safety</button>
-              <button type="button" class="chip" aria-pressed="false" data-val="Lab Supplies">Lab Supplies</button>
-              <button type="button" class="chip" aria-pressed="false" data-val="Rehabilitation &amp; Mobility">Rehabilitation &amp; Mobility</button>
-              <button type="button" class="chip" aria-pressed="false" data-val="Wound Care">Wound Care</button>
-              <button type="button" class="chip" aria-pressed="false" data-val="Patient Monitoring">Patient Monitoring</button>
-              <button type="button" class="chip" aria-pressed="false" data-val="Sterilisation &amp; Infection Control">Sterilisation &amp; Infection Control</button>
-              <button type="button" class="chip" aria-pressed="false" data-val="Other">Other</button>
-            </div>
-            <input type="hidden" id="MultipleChoice" name="MultipleChoice">
-            <span class="hint">Your selection helps us route your application to the right procurement team.</span>
-          </div>
-
-          <div class="section-head">Additional Information</div>
-
-          <div class="field span" id="w-MultiLine"><label for="MultiLine">Tell Us About Your Business<span class="opt">(optional)</span></label><textarea id="MultiLine" name="MultiLine" placeholder="Describe your products, certifications, annual supply capacity, or any other details that would help us evaluate your application."></textarea></div>
-          <div class="field span" id="w-SingleLine6"><label for="SingleLine6">How Did You Hear About Us?<span class="opt">(optional)</span></label><input type="text" id="SingleLine6" name="SingleLine6" placeholder="e.g. Google, LinkedIn, referral"></div>
-
-        </div>
-
-        <div class="turnstile-row">
-          <div class="lbl">Verify You Are Human<span style="color:var(--red);margin-left:2px;">*</span></div>
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAEFjJFkYOcO5d-uj" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired"></div>
-        </div>
-
-        <div class="notice stop formerr" id="formErr">
-          <div class="body"><strong>Please Correct The Following</strong><ul id="errList"></ul></div>
-        </div>
-
+<div class="workspace">
+  <main class="main" id="main" aria-live="polite">
+    <div class="section">
+      <h2>Business Details</h2>
+      <p class="lede">Tell us about your business to begin the Essential Cures supplier review. We review every submission and follow up within five business days.</p>
+      <div class="fields">
+        <div class="field span" id="w-SingleLine"><label for="SingleLine">Business Or Organization Name<span class="req">*</span></label><input type="text" id="SingleLine" name="SingleLine" autocomplete="organization" maxlength="255"><span class="err">Business or organization name is required.</span></div>
+        <div class="field span" id="w-SingleLine5"><label for="SingleLine5">Business Type<span class="opt">(optional)</span></label><input type="text" id="SingleLine5" name="SingleLine5" placeholder="For example, Distributor, Manufacturer, Wholesaler" maxlength="255"><span class="hint">Describe your role in the supply chain.</span></div>
+        <div class="field" id="w-SingleLine3"><label for="SingleLine3">Year Established<span class="opt">(optional)</span></label><input type="text" id="SingleLine3" name="SingleLine3" placeholder="For example, 2010" maxlength="255"></div>
+        <div class="field" id="w-SingleLine4"><label for="SingleLine4">Website<span class="opt">(optional)</span></label><input type="url" id="SingleLine4" name="SingleLine4" placeholder="https://" autocomplete="url" maxlength="255"></div>
       </div>
-      <div class="actions">
-        <button class="btn primary" type="button" id="btnSubmit" onclick="submitForm()">Submit Application</button>
+      <h3>Business Address</h3>
+      <div class="fields">
+        <div class="field span" id="w-AddressLine1"><label for="AddressLine1">Street Address<span class="opt">(optional)</span></label><input type="text" id="AddressLine1" name="AddressLine1" autocomplete="street-address" maxlength="255"></div>
+        <div class="field span" id="w-AddressLine2"><label for="AddressLine2">Suite Or Unit<span class="opt">(optional)</span></label><input type="text" id="AddressLine2" name="AddressLine2" autocomplete="address-line2" maxlength="255"></div>
+        <div class="field" id="w-City"><label for="City">City<span class="opt">(optional)</span></label><input type="text" id="City" name="City" autocomplete="address-level2" maxlength="255"></div>
+        <div class="field" id="w-State"><label for="State">Province Or State<span class="opt">(optional)</span></label><input type="text" id="State" name="State" autocomplete="address-level1" maxlength="255"></div>
+        <div class="field" id="w-Zip"><label for="Zip">Postal Or ZIP Code<span class="opt">(optional)</span></label><input type="text" id="Zip" name="Zip" autocomplete="postal-code" maxlength="255"></div>
+        <div class="field" id="w-Country"><label for="Country">Country<span class="opt">(optional)</span></label><input type="text" id="Country" name="Country" autocomplete="country-name" maxlength="255"></div>
       </div>
+      <h3>Contact Point</h3>
+      <div class="fields">
+        <div class="field" id="w-Name_First"><label for="Name_First">First Name<span class="opt">(optional)</span></label><input type="text" id="Name_First" name="Name_First" autocomplete="given-name" maxlength="255"></div>
+        <div class="field" id="w-Name_Last"><label for="Name_Last">Last Name<span class="opt">(optional)</span></label><input type="text" id="Name_Last" name="Name_Last" autocomplete="family-name" maxlength="255"></div>
+        <div class="field" id="w-Email"><label for="Email">Email Address<span class="req">*</span></label><input type="email" id="Email" name="Email" placeholder="you@organization.com" autocomplete="email" maxlength="255" data-prefill="email"><span class="err">A valid email address is required.</span></div>
+        <div class="field" id="w-PhoneNumber_countrycode"><label for="PhoneNumber_countrycode">Phone<span class="opt">(optional)</span></label><input type="tel" id="PhoneNumber_countrycode" name="PhoneNumber_countrycode" autocomplete="tel" maxlength="255"></div>
+      </div>
+      <h3>Products You Supply</h3>
+      <div class="fields">
+        <div class="field span"><label>Product Categories<span class="opt">(select all that apply)</span></label><div class="chips" id="chipGroup" role="group" aria-label="Product categories"><button type="button" aria-pressed="false" data-val="Medical Consumables">Medical Consumables</button><button type="button" aria-pressed="false" data-val="Surgical Instruments">Surgical Instruments</button><button type="button" aria-pressed="false" data-val="Diagnostic Equipment">Diagnostic Equipment</button><button type="button" aria-pressed="false" data-val="PPE &amp; Safety">PPE &amp; Safety</button><button type="button" aria-pressed="false" data-val="Lab Supplies">Lab Supplies</button><button type="button" aria-pressed="false" data-val="Rehabilitation &amp; Mobility">Rehabilitation &amp; Mobility</button><button type="button" aria-pressed="false" data-val="Wound Care">Wound Care</button><button type="button" aria-pressed="false" data-val="Patient Monitoring">Patient Monitoring</button><button type="button" aria-pressed="false" data-val="Sterilisation &amp; Infection Control">Sterilisation &amp; Infection Control</button><button type="button" aria-pressed="false" data-val="Other">Other</button></div><input type="hidden" id="MultipleChoice" name="MultipleChoice"><span class="hint">Your selection routes your submission to the right procurement team.</span></div>
+        <div class="field span" id="w-MultiLine"><label for="MultiLine">Tell Us About Your Business<span class="opt">(optional)</span></label><textarea id="MultiLine" name="MultiLine" placeholder="Your products, certifications, supply capacity and any other details that help us evaluate your business."></textarea></div>
+        <div class="field span" id="w-SingleLine6"><label for="SingleLine6">How Did You Hear About Us?<span class="opt">(optional)</span></label><input type="text" id="SingleLine6" name="SingleLine6" placeholder="For example, LinkedIn, web search or a referral" maxlength="255"></div>
+      </div>
+      <div class="turnstile"><div class="lbl">Verify You Are Human<span style="color:var(--red)">*</span></div><div class="cf-turnstile" data-sitekey="0x4AAAAAAEFjJFkYOcO5d-uj" data-callback="onTurnstileSuccess" data-expired-callback="onTurnstileExpired"></div></div>
+      <div class="notice stop formerr" id="formErr"><div class="body"><strong>Please Correct The Following</strong><ul></ul></div></div>
     </div>
-
-    <div class="thankyou" id="thankYou">
-      <h2>Application Submitted. Thank You.</h2>
-      <p>We have received your supplier application and will review it within five business days. If we require additional information, a member of our procurement team will contact you at the email address provided.</p>
-      <div class="row">
-        <a class="btn ghost" href="https://essentialcures.com" style="text-decoration:none;">Return To Website</a>
-      </div>
-    </div>
-
+    <div class="actions"><span class="note">Fields marked * are required.</span><button class="btn primary" type="button" id="btnSubmit" onclick="submitForm()">Submit Application</button></div>
   </main>
+
+  <aside class="rail">
+    <section class="panel guide-card">
+      <h3>What Happens Next</h3>
+      <ol><li>Our procurement team reviews your submission.</li><li>We follow up within five business days.</li><li>Qualified suppliers receive the full supplier pre-qualification link.</li></ol>
+    </section>
+    <section class="panel">
+      <h3>Privacy</h3>
+      <p>Your information is handled in accordance with PIPEDA and used only to assess a supplier relationship.</p>
+      <a class="contact" href="mailto:privacy@essentialcures.com">privacy@essentialcures.com</a>
+    </section>
+    <section class="panel">
+      <h3>Questions</h3>
+      <p>Our procurement team is glad to help.</p>
+      <a class="contact" href="mailto:procurement@essentialcures.com">procurement@essentialcures.com</a>
+    </section>
+  </aside>
 </div>
 
 <footer>
@@ -204,93 +191,86 @@
   <div class="it-panel" id="itPanel" role="dialog" aria-label="Technical support">
     <button class="it-close" type="button" aria-label="Close" onclick="toggleIT()">&times;</button>
     <h4>Technical Issues?</h4>
-    <p>Having trouble with the form? Please email our EC-IT team with a description of the problem.</p>
+    <p>Having trouble with the form? Please email our EC-IT team with a description of the problem. We apologize for the inconvenience in advance.</p>
     <a href="mailto:itsupport@essentialcures.com">Email IT Support</a>
   </div>
 </div>
 
 <script>
-const FORM_ACTION = 'https://forms.zohopublic.com/faisalkhanessenti1/form/33SupplierPreQualificationFormECPURFRM001/formperma/N8aBZ0puk9NverzYazlf97TwZwflEQHoeHK22zPtFVY/htmlRecords/submit';
-
-let turnstileOk = false;
-
-function onTurnstileSuccess(){ turnstileOk = true; }
-function onTurnstileExpired(){ turnstileOk = false; }
-
+const DOC = { number: 'EC-PUR-FRM-001', revision: 'R1', effective: '2026-11-28', title: 'Partner With Us', ref: 'Let us know about your business.' };
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val = (id) => ($(id) ? $(id).value.trim() : '');
+const pending = '<span style="color:var(--faint);font-weight:500;">Pending</span>';
+let turnstileOk = false, turnstileToken = '';
+function onTurnstileSuccess(t){ turnstileOk = true; turnstileToken = t || ''; }
+function onTurnstileExpired(){ turnstileOk = false; turnstileToken = ''; }
+function resetTurnstile(){ turnstileOk = false; turnstileToken = ''; try{ if(window.turnstile) window.turnstile.reset(); }catch(e){} }
 function toggleIT(){
-  const open = document.getElementById('itPanel').classList.toggle('open');
+  const open = $('itPanel').classList.toggle('open');
   document.querySelector('.it-tab').setAttribute('aria-expanded', open ? 'true' : 'false');
 }
-document.addEventListener('keydown', e => {
-  if(e.key === 'Escape' && document.getElementById('itPanel').classList.contains('open')) toggleIT();
-});
-
-// Chip toggle
-(function(){
-  const chips = document.querySelectorAll('.chip');
-  chips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      const pressed = chip.getAttribute('aria-pressed') === 'true';
-      chip.setAttribute('aria-pressed', pressed ? 'false' : 'true');
-      syncChips();
-    });
-  });
-  function syncChips(){
-    const vals = Array.from(document.querySelectorAll('.chip[aria-pressed="true"]')).map(c => c.dataset.val);
-    document.getElementById('MultipleChoice').value = vals.join(';');
-  }
-})();
-
-function val(id){ const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && $('itPanel').classList.contains('open')) toggleIT(); });
+function mark(id, bad){ const w = $('w-' + id); if(w) w.classList.toggle('bad', !!bad); return !bad; }
 function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-function mark(id, bad){ const w = document.getElementById('w-' + id); if(w) w.classList.toggle('bad', !!bad); return !bad; }
-
 function showErrors(errors){
-  const box = document.getElementById('formErr');
-  document.getElementById('errList').innerHTML = errors.map(e => `<li>${e}</li>`).join('');
+  const box = $('formErr');
+  box.querySelector('ul').innerHTML = errors.map(x => `<li>${esc(x)}</li>`).join('');
   box.classList.toggle('show', errors.length > 0);
   if(errors.length) box.scrollIntoView({behavior:'smooth', block:'center'});
   return errors.length === 0;
 }
-
-function wait(on){
-  document.getElementById('waitOverlay').classList.toggle('open', !!on);
-}
-
-// Pre-fill email from URL param
-(function(){
-  const p = new URLSearchParams(location.search).get('email');
-  if(p){ const el = document.getElementById('Email'); if(el) el.value = decodeURIComponent(p); }
-})();
-
-function submitForm(){
-  const errs = [];
-  if(!mark('SingleLine', !val('SingleLine'))) errs.push('Business or organisation name is required.');
-  if(!mark('Email', !emailOk(val('Email')))) errs.push('A valid email address is required.');
-  if(!turnstileOk) errs.push('Please complete the human verification.');
-  if(!showErrors(errs)) return;
-
-  document.getElementById('btnSubmit').disabled = true;
-  wait(true);
-
-  const data = new FormData();
-  ['SingleLine','SingleLine3','SingleLine4','SingleLine5','SingleLine6',
-   'AddressLine1','AddressLine2','City','State','Zip','Country',
-   'Name_First','Name_Last','Email','PhoneNumber_countrycode',
-   'MultipleChoice','MultiLine'].forEach(k => {
-    const v = val(k); if(v) data.append(k, v);
-  });
-
-  fetch(FORM_ACTION, { method: 'POST', body: data, mode: 'no-cors' })
-    .then(() => { wait(false); showThankYou(); })
-    .catch(() => { wait(false); showThankYou(); });
-}
-
-function showThankYou(){
-  document.getElementById('formCard').style.display = 'none';
-  document.getElementById('thankYou').classList.add('show');
+function wait(on){ $('waitOverlay').classList.toggle('open', !!on); }
+function outcome(heading, text, done){
+  $('pageStatus').className = done ? 'status done' : 'status open';
+  $('pageStatus').textContent = done ? 'Received' : 'Open';
+  $('main').innerHTML = `<div class="outcome"><h2>${heading}</h2>${text}<div class="row"><a class="btn primary" href="https://essentialcures.com">Return To Website</a></div></div>`;
   window.scrollTo({top:0, behavior:'smooth'});
 }
+(function(){
+  const p = new URLSearchParams(location.search).get('email');
+  const el = document.querySelector('[data-prefill="email"]');
+  if(p && el) el.value = p;
+})();
+document.title = `${DOC.title} | Essential Cures`;
+$('docTitle').textContent = DOC.title;
+$('pageTitle').textContent = DOC.title;
+$('pageRef').textContent = DOC.ref;
+$('ctrlNo').innerHTML = DOC.number ? esc(DOC.number) : pending;
+$('ctrlRev').innerHTML = DOC.revision ? esc(DOC.revision) : pending;
+$('ctrlEff').innerHTML = DOC.effective ? esc(DOC.effective) : pending;
+$('ctrlId').innerHTML = `Controlled Document<span>|</span>${DOC.number ? esc(DOC.number) : 'Document Number Pending'}`;
+const FORM_ACTION = 'https://forms.zohopublic.com/faisalkhanessenti1/form/33SupplierPreQualificationFormECPURFRM001/formperma/N8aBZ0puk9NverzYazlf97TwZwflEQHoeHK22zPtFVY/htmlRecords/submit';
+
+async function postZoho(fields, extra){
+  const data = new FormData();
+  fields.forEach(k => { const v = val(k); if(v) data.append(k, v); });
+  Object.entries(extra || {}).forEach(([k, v]) => { if(v) data.append(k, v); });
+  // Zoho Forms does not return a readable answer to a cross-site post (opaque); only a network failure is detectable.
+  await fetch(FORM_ACTION, { method: 'POST', body: data, mode: 'no-cors' });
+}
+
+document.querySelectorAll('#chipGroup button').forEach(b => b.addEventListener('click', () => {
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+  $('MultipleChoice').value = [...document.querySelectorAll('#chipGroup button[aria-pressed="true"]')].map(x => x.dataset.val).join(';');
+}));
+async function submitForm(){
+  const errs = [];
+  if(!mark('SingleLine', !val('SingleLine'))) errs.push('Business or organization name is required.');
+  if(!mark('Email', !emailOk(val('Email')))) errs.push('A valid email address is required.');
+  if(!turnstileOk) errs.push('Complete the human verification.');
+  if(!showErrors(errs)) return;
+  $('btnSubmit').disabled = true; wait(true);
+  try{
+    await postZoho(['SingleLine','SingleLine3','SingleLine4','SingleLine5','SingleLine6','AddressLine1','AddressLine2','City','State','Zip','Country','Name_First','Name_Last','Email','PhoneNumber_countrycode','MultipleChoice','MultiLine']);
+    wait(false);
+    outcome('Application Submitted. Thank You.', '<p>We have received your supplier application and will review it within five business days. If we need more information, our procurement team will contact you at the email address you provided.</p>', true);
+  }catch(e){
+    wait(false); $('btnSubmit').disabled = false; resetTurnstile();
+    showErrors(['Your application could not be sent because of a connection problem. Please try again, or email procurement@essentialcures.com.']);
+  }
+}
 </script>
+<script src="https://essentialcures.com/assets/js/ec-layout.js?v=r1-3"></script>
 </body>
 </html>
