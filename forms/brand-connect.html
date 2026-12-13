@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!--
   Brand Connect, R1 shell (same layout as Healthcare Facility Connect), 2026-12-12.
-  Posts to the Zoho Form "22ManufacturerInterestFormECMKTFRM002". Field link names and choice values are kept
-  exactly as in the Zoho form (the Health Canada choices keep their stored values; only the shown text changed).
+  Posts to the onboarding worker (POST /api/onboarding/web/interest, type brand); recorded in CM-37 Web Enquiry Logs
+  (Enquiry Type Manufacturer / Brand Owner). Procurement invites suitable brands to the pre-qualification from CM-37.
 -->
 <link rel="stylesheet" href="https://essentialcures.com/assets/css/ec-layout.css?v=r1-3">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -114,7 +114,7 @@ body>.page>footer{margin-top:auto;}
         <div class="field" id="w-SingleLine5"><label for="SingleLine5">Brand Names<span class="opt">(optional)</span></label><input type="text" id="SingleLine5" name="SingleLine5" placeholder="Brand names you manufacture or distribute" maxlength="255"><span class="hint">If different from your business name.</span></div>
         <div class="field" id="w-SingleLine3"><label for="SingleLine3">Business Or Registration Number<span class="opt">(optional)</span></label><input type="text" id="SingleLine3" name="SingleLine3" placeholder="Business registration number" maxlength="255"></div>
         <div class="field" id="w-Dropdown"><label for="Dropdown">Business Type</label><select id="Dropdown" name="Dropdown"><option value="">Select</option><option value="Manufacturer">Manufacturer</option><option value="Brand Owner">Brand Owner</option><option value="Distributor">Distributor</option><option value="Importer">Importer</option><option value="Wholesaler">Wholesaler</option><option value="Other">Other</option></select></div>
-        <div class="field" id="w-Dropdown2"><label for="Dropdown2">Health Canada Licensed</label><select id="Dropdown2" name="Dropdown2"><option value="">Select</option><option value="Yes — Establishment Licence Held">Yes, Establishment Licence Held</option><option value="Yes — In Progress">Yes, In Progress</option><option value="No — Not Required For Our Products">No, Not Required For Our Products</option><option value="No — Unsure">No, Unsure</option></select></div>
+        <div class="field" id="w-Dropdown2"><label for="Dropdown2">Health Canada Licensed</label><select id="Dropdown2" name="Dropdown2"><option value="">Select</option><option value="Yes, Establishment Licence Held">Yes, Establishment Licence Held</option><option value="Yes, In Progress">Yes, In Progress</option><option value="No, Not Required For Our Products">No, Not Required For Our Products</option><option value="No, Unsure">No, Unsure</option></select></div>
         <div class="field" id="w-SingleLine4"><label for="SingleLine4">Website<span class="opt">(optional)</span></label><input type="text" id="SingleLine4" name="SingleLine4" placeholder="www.yourbrand.com" autocomplete="url" maxlength="255"></div>
       </div>
       <h3>Business Address</h3>
@@ -243,15 +243,16 @@ $('ctrlNo').innerHTML = DOC.number ? esc(DOC.number) : pending;
 $('ctrlRev').innerHTML = DOC.revision ? esc(DOC.revision) : pending;
 $('ctrlEff').innerHTML = DOC.effective ? esc(DOC.effective) : pending;
 $('ctrlId').innerHTML = `Controlled Document<span>|</span>${DOC.number ? esc(DOC.number) : 'Document Number Pending'}`;
-const FORM_ACTION = 'https://forms.zohopublic.com/faisalkhanessenti1/form/22ManufacturerInterestFormECMKTFRM002/formperma/1BRnjwpHuDZIUfhGzMFWsue3mtWmiAZPPdifriwVcIM/htmlRecords/submit';
 
-async function postZoho(fields, extra){
-  const data = new FormData();
-  fields.forEach(k => { const v = val(k); if(v) data.append(k, v); });
-  Object.entries(extra || {}).forEach(([k, v]) => { if(v) data.append(k, v); });
-  // Zoho Forms does not return a readable answer to a cross-site post (opaque); only a network failure is detectable.
-  await fetch(FORM_ACTION, { method: 'POST', body: data, mode: 'no-cors' });
+const WORKER = 'https://essentialcures.com/api/onboarding';
+async function postInterest(payload){
+  const r = await fetch(WORKER + '/web/interest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ turnstileToken: turnstileToken }, payload)) });
+  let d = null;
+  try { d = await r.json(); } catch(e) { throw new Error('The server answered unexpectedly.'); }
+  if(d.status !== 'success') throw new Error(d.reason || 'Your submission could not be recorded.');
+  return d;
 }
+const sel2txt = (id) => { const el = $(id); return el && el.value ? el.options[el.selectedIndex].text : ''; };
 
 document.querySelectorAll('#chipGroup button').forEach(b => b.addEventListener('click', () => {
   b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
@@ -265,12 +266,13 @@ async function submitForm(){
   if(!showErrors(errs)) return;
   $('btnSubmit').disabled = true; wait(true);
   try{
-    await postZoho(['SingleLine','SingleLine2','SingleLine3','SingleLine4','SingleLine5','SingleLine6','Name_First','Name_Last','Email','PhoneNumber_countrycode','Dropdown','Dropdown2','MultiLine','MultiLine2','MultipleChoice','Address1_AddressLine1','Address1_City','Address1_Region','Address1_ZipCode','Address1_Country']);
+    await postInterest({ type: 'brand', organization: val('SingleLine'), firstName: val('Name_First'), lastName: val('Name_Last'), email: val('Email'), phone: val('PhoneNumber_countrycode'), jobTitle: val('SingleLine2'), message: val('MultiLine'),
+      details: [['Brand Names', val('SingleLine5')], ['Business Or Registration Number', val('SingleLine3')], ['Business Type', sel2txt('Dropdown')], ['Health Canada Licensed', sel2txt('Dropdown2')], ['Website', val('SingleLine4')], ['Address', [val('Address1_AddressLine1'), val('Address1_City'), val('Address1_Region'), val('Address1_ZipCode'), sel2txt('Address1_Country')].filter(Boolean).join(', ')], ['Product Categories', val('MultipleChoice').split(';').filter(Boolean).join(', ')], ['Current Canadian Distribution', val('MultiLine2')], ['How They Heard About Us', sel2txt('SingleLine6')]] });
     wait(false);
     outcome('Thank You For Your Interest.', '<p>We have received your Brand Connect submission. Our procurement team will review it and contact you within five business days when there is a suitable opportunity to work together.</p>', true);
   }catch(e){
     wait(false); $('btnSubmit').disabled = false; resetTurnstile();
-    showErrors(['Your submission could not be sent because of a connection problem. Please try again, or email procurement@essentialcures.com.']);
+    showErrors([e.message && e.message !== 'Failed to fetch' ? e.message : 'Your submission could not be sent because of a connection problem. Please try again, or email procurement@essentialcures.com.']);
   }
 }
 </script>
