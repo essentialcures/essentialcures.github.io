@@ -445,14 +445,15 @@ function load(){
 }
 
 async function openPreferences(turnstileToken){
-  openWait('Opening your preferences', 'We are confirming your link. This usually takes a few seconds.', ['Verifying your link.', 'Loading your preferences.']);
+  // Inline status (the overlay is reserved for saving), as on the hubs' secure access step
+  const box = $('humanBox');
+  if(box) box.innerHTML = '<p class="lede" role="status" style="margin:0">Security check complete. Loading your preferences.</p>';
   try{
     const resp = await fetch(`${WORKER_BASE}/api/v1/preferences/gate`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ contactId, token, turnstileToken }),
     });
     const d = await resp.json();
-    closeWait();
     if(d.human === false){ showHumanCheck(d.reason || 'The security check did not complete. Please try again.'); return; }
     if(d.status !== 'allow'){ renderError(d.message || d.reason || 'This preference link is invalid or has expired.'); return; }
     gate = d;
@@ -460,7 +461,6 @@ async function openPreferences(turnstileToken){
     setSummary(d.caslGiven === 'Yes', d.categories);
     renderForm(d);
   }catch(err){
-    closeWait();
     renderError('Your preferences could not be loaded. Please try again, or contact privacy@essentialcures.com.');
   }
 }
