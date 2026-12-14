@@ -168,7 +168,7 @@ body>.page>footer{margin-top:auto;}
   <aside class="rail">
     <section class="panel guide-card">
       <h3>What Happens Next</h3>
-      <ol><li>Our team reviews your enquiry within one business day.</li><li>Existing customers: we confirm your requirements and prepare your proposal.</li><li>New customers: you receive a link to the Customer Care Profile to open your account.</li></ol>
+      <ol><li>Our team reviews your enquiry within one business day.</li><li>Existing customers: we confirm your requirements and prepare your proposal.</li><li>New customers: once we confirm we can serve your facility, you receive a link to the Customer Care Profile to open your account.</li></ol>
     </section>
     <section class="panel">
       <h3>Privacy</h3>
@@ -321,7 +321,7 @@ async function submitForm(){
     wait(false); resetTurnstile();
     if(d.status === 'success'){
       if(d.mode === 'new'){
-        outcome('Enquiry Received. Thank You.', `<p>We have recorded your requirements. We have emailed a link to <b>${esc(val('email'))}</b> to complete the Customer Care Profile, which opens your account. Our team starts work on your enquiry as soon as your account is confirmed.</p><p>If the email does not arrive within a few minutes, check your junk folder or contact <a href="mailto:customercare@essentialcures.com">customercare@essentialcures.com</a>.</p>`, true);
+        outcome('Enquiry Received. Thank You.', `<p>We have recorded your requirements. Our team reviews your enquiry within one business day. Once we confirm that we can serve your facility, we email <b>${esc(val('email'))}</b> a link to the Customer Care Profile, which opens your account.</p><p>Questions? Contact <a href="mailto:customercare@essentialcures.com">customercare@essentialcures.com</a>.</p>`, true);
       } else if(d.mode === 'existing'){
         outcome('Enquiry Received. Thank You.', '<p>We have recorded your requirements against your account. Our team reviews them within one business day and confirms the next steps by email.</p>', true);
       } else {
