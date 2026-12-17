@@ -668,8 +668,10 @@ function removeCategory(c){ delete cats[c]; renderCats(); }
 function renderCats(){
   const keys = Object.keys(cats);
   $('catTable').hidden = keys.length === 0;
-  $('catTable').querySelector('tbody').innerHTML = keys.map(c => `<tr><td>${esc(c)}</td><td>${cats[c].length ? esc(cats[c].join(', ')) : '<span style="color:var(--faint)">No sub-categories selected</span>'}</td><td class="x"><button type="button" onclick="removeCategory('${esc(c).replace(/'/g,"\\'")}')" aria-label="Remove ${esc(c)}">Remove</button></td></tr>`).join('');
+  $('catTable').querySelector('tbody').innerHTML = keys.map(c => `<tr><td>${esc(c)}</td><td>${cats[c].length ? esc(cats[c].join(', ')) : '<span style="color:var(--faint)">No sub-categories selected</span>'}</td><td class="x"><button type="button" data-cat="${esc(c)}" aria-label="Remove ${esc(c)}">Remove</button></td></tr>`).join('');
 }
+// Remove buttons carry the category in data-cat; one listener reads it, so no category text is ever placed inside inline script.
+$('catTable').querySelector('tbody').addEventListener('click', (e) => { const b = e.target.closest('button[data-cat]'); if(b) removeCategory(b.dataset.cat); });
 const catPayload = () => Object.keys(cats).join(';');
 const subcatPayload = () => [...new Set(Object.values(cats).flat())].join(';');
 
