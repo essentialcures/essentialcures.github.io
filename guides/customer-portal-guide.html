@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Portal Guide | Essential Cures</title>
+<meta name="description" content="How to sign in to the Essential Cures Customer Portal, manage the users of your organization and keep your access secure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://essentialcures.com/assets/css/ec-layout.css?v=r1-3">
+<style>
+html{scroll-behavior:smooth;}
+.title-row .ref{max-width:64ch;}
+.status{color:var(--green);background:var(--ok-bg);}
+.section h2{margin-bottom:18px;}
+.section .lede{font-size:15px;color:var(--slate);max-width:66ch;}
+.road{list-style:none;}
+.road li{position:relative;padding:0 0 24px 58px;scroll-margin-top:200px;}
+.road li::before{content:"";position:absolute;left:17px;top:38px;bottom:0;width:2px;background:#C9D8E6;}
+.road li:last-child{padding-bottom:0;}
+.road li:last-child::before{display:none;}
+.node{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--white);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;}
+.road li.key .node{background:var(--green);}
+.road h3{font-size:16px;font-weight:600;color:var(--ink);padding-top:6px;}
+.road p{margin-top:4px;font-size:14.5px;max-width:62ch;}
+.rules{background:var(--ok-bg);border-left:3px solid var(--green);padding:18px 22px;border-radius:var(--r);}
+.rules h2{margin:0 0 8px;font-size:16px;}
+.rules ul{padding-left:20px;font-size:14.5px;}
+.rules li{margin:5px 0;max-width:64ch;}
+.contacts-tbl{width:100%;border-collapse:collapse;font-size:14px;}
+.contacts-tbl td{padding:10px 0;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+.contacts-tbl tr:last-child td{border-bottom:0;}
+.contacts-tbl td:first-child{color:var(--muted);width:46%;padding-right:16px;}
+.contacts-tbl a{font-weight:600;text-decoration:none;}
+.contacts-tbl a:hover{text-decoration:underline;}
+.note{font-size:13px;color:var(--muted);}
+.facts dd.pend{color:var(--faint);}
+.toc{list-style:none;font-size:13.5px;}
+.toc li{margin:6px 0;}
+.toc a{text-decoration:underline;text-underline-offset:2px;}
+@media (max-width:980px){.rail{position:static;}}
+@media (max-width:720px){.section{padding:22px 18px;}.contacts-tbl td{display:block;width:100%;padding:3px 0;border:0;}.contacts-tbl tr{display:block;padding:8px 0;border-bottom:1px solid var(--line-soft);}}
+@media print{body{background:#fff;}.top-fixed{position:static;}.rail{position:static;}.road li{break-inside:avoid;}.workspace{grid-template-columns:1fr;}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+.grp-tbl{width:100%;border-collapse:collapse;font-size:14px;}
+.grp-tbl th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:0 16px 8px 0;border-bottom:1px solid var(--line-soft);}
+.grp-tbl td{padding:10px 16px 10px 0;border-bottom:1px solid var(--line-soft);vertical-align:top;}
+.grp-tbl tr:last-child td{border-bottom:0;}
+.grp-tbl td:first-child{font-weight:600;color:var(--ink);width:32%;}
+@media (max-width:720px){.grp-tbl th{display:none;}.grp-tbl td{display:block;width:100%;padding:3px 0;border:0;}.grp-tbl tr{display:block;padding:8px 0;border-bottom:1px solid var(--line-soft);}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="top-fixed">
+<header class="site-head">
+  <div class="shell head-grid">
+    <div class="head-logo"><img src="https://essentialcures.com/assets/images/essential-cures-logo.png" alt="Essential Cures Inc."></div>
+    <div class="head-id">
+      <div class="org">ESSENTIAL CURES INC.</div>
+      <div class="tag">Compliant Solutions. Confident Care.</div>
+      <div class="title">Customer Portal Guide</div>
+    </div>
+    <dl class="head-ctrl" aria-label="Document control">
+      <dt>Document</dt><dd>Pending</dd>
+      <dt>Revision</dt><dd>Pending</dd>
+      <dt>Effective</dt><dd>Pending</dd>
+    </dl>
+  </div>
+  <div class="stripes"></div>
+</header>
+<div class="ctrl-strip" role="note">
+  <div class="id">Controlled Document</div>
+  <div class="stmt">This online version is the current approved issue. Printed or downloaded copies are uncontrolled.</div>
+</div>
+</div>
+
+<section class="title-band">
+  <div class="shell">
+    <div class="title-row">
+      <div>
+        <h1>The Essential Cures Customer Portal: A Guide For Customers</h1>
+        <div class="ref">How to sign in, manage the users of your organization and keep your access secure. The portal is your organization&#8217;s secure place for orders, deliveries, invoices, product compliance and documents.</div>
+      </div>
+      <span class="status">Current version</span>
+    </div>
+  </div>
+</section>
+
+<div class="workspace">
+  <main class="main">
+    <section class="section" aria-labelledby="signin-h">
+      <h2 id="signin-h">Signing In</h2>
+      <ol class="road">
+<li id="signin-1"><span class="node" aria-hidden="true">1</span><h3>Open Your Invitation</h3><p>Your organization&#8217;s Portal Administrator receives a welcome email when the account is approved. Every other user receives a personal invitation once Portal Management applies the administrator&#8217;s request. Both come from <a href="mailto:portal@essentialcures.com">portal@essentialcures.com</a>.</p></li>
+<li id="signin-2"><span class="node" aria-hidden="true">2</span><h3>Enter Your Email Address</h3><p>Open <a href="https://orders.essentialcures.com/sign-in">orders.essentialcures.com</a> and enter the work email address the invitation was sent to.</p></li>
+<li id="signin-3"><span class="node" aria-hidden="true">3</span><h3>Enter Your 6-Digit Code</h3><p>We email you a single-use code. It expires after a few minutes and works only once. We never ask for the code by phone or email.</p></li>
+<li id="signin-4" class="key"><span class="node" aria-hidden="true">4</span><h3>Create Your Passkey</h3><p>At your first sign-in your browser asks you to create a passkey on your device, confirmed with your fingerprint, face or device PIN. There is no password to remember or reset.</p></li>
+<li id="signin-5"><span class="node" aria-hidden="true">5</span><h3>Stay Signed In Safely</h3><p>After a period without activity you confirm with your passkey to continue. A full sign-in is needed at least once a day, and sensitive requests ask for a fresh passkey confirmation.</p></li>
+      </ol>
+    </section>
+    <section class="section" aria-labelledby="groups-h">
+      <h2 id="groups-h">Users And Access Groups</h2>
+      <p class="lede">Each organization has one Portal Administrator, who sees every area and requests user changes. Every other user sees the areas of the access groups given to them. A user may hold more than one group.</p>
+      <table class="grp-tbl" style="margin-top:16px">
+        <thead><tr><th>Access Group</th><th>Areas</th></tr></thead>
+        <tbody>
+          <tr><td>Procurement And Orders</td><td>Orders, New Business, Deliveries, Returns, Payments Overview, Advance Payments, Product Compliance, Recalls And Notices</td></tr>
+          <tr><td>Finance</td><td>Orders, Invoices And Payments, Tax Summary, Account Statement, Tier And Benefits</td></tr>
+          <tr><td>Logistics And Receiving</td><td>Orders, Deliveries, Returns, Recalls And Notices</td></tr>
+          <tr><td>Compliance And Quality</td><td>Product Compliance, Recalls And Notices, Returns</td></tr>
+          <tr><td>Every User</td><td>Home, Document Library, Sign-In Activity, Communication Preferences, Your Contacts, Send Us Documents, IT Tickets, Policies And Guides</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:12px">Your account includes a set number of portal users. The User Management page shows how many are in use.</p>
+    </section>
+    <section class="section" aria-labelledby="manage-h">
+      <h2 id="manage-h">Managing Your Users</h2>
+      <ol class="road">
+<li id="manage-1"><span class="node" aria-hidden="true">1</span><h3>Open User Management</h3><p>The Portal Administrator opens My Account, User Management. It lists the people of your organization, their portal access and groups, and the requests already sent.</p></li>
+<li id="manage-2"><span class="node" aria-hidden="true">2</span><h3>Choose The Change</h3><p>Select Add A User, or select Change Groups, Change Email, Reset Sign-In or Remove Access on the person&#8217;s row. Add notes for Portal Management where helpful.</p></li>
+<li id="manage-3" class="key"><span class="node" aria-hidden="true">3</span><h3>Confirm With Your Passkey</h3><p>Every request asks for a fresh passkey confirmation, so only the administrator in person can send it.</p></li>
+<li id="manage-4"><span class="node" aria-hidden="true">4</span><h3>Portal Management Reviews It</h3><p>The request is recorded with a reference number and emailed to Portal Management and to you. Portal Management may contact you or the user to confirm it before it is applied.</p></li>
+<li id="manage-5" class="key"><span class="node" aria-hidden="true">5</span><h3>The Change Is Applied</h3><p>Once applied, the user receives an email about the change, with a copy to Portal Management, and the request shows Completed in Your Requests.</p></li>
+      </ol>
+    </section>
+    <section class="section">
+      <div class="rules" aria-labelledby="secure-h">
+        <h2 id="secure-h">Security Emails You May Receive</h2>
+        <ul>
+          <li><b>Sign-In Temporarily Locked:</b> after repeated unsuccessful attempts. Access opens again automatically.</li>
+          <li><b>New Passkey Registered:</b> whenever a passkey is created for your access.</li>
+          <li><b>Sign-In From A New Location:</b> when your access is used from a country not seen for you before.</li>
+          <li><b>Your Sign-In Was Reset:</b> when your earlier passkeys are withdrawn, for example after a lost device.</li>
+          <li><b>Access Changes:</b> when your access is granted, restored, suspended or removed, your groups change or your sign-in email changes. A change of email is sent to both addresses.</li>
+        </ul>
+        <p class="note" style="margin-top:10px">Each security email comes from portal@essentialcures.com, with a copy to Portal Management. If you did not expect one, contact us at once.</p>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="activity-h">
+      <h2 id="activity-h">Sign-In Activity</h2>
+      <p class="lede">My Account, Sign-In Activity lists each sign-in and access change with its time, result, location and device. The Portal Administrator sees every user of the organization. Every other user sees their own activity. If an entry does not match what you expect, email <a href="mailto:portal@essentialcures.com">portal@essentialcures.com</a> straight away and we suspend the access while it is checked.</p>
+    </section>
+    <section class="section">
+      <div class="rules" aria-labelledby="rules-h">
+        <h2 id="rules-h">Good To Know</h2>
+        <ul>
+          <li>Each portal user signs in with their own work email. Please do not share an email address or a device passkey.</li>
+          <li>A lost or replaced device is handled with Reset Sign-In. The user then signs in with an email code and creates a new passkey.</li>
+          <li>Transfer of the Portal Administrator role is arranged by email to portal@essentialcures.com, for your protection.</li>
+          <li>Organization details such as addresses are shown read only. Changes are requested by email to customercare@essentialcures.com.</li>
+          <li>Order confirmations, invoices and delivery emails are always sent. Proposal, quotation and marketing emails follow your Communication Preferences.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contacts</h2>
+      <table class="contacts-tbl"><tr><td>Portal Access, Users And Security</td><td><a href="mailto:portal@essentialcures.com">portal@essentialcures.com</a></td></tr><tr><td>Problems Signing In Or With A Page</td><td><a href="mailto:itsupport@essentialcures.com">itsupport@essentialcures.com</a></td></tr><tr><td>Orders, Deliveries And Account Details</td><td><a href="mailto:customercare@essentialcures.com">customercare@essentialcures.com</a></td></tr></table>
+    </section>
+    <section class="section">
+      <p class="note">This guide summarises how the Customer Portal works. Our Terms And Conditions Of Sale apply to every order placed through it.</p>
+    </section>
+  </main>
+  <aside class="rail">
+    <section class="panel">
+      <h3>Document Details</h3>
+      <dl class="facts">
+        <dt>Document</dt><dd class="pend">Pending</dd>
+        <dt>Revision</dt><dd class="pend">Pending</dd>
+        <dt>Effective</dt><dd class="pend">Pending</dd>
+      </dl>
+    </section>
+    <section class="panel">
+      <h3>Contents</h3>
+      <ol class="toc">
+<li><a href="#signin-h">Signing In</a></li>
+<li><a href="#groups-h">Users And Access Groups</a></li>
+<li><a href="#manage-h">Managing Your Users</a></li>
+<li><a href="#secure-h">Security Emails You May Receive</a></li>
+<li><a href="#activity-h">Sign-In Activity</a></li>
+<li><a href="#rules-h">Good To Know</a></li>
+<li><a href="#contact-h">Contacts</a></li>
+      </ol>
+    </section>
+    <section class="panel">
+      <h3>Open The Portal</h3>
+      <dl class="facts"><dt>Address</dt><dd class="email-val"><a href="https://orders.essentialcures.com/sign-in">orders.essentialcures.com</a></dd><dt>Access</dt><dd class="email-val"><a href="mailto:portal@essentialcures.com">portal@essentialcures.com</a></dd></dl>
+    </section>
+  </aside>
+</div>
+
+<footer>
+  <div class="tagbar"><div>Compliant Solutions. Confident Care.</div><div>Quality Built In. Not Bolted On.</div></div>
+  <div class="site-foot">
+    <div class="foot-line"></div>
+    <div class="shell foot-row">
+      <div class="urls">essentialcures.com | essentialcures.ca</div>
+      <div class="copy">&copy; 2026 Essential Cures Inc. All Rights Reserved</div>
+    </div>
+  </div>
+</footer>
+</div>
+<script src="https://essentialcures.com/assets/js/ec-layout.js?v=r1-3"></script>
+<script src="/assets/js/ec-support.js?v=1.1.1" defer></script>
+</body>
+</html>
