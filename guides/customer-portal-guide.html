@@ -109,7 +109,7 @@ html{scroll-behavior:smooth;}
           <tr><td>Finance</td><td>Orders, Invoices And Payments, Tax Summary, Account Statement, Tier And Benefits</td></tr>
           <tr><td>Logistics And Receiving</td><td>Orders, Deliveries, Returns, Recalls And Notices</td></tr>
           <tr><td>Compliance And Quality</td><td>Product Compliance, Recalls And Notices, Returns</td></tr>
-          <tr><td>Every User</td><td>Home, Document Library, Sign-In Activity, Communication Preferences, Your Contacts, Send Us Documents, IT Tickets, Policies And Guides</td></tr>
+          <tr><td>Every User</td><td>Home, Document Library, My Sign-In, Sign-In Activity, Communication Preferences, Your Contacts, Send Us Documents, IT Tickets, Policies And Guides</td></tr>
         </tbody>
       </table>
       <p class="note" style="margin-top:12px">Your account includes a set number of portal users. The User Management page shows how many are in use.</p>
@@ -130,6 +130,7 @@ html{scroll-behavior:smooth;}
         <ul>
           <li><b>Sign-In Temporarily Locked:</b> after repeated unsuccessful attempts. Access opens again automatically.</li>
           <li><b>New Passkey Registered:</b> whenever a passkey is created for your access.</li>
+          <li><b>Passkey Removed:</b> whenever you remove one of your passkeys under My Sign-In.</li>
           <li><b>Sign-In From A New Location:</b> when your access is used from a country not seen for you before.</li>
           <li><b>Your Sign-In Was Reset:</b> when your earlier passkeys are withdrawn, for example after a lost device.</li>
           <li><b>Access Changes:</b> when your access is granted, restored, suspended or removed, your groups change or your sign-in email changes. A change of email is sent to both addresses.</li>
@@ -139,14 +140,18 @@ html{scroll-behavior:smooth;}
     </section>
     <section class="section" aria-labelledby="activity-h">
       <h2 id="activity-h">Sign-In Activity</h2>
-      <p class="lede">My Account, Sign-In Activity lists each sign-in and access change with its time, result, location and device. The Portal Administrator sees every user of the organization. Every other user sees their own activity. If an entry does not match what you expect, email <a href="mailto:portal@essentialcures.com">portal@essentialcures.com</a> straight away and we suspend the access while it is checked.</p>
+      <p class="lede">My Account, Sign-In Activity lists each sign-in and access change with its time and result. You see the location and device of your own entries. The Portal Administrator sees every user of the organization, but the location and device of another person&#8217;s sign-in are shown to that person only. If an entry does not match what you expect, email <a href="mailto:portal@essentialcures.com">portal@essentialcures.com</a> straight away and we suspend the access while it is checked.</p>
+    </section>
+    <section class="section" aria-labelledby="mysign-h">
+      <h2 id="mysign-h">My Sign-In</h2>
+      <p class="lede">Every user manages their own sign-in under My Account, My Sign-In. Only you see this page. It shows the email you sign in with, your access groups and your passkeys. Select Add A Passkey to add one for each device you use, for example your computer and your phone, and Remove to withdraw a passkey you no longer need (your last passkey stays). To change your sign-in email, or to reset your sign-in after losing your only device, select Request Change My Email or Request Reset My Sign-In. Each change is confirmed with your passkey, and the two requests are reviewed by Portal Management before they apply.</p>
     </section>
     <section class="section">
       <div class="rules" aria-labelledby="rules-h">
         <h2 id="rules-h">Good To Know</h2>
         <ul>
           <li>Each portal user signs in with their own work email. Please do not share an email address or a device passkey.</li>
-          <li>A lost or replaced device is handled with Reset Sign-In. The user then signs in with an email code and creates a new passkey.</li>
+          <li>A replaced device is easiest with a second passkey: add the new device under My Sign-In, then remove the old one. A lost only device is handled with Reset Sign-In. The user then signs in with an email code and creates a new passkey.</li>
           <li>Transfer of the Portal Administrator role is arranged by email to portal@essentialcures.com, for your protection.</li>
           <li>Organization details such as addresses are shown read only. Changes are requested by email to customercare@essentialcures.com.</li>
           <li>Order confirmations, invoices and delivery emails are always sent. Proposal, quotation and marketing emails follow your Communication Preferences.</li>
@@ -177,6 +182,7 @@ html{scroll-behavior:smooth;}
 <li><a href="#groups-h">Users And Access Groups</a></li>
 <li><a href="#manage-h">Managing Your Users</a></li>
 <li><a href="#secure-h">Security Emails You May Receive</a></li>
+<li><a href="#mysign-h">My Sign-In</a></li>
 <li><a href="#activity-h">Sign-In Activity</a></li>
 <li><a href="#rules-h">Good To Know</a></li>
 <li><a href="#contact-h">Contacts</a></li>
