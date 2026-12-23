@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy | Essential Cures</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  Response Page Master Template (document number to be assigned in the ISO re-sync)
+  Every customer and supplier response page is built on this shell.
+  Page-specific values live in DOC below. Nothing else in the shell changes per page.
+-->
+<link rel="stylesheet" href="https://essentialcures.com/assets/css/ec-layout.css?v=r1-3">
+<style>
+.progress{display:grid;grid-template-columns:repeat(var(--steps),1fr);}
+.progress li{list-style:none;position:relative;padding:14px 16px 16px 0;font-size:13px;color:var(--faint);}
+.progress li::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--line);}
+.progress li{display:flex;align-items:center;gap:8px;}
+.progress li .n{flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;border:1.5px solid var(--line);color:var(--faint);background:var(--white);}
+.progress li.done .n{background:var(--green);border-color:var(--green);color:var(--white);}
+.progress li.now .n{background:var(--blue);border-color:var(--blue);color:var(--white);}
+.progress li.done{color:var(--green);}
+.progress li.done::before{background:var(--green);}
+.progress li.now{color:var(--ink);font-weight:600;}
+.progress li.now::before{background:var(--blue);}
+.lines{margin-top:20px;border:1px solid var(--line);border-radius:var(--r);}
+.line{padding:20px 22px;border-top:1px solid var(--line);}
+.line:first-child{border-top:0;}
+.line-head{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;}
+.line-head .prod{font-size:16px;font-weight:600;color:var(--ink);}
+.line-head .qty{font-size:14px;color:var(--muted);text-align:right;}
+.line-head .qty b{color:var(--ink);font-weight:600;}
+.line-meta{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:13px;color:var(--muted);margin-top:4px;}
+.line-meta span b{color:var(--slate);font-weight:600;}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
+.seg button{font:inherit;font-size:14px;font-weight:500;padding:11px 8px;background:var(--white);color:var(--slate);border:0;border-left:1px solid var(--line);cursor:pointer;}
+.seg button:first-child{border-left:0;}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--white);}
+.seg button:disabled{cursor:default;}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px;}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--ink);}
+.field .hint{display:block;font-size:12px;color:var(--faint);margin:1px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.field input,.field textarea,.field select{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--white);border:1px solid #C9D2DA;border-radius:var(--r);padding:10px 12px;}
+.field input:focus,.field textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(0,80,144,.12);}
+.field input[readonly]{background:var(--surface);color:var(--muted);}
+.total{margin-top:12px;font-size:13px;color:var(--muted);}
+.total b{color:var(--ink);}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 32px;border-top:1px solid var(--line);background:#FAFBFC;border-radius:0 0 var(--r) var(--r);}
+.actions .note{font-size:13px;color:var(--muted);}
+.btn{font:inherit;font-size:15px;font-weight:600;padding:12px 24px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;}
+.btn.primary{background:var(--green);color:var(--white);}
+.btn.primary:disabled{background:#B9CCB0;cursor:not-allowed;}
+.btn.ghost{background:var(--white);color:var(--slate);border-color:#C9D2DA;}
+.panel .contact{display:block;margin-top:10px;font-size:14px;font-weight:600;text-decoration:none;}
+.guide-card{border-left:3px solid var(--blue);}
+.guide-btn{display:block;margin-top:14px;padding:10px 14px;text-align:center;font-size:14px;font-weight:600;text-decoration:none;color:var(--blue);border:1px solid var(--blue);border-radius:var(--r);}
+.guide-btn:hover{background:var(--blue);color:var(--white);}
+body>.page>footer{margin-top:auto;}
+.ctrl-strip .id span{color:var(--faint);font-weight:500;margin:0 8px;}
+.it-close:hover{color:var(--ink);}
+.skeleton{color:var(--faint);font-size:14px;padding:48px 32px;}
+@media (max-width:980px){.panel.summary{order:-2;}.panel.guide-card{order:-1;}.fields{grid-template-columns:1fr;}}
+@media (max-width:720px){.progress .label{display:none;}.actions{padding-left:18px;padding-right:18px;}.actions{flex-direction:column;align-items:stretch;}}
+@keyframes ecspin{to{transform:rotate(360deg);}
+}
+.wait-title{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:8px;}
+html{scroll-padding-top:200px;scroll-behavior:smooth;}
+.progress{display:none;}
+.terms-doc h3{font-size:15px;font-weight:600;color:var(--navy);margin:22px 0 6px;}
+.terms-doc h3:first-child{margin-top:0;}
+.terms-doc p{font-size:14px;line-height:1.75;color:var(--slate);margin:0 0 8px;}
+.terms-doc ol{margin:0 0 8px 20px;padding:0;font-size:14px;line-height:1.75;color:var(--slate);}
+.toc{columns:2;column-gap:28px;margin:12px 0 0;padding:0;list-style:none;font-size:13px;}
+.toc li{margin-bottom:6px;break-inside:avoid;}
+@media (max-width:720px){.toc{columns:1;}}
+@media print{.top-fixed{display:none !important;}.rail{display:none !important;}.it-float{display:none !important;}.ctrl-strip{display:none !important;}.workspace{display:block;}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#005090">
+</head>
+<body>
+<div class="page">
+
+<div class="top-fixed">
+<header class="site-head">
+  <div class="shell head-grid">
+    <div class="head-logo"><img src="https://essentialcures.com/assets/images/essential-cures-logo.png" alt="Essential Cures Inc."></div>
+    <div class="head-id">
+      <div class="org">ESSENTIAL CURES INC.</div>
+      <div class="tag">Compliant Solutions. Confident Care.</div>
+      <div class="title" id="docTitle"></div>
+    </div>
+    <dl class="head-ctrl" aria-label="Document control">
+      <dt>Document</dt><dd id="ctrlNo"></dd>
+      <dt>Revision</dt><dd id="ctrlRev"></dd>
+      <dt>Effective</dt><dd id="ctrlEff"></dd>
+    </dl>
+  </div>
+  <div class="stripes"></div>
+</header>
+
+<div class="ctrl-strip" role="note" aria-label="Document control">
+  <div class="id" id="ctrlId"></div>
+  <div class="stmt">This online version is the current approved issue. Printed or downloaded copies are uncontrolled.</div>
+</div>
+</div>
+
+<section class="title-band">
+  <div class="shell">
+    <div class="title-row">
+      <div>
+        <h1 id="pageTitle"></h1>
+        <div class="ref" id="pageRef"></div>
+      </div>
+      <span class="status open" id="pageStatus">Awaiting your response</span>
+    </div>
+    <ol class="progress" id="progress"></ol>
+  </div>
+</section>
+
+<div class="workspace">
+  <main class="main" id="main" aria-live="polite">
+    <div class="skeleton">Loading your order details.</div>
+  </main>
+
+  <aside class="rail">
+    <section class="panel summary">
+      <h3>Document Details</h3>
+      <dl class="facts" id="facts"></dl>
+    </section>
+    <section class="panel">
+      <h3>Privacy Questions</h3>
+      <dl class="facts" id="ecFacts"></dl>
+    </section>
+    <a id="guideLink" href="#" hidden></a>
+    <a id="contactLink" href="#" hidden></a>
+  </aside>
+</div>
+
+<footer>
+  <div class="tagbar"><div>Compliant Solutions. Confident Care.</div><div>Quality Built In. Not Bolted On.</div></div>
+  <div class="site-foot">
+    <div class="foot-line"></div>
+    <div class="shell foot-row">
+      <div class="urls">essentialcures.com | essentialcures.ca</div>
+      <div class="copy">&copy; 2026 Essential Cures Inc. All Rights Reserved</div>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<div class="wait-overlay" id="waitOverlay" role="status" aria-live="polite">
+  <div class="wait-card">
+    <div class="wait-stripes"></div>
+    <div class="wait-body">
+      <div class="wait-spinner"></div>
+      <div class="wait-title" id="waitTitle">Submitting your response</div>
+      <p class="wait-text" id="waitText">We are recording your response. This usually takes a few seconds.</p>
+      <div class="wait-warn">Please do not close, refresh, or navigate away from this page until it is finished.</div>
+      <div class="wait-step" id="waitStep"></div>
+    </div>
+  </div>
+</div>
+
+<div class="it-float">
+  <button class="it-tab" type="button" aria-expanded="false" aria-controls="itPanel" onclick="toggleIT()">Technical Support</button>
+  <div class="it-panel" id="itPanel" role="dialog" aria-label="Technical support">
+    <button class="it-close" type="button" aria-label="Close" onclick="toggleIT()">&times;</button>
+    <h4>Technical Issues?</h4>
+    <p>Having trouble with the form? Please email our EC-IT team with a description of the problem. We apologize for the inconvenience in advance.</p>
+    <a href="mailto:itsupport@essentialcures.com">Email IT Support</a>
+  </div>
+</div>
+
+<script>
+const DOC = {
+  // Document control is assigned in the ISO re-sync after full deal testing.
+  number: '', revision: '', effective: '2026-12-23',
+  title: 'Privacy Policy',
+  contact: 'privacy@essentialcures.com',
+  guide: '#',
+  steps: [],
+};
+const $ = (id) => document.getElementById(id);
+function toggleIT(){
+  const panel = $('itPanel');
+  const open = panel.classList.toggle('open');
+  document.querySelector('.it-tab').setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('keydown', (e) => { if(e.key === 'Escape' && $('itPanel').classList.contains('open')) toggleIT(); });
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pending = '<span style="color:var(--faint);font-weight:500;">Pending</span>';
+document.title = `${DOC.title} | Essential Cures`;
+$('docTitle').textContent = DOC.title;
+$('pageTitle').textContent = DOC.title;
+$('pageRef').textContent = 'How Essential Cures handles personal information on its website, in EC Glasshouse and in its emails.';
+$('ctrlNo').innerHTML = DOC.number ? esc(DOC.number) : pending;
+$('ctrlRev').innerHTML = DOC.revision ? esc(DOC.revision) : pending;
+$('ctrlEff').innerHTML = DOC.effective ? esc(DOC.effective) : pending;
+$('ctrlId').textContent = 'Controlled Document';
+$('pageStatus').className = 'status done';
+$('pageStatus').textContent = 'Current version';
+$('facts').innerHTML = `<dt>Document</dt><dd>${DOC.number ? esc(DOC.number) : pending}</dd><dt>Revision</dt><dd>${DOC.revision ? esc(DOC.revision) : pending}</dd><dt>Effective</dt><dd>${DOC.effective ? esc(DOC.effective) : pending}</dd><dt>Sections</dt><dd>12</dd>`;
+$('ecFacts').innerHTML = `<dt>Privacy Officer</dt><dd class="email-val"><a href="mailto:privacy@essentialcures.com">privacy@essentialcures.com</a></dd>`;
+$('main').innerHTML = `<div class="section terms-doc"><h2>Contents</h2><ol class="toc"><li><a href="#c1">1. Who We Are And What This Policy Covers</a></li><li><a href="#c2">2. Information We Collect</a></li><li><a href="#c3">3. Why We Use It</a></li><li><a href="#c4">4. Consent And Communications</a></li><li><a href="#c5">5. Who We Share It With</a></li><li><a href="#c6">6. Where It Is Stored</a></li><li><a href="#c7">7. How Long We Keep It</a></li><li><a href="#c8">8. How We Protect It</a></li><li><a href="#c9">9. Cookies</a></li><li><a href="#c10">10. Your Rights</a></li><li><a href="#c11">11. Questions And Concerns</a></li><li><a href="#c12">12. Changes To This Policy</a></li></ol></div><div class="section terms-doc"><h3 id="c1">1. Who We Are And What This Policy Covers</h3><p>Essential Cures Inc. ("Essential Cures", "we", "us") supplies healthcare products to facilities in Canada. This policy explains how we handle personal information.</p><p>It covers information we receive through our website and its forms, through EC Glasshouse (our customer portal), through our supplier pages, and by email or telephone in the course of our business.</p><p>We deal with organizations. The personal information we hold is mostly the business contact details of the people who work with us on behalf of their organization.</p><h3 id="c2">2. Information We Collect</h3><p><b>Contact and organization details.</b> Name, job title, work email, work telephone number, the organization you represent, and its address.</p><p><b>Account and order details.</b> Requests, quotations, orders, deliveries, invoices, payments, returns and the messages exchanged about them.</p><p><b>Portal sign-in records.</b> For EC Glasshouse we record your sign-in email, the time of each sign-in, the country and the type of device and browser used. Passkeys stay on your own device. We hold only the public part of a passkey and never receive fingerprints, face data or device PINs.</p><p><b>Support requests.</b> When you report a technical problem we record your description and the technical details of the page, such as the browser and recent page errors.</p><p>We do not ask for health information about patients and ask you not to send it to us.</p><h3 id="c3">3. Why We Use It</h3><p>We use personal information to answer enquiries, open and manage customer and supplier accounts, prepare quotations, process orders, deliveries, invoices and returns, keep the records the law requires, provide support, and keep EC Glasshouse secure.</p><p>We use it only for these purposes or for purposes you agree to. We do not use it to make automated decisions about you.</p><h3 id="c4">4. Consent And Communications</h3><p>By submitting a form or using EC Glasshouse you agree to the collection and use described here for the purpose of that request or account.</p><p>Service messages about your requests, orders and portal access are sent as part of the service. Commercial messages are sent only with your consent, in line with Canada's Anti-Spam Legislation. Each commercial message explains how to unsubscribe, and you can change your choices at any time on the Communication Preferences page or by writing to <a href="mailto:privacy@essentialcures.com">privacy@essentialcures.com</a>.</p><p>You may withdraw consent at any time. Some services, such as processing an order, cannot continue without the information they need.</p><h3 id="c5">5. Who We Share It With</h3><p>We share personal information only as needed to provide our services:</p><p><b>Service providers</b> who host and operate our systems for us, including Zoho (customer records and email) and Cloudflare (website and portal hosting and security). They may use the information only to provide their service to us.</p><p><b>Suppliers and carriers</b>, limited to what they need to fulfil and deliver your order.</p><p><b>Authorities</b>, where the law requires it.</p><p>We do not sell or rent personal information.</p><h3 id="c6">6. Where It Is Stored</h3><p>Our service providers may store and process information outside Canada, including in the United States. Information held outside Canada is subject to the laws of that country.</p><h3 id="c7">7. How Long We Keep It</h3><p>We keep personal information for as long as it is needed for the purpose it was collected for and as long as the law requires us to keep business, tax and product records. After that it is deleted or made anonymous.</p><p>Enquiries that do not lead to an account are deleted when they are no longer needed.</p><h3 id="c8">8. How We Protect It</h3><p>Access to personal information is limited to the people who need it for their work. EC Glasshouse requires an email code and a passkey to sign in, and information is encrypted when it travels between your browser and our systems. No method of transmission or storage is completely secure, and we review our safeguards as our business grows.</p><h3 id="c9">9. Cookies</h3><p>Our website does not use advertising or tracking cookies. EC Glasshouse uses one essential cookie that keeps you signed in during your session. It is removed when you sign out or the session ends.</p><h3 id="c10">10. Your Rights</h3><p>You may ask to see the personal information we hold about you, ask us to correct it, or withdraw your consent. Please write to <a href="mailto:privacy@essentialcures.com">privacy@essentialcures.com</a>. We may ask you to confirm your identity and will reply within 30 days.</p><h3 id="c11">11. Questions And Concerns</h3><p>Questions about this policy or our handling of personal information go to our Privacy Officer at <a href="mailto:privacy@essentialcures.com">privacy@essentialcures.com</a>.</p><p>If a concern is not resolved to your satisfaction, you may contact the Office of the Privacy Commissioner of Canada at <a href="https://www.priv.gc.ca" target="_blank" rel="noopener">priv.gc.ca</a>.</p><h3 id="c12">12. Changes To This Policy</h3><p>We may update this policy as our services change. The current version is always on this page, with its effective date. Significant changes are announced to account holders by email or in EC Glasshouse.</p><p style="margin-top:22px;color:var(--faint);font-size:13px;">Effective date: 2026-12-23</p></div>`;
+</script>
+<script src="https://essentialcures.com/assets/js/ec-layout.js?v=r1-3"></script>
+<script src="/assets/js/ec-support.js?v=1.2.0" defer></script>
+</body>
+</html>
