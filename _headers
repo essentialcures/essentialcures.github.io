@@ -1,0 +1,35 @@
+# Essential Cures website response headers (Cloudflare Pages). Rules apply in file order.
+# Policy (Faisal 2026-12-23): only the home page and the three enquiry forms on it may appear in search engines.
+# Guides, policies, the order and response pages and every other form are for partners we share them with:
+# reachable by direct link, never listed. Ordered broad first, then the findable pages detach the noindex header.
+
+/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+/
+  ! X-Robots-Tag
+
+/index.html
+  ! X-Robots-Tag
+
+/forms/enquire
+  ! X-Robots-Tag
+
+/forms/enquire.html
+  ! X-Robots-Tag
+
+/forms/healthcare-connect
+  ! X-Robots-Tag
+
+/forms/healthcare-connect.html
+  ! X-Robots-Tag
+
+/forms/partner-with-us
+  ! X-Robots-Tag
+
+/forms/partner-with-us.html
+  ! X-Robots-Tag

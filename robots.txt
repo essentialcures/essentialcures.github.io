@@ -1,4 +1,14 @@
+# Essential Cures (2026-12-23): only the home page and the enquiry forms are for search engines.
+# Every other page also sends X-Robots-Tag: noindex.
 User-agent: *
-Disallow: /forms/
-Disallow: /responses/
-Disallow: /portal/
+Allow: /$
+Allow: /index.html
+Allow: /forms/enquire
+Allow: /forms/healthcare-connect
+Allow: /forms/partner-with-us
+Allow: /assets/
+Allow: /favicon
+Allow: /apple-touch-icon.png
+Allow: /android-chrome-
+Allow: /site.webmanifest
+Disallow: /
