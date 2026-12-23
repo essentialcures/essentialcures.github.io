@@ -1,5 +1,7 @@
 /* =============================================================================
-   ec-support.js  v1.1.1  (2026-12-13)
+   ec-support.js  v1.2.0  (2026-12-23)
+   v1.2.0: Privacy Policy link (essentialcures.com/policies/privacy-policy) in the footer of every page, and on every
+           form a line beside the submit button: "How we handle your information: Privacy Policy".
    v1.1.1: both side tabs share one fixed length (176px) with centred text, Technical Support above Visit Essential Cures on every page.
    v1.1.0: step 2 page standard on every hub, form and response page: a leaf green "Visit Essential Cures" side tab
            under the Technical Support tab; the header logo and company name link to essentialcures.com; the footer
@@ -27,6 +29,7 @@
   var SITE_KEY = '0x4AAAAAAEFjJFkYOcO5d-uj';
   var IT_EMAIL = 'itsupport@essentialcures.com';
   var SITE_URL = 'https://essentialcures.com';
+  var PRIVACY_URL = 'https://essentialcures.com/policies/privacy-policy';   // v1.2.0
   var MAX_ERRORS = 20;
   var MAX_SHOT = 5 * 1024 * 1024;
   var CATEGORIES = ['Something does not work', 'I cannot complete an action', 'A question about this page', 'Other'];
@@ -158,6 +161,21 @@
         .replace(/essentialcures\.com/g, '<a class="ecs-home" href="https://essentialcures.com">essentialcures.com</a>')
         .replace(/essentialcures\.ca/g, '<a class="ecs-home" href="https://essentialcures.ca">essentialcures.ca</a>');
     });
+    // v1.2.0: Privacy Policy link in every footer, once
+    document.querySelectorAll('footer .urls, footer .footer-urls, .site-foot .urls').forEach(function (box) {
+      if (box.querySelector('.ecs-privacy')) return;
+      box.insertAdjacentHTML('beforeend', ' | <a class="ecs-home ecs-privacy" href="' + PRIVACY_URL + '">Privacy</a>');
+    });
+    // v1.2.0: on forms, a line beside the final submit button
+    if (/^\/forms\//.test(location.pathname)) {
+      var acts = document.querySelectorAll('.actions');
+      var last = acts.length ? acts[acts.length - 1] : null;
+      if (last && !document.querySelector('.ecs-privacy-note')) {
+        var note = last.querySelector('.note');
+        var html = '<span class="ecs-privacy-note">How we handle your information: <a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">Privacy Policy</a>.</span>';
+        if (note) note.insertAdjacentHTML('beforeend', ' ' + html); else last.insertAdjacentHTML('afterbegin', '<span class="note">' + html + '</span>');
+      }
+    }
   }
 
   var panel, back, tab;
