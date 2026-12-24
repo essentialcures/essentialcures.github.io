@@ -1,5 +1,7 @@
 /* =============================================================================
-   ec-support.js  v1.2.1  (2026-12-24)
+   ec-support.js  v1.2.2  (2026-12-24)
+   v1.2.2: every Essential Cures website link the script adds (header logo, company name, footer website names) opens
+           in a new tab, without passing the opener (EC rule: links to EC websites always open in a separate tab).
    v1.2.1: no link is added to page footers (headers and footers are locked). The Privacy Policy is linked inside the
            Technical Support panel on every page, and stays beside the submit button on every form.
    v1.2.0: Privacy Policy link (essentialcures.com/policies/privacy-policy) in the footer of every page, and on every
@@ -151,7 +153,7 @@
   function linkSite() {
     function wrap(node) {
       if (!node || node.closest('a')) return;
-      var a = el('a', { href: SITE_URL, class: 'ecs-home', 'aria-label': 'Essential Cures home page' });
+      var a = el('a', { href: SITE_URL, class: 'ecs-home', target: '_blank', rel: 'noopener', 'aria-label': 'Essential Cures home page (opens in a new tab)' });
       node.parentNode.insertBefore(a, node);
       a.appendChild(node);
     }
@@ -160,8 +162,8 @@
     document.querySelectorAll('footer .urls, footer .footer-urls, .site-foot .urls').forEach(function (box) {
       if (box.querySelector('a')) return;
       box.innerHTML = box.innerHTML
-        .replace(/essentialcures\.com/g, '<a class="ecs-home" href="https://essentialcures.com">essentialcures.com</a>')
-        .replace(/essentialcures\.ca/g, '<a class="ecs-home" href="https://essentialcures.ca">essentialcures.ca</a>');
+        .replace(/essentialcures\.com/g, '<a class="ecs-home" href="https://essentialcures.com" target="_blank" rel="noopener">essentialcures.com</a>')
+        .replace(/essentialcures\.ca/g, '<a class="ecs-home" href="https://essentialcures.ca" target="_blank" rel="noopener">essentialcures.ca</a>');
     });
     // v1.2.0: on forms, a line beside the final submit button
     if (/^\/forms\//.test(location.pathname)) {
