@@ -1,5 +1,7 @@
 /* =============================================================================
-   ec-support.js  v1.2.0  (2026-12-23)
+   ec-support.js  v1.2.1  (2026-12-24)
+   v1.2.1: no link is added to page footers (headers and footers are locked). The Privacy Policy is linked inside the
+           Technical Support panel on every page, and stays beside the submit button on every form.
    v1.2.0: Privacy Policy link (essentialcures.com/policies/privacy-policy) in the footer of every page, and on every
            form a line beside the submit button: "How we handle your information: Privacy Policy".
    v1.1.1: both side tabs share one fixed length (176px) with centred text, Technical Support above Visit Essential Cures on every page.
@@ -161,11 +163,6 @@
         .replace(/essentialcures\.com/g, '<a class="ecs-home" href="https://essentialcures.com">essentialcures.com</a>')
         .replace(/essentialcures\.ca/g, '<a class="ecs-home" href="https://essentialcures.ca">essentialcures.ca</a>');
     });
-    // v1.2.0: Privacy Policy link in every footer, once
-    document.querySelectorAll('footer .urls, footer .footer-urls, .site-foot .urls').forEach(function (box) {
-      if (box.querySelector('.ecs-privacy')) return;
-      box.insertAdjacentHTML('beforeend', ' | <a class="ecs-home ecs-privacy" href="' + PRIVACY_URL + '">Privacy</a>');
-    });
     // v1.2.0: on forms, a line beside the final submit button
     if (/^\/forms\//.test(location.pathname)) {
       var acts = document.querySelectorAll('.actions');
@@ -205,6 +202,7 @@
       '<div class="ecs-ts" id="ecsTs"></div>' +
       '<button type="button" class="ecs-btn" id="ecsSend">Send To IT Support</button>' +
       '<div class="ecs-alt">You can also email <a href="mailto:' + IT_EMAIL + '">' + IT_EMAIL + '</a>.</div>' +
+      '<div class="ecs-alt">How we handle your information: <a href="' + PRIVACY_URL + '" target="_blank" rel="noopener">Privacy Policy</a>.</div>' +   // v1.2.1
       '</div>';
     document.body.appendChild(back);
     document.body.appendChild(panel);
